@@ -4,7 +4,7 @@
 
 s32 player_flg_on();
 s32 player_flg_off();
-s32 playerStateClear();
+s32 PlayerStatusClear();
 extern s32 D_003FF800;
 extern s32 D_003FF804;
 
@@ -13,6 +13,6 @@ void upper_event(SubCharacter *arg0) {
         player_flg_on(&D_003FF804, 1);
         player_flg_on(&D_003FF800, 1);
         player_flg_off(&D_003FF804, 0x80000000);
-        playerStateClear();
+        PlayerStatusClear();
     }
 }

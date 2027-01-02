@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* playerLowerReady: a name of ours, the original name is not known */
+/* lower_ready: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 
@@ -11,7 +11,7 @@ extern s32 dt;
 extern s32 D_003FFC94;
 extern s32 D_003FFC98;
 
-void playerLowerReady(void) {
+void lower_ready(void) {
     PlayerSpeedDownToStand();
     if (dt & 1) {
         player_flg_on(&D_003FF804, 0x20);

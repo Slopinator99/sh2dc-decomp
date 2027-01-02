@@ -26,9 +26,9 @@ extern s32 D_3D3500, D_3D3508, D_127AA80;
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 #define B(n) ((D_11377E8 >> (n)) & 1)
 #define PI 3.1415927f
-void playerSetEventFlag4000();
-void playerSetEventFlag2000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void SCNowDemoEventSwitch();
+void PlayerEventAnimeSet();
 s32 EvSubItemUse0();
 s32 evMessageStep();
 s32 EvSubQuestion();
@@ -40,7 +40,7 @@ void ItemGet();
 void FcRead();
 void DramaDemoFade();
 s32 fsSync();
-void shSdBgmRequest();
+void SeBgmCall();
 void CharaAdminPlayableDisplay();
 void vcReturnPreAutoCamWork();
 s32 DramaDemoMain();
@@ -83,8 +83,8 @@ s32 func_01F255C0(void) {
     case 0:
         D_01F2A598.i = 0;
         D_11378B4 |= V2001(0x20000000, 0x100);
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         if (B(3) || B(6) || B(9)) {
             ST(0x21);
         } else if (B(4) || B(7) || B(10)) {
@@ -255,7 +255,7 @@ s32 func_01F255C0(void) {
         }
         OK()
         if (ok) {
-            shSdBgmRequest(0x22);
+            SeBgmCall(0x22);
         }
         ST(0x10);
         asm { nop }
@@ -284,7 +284,7 @@ s32 func_01F255C0(void) {
             D_1137700.i = 0x40C00000;
             func_01F27130(0, 6.0f);
         }
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         CharaAdminPlayableDisplay(0);
         D_1137720 = s = 0x18;
         ev_s_step = 0;
@@ -316,9 +316,9 @@ s32 func_01F255C0(void) {
         break;
     case 0xB:
         OK()
-        playerSetEventFlag2000(PL, 0);
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowDemoEventSwitch(PL, 0);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
         if (ok) {
@@ -354,7 +354,7 @@ s32 func_01F255C0(void) {
         break;
     case 0xD:
         D_01F2A590 = 0;
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         D_11377E8 &= ~1;
         D_11377E8 &= ~2;
         D_11377E8 &= ~4;

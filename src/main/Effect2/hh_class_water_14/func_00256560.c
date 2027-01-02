@@ -45,9 +45,9 @@ f32 HH_MathWrapper_Cosf(f32);
 void sceVu0AddVector(f32 *, f32 *, f32 *);
 void sceVu0SubVector(f32 *, f32 *, f32 *);
 void Water14_ClearWaves(HH_Object_Water_14 *);
-u32 func_00255940(HH_Object_Water_14 *);
-void func_002559D0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
-u32 func_00255BE0(HH_Object_Water_14 *, f32 *, f32 *, u32, u32);
+u32 Water14_Object_Initialize(HH_Object_Water_14 *);
+void Water14_CurrentPosition_AreaIndex_Calculator(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
+u32 Water14_Object_Draw(HH_Object_Water_14 *, f32 *, f32 *, u32, u32);
 s32 rand(void);
 f32 fmodf(f32, f32);
 
@@ -61,7 +61,7 @@ u32 HH_Class_Water_14(void *pBlock, ImpactQueue_Element *pElement) {
 
     switch (pThis->Step) {
     case 0:
-        func_00255940(pThis);
+        Water14_Object_Initialize(pThis);
         pThis->Step = 2;
     case 2:
         if ((D_011377EC >> 22) & 1) {
@@ -101,7 +101,7 @@ u32 HH_Class_Water_14(void *pBlock, ImpactQueue_Element *pElement) {
                 Wave_Element wave_element;
                 u32 x;
                 u32 z;
-                func_002559D0(pElement, &D_0039C010[area], &x, &z);
+                Water14_CurrentPosition_AreaIndex_Calculator(pElement, &D_0039C010[area], &x, &z);
                 wave_element.Enable = 1;
                 wave_element.Area = area;
                 wave_element.Impact_Grid_Index[0] = x;
@@ -157,7 +157,7 @@ u32 HH_Class_Water_14(void *pBlock, ImpactQueue_Element *pElement) {
                 f32 world_location[4];
                 sceVu0AddVector(world_location, pArea_Info->World_Location, pThis->Location_Defference);
                 HH_Class_WaterCommon_WaveArea_Calculator(pArea_Info, pThis->Wave_Info, 20, i);
-                func_00255BE0(pThis, pThis->pArea_Grid_Y_Value_Table[i], world_location,
+                Water14_Object_Draw(pThis, pThis->pArea_Grid_Y_Value_Table[i], world_location,
                               pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
             }
         }

@@ -5,7 +5,7 @@
 extern int _pMemroyBlock_Table[];
 
 int MemShareGetEffect2WorkAddr(void);
-int memAlign64End(int a0, int a1, int a2);
+int HH_MemoryManager_DesignateSize_Alignment64Address_Calculator(int a0, int a1, int a2);
 void wrapPrintf();
 
 static int MemoryBlock_Allocate(int a0, int a1) {
@@ -28,11 +28,11 @@ int HH_MemoryManager_MemoryBlock_All_Allocate(void) {
     if (ok) {
         base = p;
         MemoryBlock_Allocate(0, p);
-        p = memAlign64End(p, 0x60000, 1);
+        p = HH_MemoryManager_DesignateSize_Alignment64Address_Calculator(p, 0x60000, 1);
         MemoryBlock_Allocate(1, p);
-        p = memAlign64End(p, 0x80000, 1);
+        p = HH_MemoryManager_DesignateSize_Alignment64Address_Calculator(p, 0x80000, 1);
         MemoryBlock_Allocate(2, p);
-        p = memAlign64End(p, 0x44800, 4);
+        p = HH_MemoryManager_DesignateSize_Alignment64Address_Calculator(p, 0x44800, 4);
         wrapPrintf("All Allocate Size = %d kB\n", (unsigned int)(p - base) >> 10);
     }
     return ok;

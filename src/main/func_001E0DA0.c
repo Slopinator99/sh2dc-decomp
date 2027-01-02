@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
-/* itemApproachF: a name of ours, the original name is not known */
+/* move_near: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
-s32 itemApproachF(f32 d, f32 m, f32 a, f32 b)
+s32 move_near(f32 d, f32 m, f32 a, f32 b)
 {
   if (a < b)
   {

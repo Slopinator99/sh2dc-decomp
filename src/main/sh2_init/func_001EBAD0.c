@@ -12,9 +12,9 @@ s32 shCharacterInitCluster();
 s32 enemyWorkClear();
 s32 sh2gfw_srInit_ModelDrawWork();
 s32 kari_ChAlloc_Init();
-s32 shSdResetAll();
+s32 SeCallReset();
 s32 shSdClearWork();
-s32 shSdStageBankUpdate();
+s32 SeSoundLoad();
 s32 SeSoundManager();
 s32 shSdBgmIsStopped();
 s32 step_init_ONE();
@@ -34,7 +34,7 @@ s32 mariaSetHpByLevel();
 s32 lisSync();
 s32 CharaDataLoadItem();
 s32 CharaDataDeleteAll();
-s32 mcWorkInit();
+s32 mcInit();
 s32 optionApplyAll();
 s32 noiseInit();
 s32 shSdCall();
@@ -82,7 +82,7 @@ s32 systemHotInit(void) {
         if (temp_s2_2 == 0) {
             ___dbFlowSetCheckPoint("`hot init:sd reset'(sh2_init.c:" EACH("194", "194", "194", "194", "194", "189", "194") ")");
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
-            shSdResetAll();
+            SeCallReset();
 #endif
             shSdClearWork();
             fsSync(0, -1);
@@ -98,7 +98,7 @@ s32 systemHotInit(void) {
             break;
         case 1:
             ___dbFlowSetCheckPoint("`hot init:mc'(sh2_init.c:" EACH("221", "221", "221", "221", "221", "205", "221") ")");
-            mcWorkInit();
+            mcInit();
             D_0116A56C = 0;
             D_0116A568 = 0;
             D_0116A570 = 0xFFFFFF;
@@ -147,7 +147,7 @@ s32 systemHotInit(void) {
             break;
         case 8:
             ___dbFlowSetCheckPoint("`hot init:sd load'(sh2_init.c:" EACH("276", "276", "276", "276", "275", "259", "275") ")");
-            shSdStageBankUpdate();
+            SeSoundLoad();
             break;
         case 9:
         default:

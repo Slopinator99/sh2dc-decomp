@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* boatSetWaves: a name of ours, the original name is not known */
+/* BoatCheckEffect: the original name, found by its place between known functions and by its code */
 /* Boat oar sounds (src/Chacter/m3_boat.c, after BoatCheckOarStatus) */
 #include "sub_character.h"
 void charaGetUpperAnimeSpeed(SubCharacter *o);
@@ -22,7 +22,7 @@ inline float fabsf(register float x) {
     return x;
 }
 
-void boatSetWaves(void) {
+void BoatCheckEffect(void) {
     float l[4];
     float r[4];
     float vol;

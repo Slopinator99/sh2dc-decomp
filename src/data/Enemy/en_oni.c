@@ -12,12 +12,12 @@ void enONICtrlSleep();
 void enONICtrlSuicide();
 void enONICtrlWait();
 void enONICtrlWander();
-void func_0020FAF0();
+void enONICtrlAutomatic();
 void func_0020FE40();
 void func_00210900();
-void func_00210C20();
+void enONICtrlChase();
 void func_00211450();
-void func_002123F0();
+void enONICtrlDamage();
 void func_00212D40();
 
 f32 D_003744D0[14][4] = {
@@ -41,10 +41,10 @@ typedef struct { s16 v[5]; } T5S;
 T5S D_00374618 = { { 60, 180, 300, 3600, 3600 } };
 
 typedef struct { void * f[6]; } TB;
-TB D_00374630 = { { (void *)enDummyCtrl, (void *)func_0020FAF0, (void *)enONICtrlSleep, (void *)enONICtrlGoPlayable, (void *)func_0020FE40, (void *)enONICtrlHand } };
+TB D_00374630 = { { (void *)enDummyCtrl, (void *)enONICtrlAutomatic, (void *)enONICtrlSleep, (void *)enONICtrlGoPlayable, (void *)func_0020FE40, (void *)enONICtrlHand } };
 
 typedef struct { void * f[12]; } __attribute__((aligned(16))) CtrlTable;
-CtrlTable D_00374650 = { { (void *)enONICtrlWander, (void *)func_00210900, (void *)func_00210C20, (void *)func_00211450, (void *)enONICtrlWait, (void *)enONICtrlBerserk, (void *)enONICtrlAttack, (void *)enONICtrlAttack3, (void *)func_002123F0, (void *)enONICtrlConfuse, (void *)enONICtrlSuicide, (void *)func_00212D40 } };
+CtrlTable D_00374650 = { { (void *)enONICtrlWander, (void *)func_00210900, (void *)enONICtrlChase, (void *)func_00211450, (void *)enONICtrlWait, (void *)enONICtrlBerserk, (void *)enONICtrlAttack, (void *)enONICtrlAttack3, (void *)enONICtrlDamage, (void *)enONICtrlConfuse, (void *)enONICtrlSuicide, (void *)func_00212D40 } };
 
 typedef struct { float f[5]; } F5;
 F5 D_00374680 = { { 0.6f, 0.8f, 1.0f, 1.0f, 1.0f } };

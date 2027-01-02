@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enBOSCheckGrab: a name of ours, the original name is not known */
+/* enBOSCheckNearPlayer: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "enemy_work.h"
 
@@ -11,7 +11,7 @@ typedef struct {
     s8 p00[0xE8];
     /* 0xE8 */ s32 y_speed;
 } EnBosLocal;
-void enBOSCheckGrab(EnLOCAL_DATA *arg0) {
+void enBOSCheckNearPlayer(EnLOCAL_DATA *arg0) {
     if (((enCheckNearPlayer(200.0f, (s8 *)arg0, (s8 *)arg0 + 0xD4, (s8 *)arg0 + 0xD8) != 0) || ((enemyIsPlayerSwinging() != 0) && (arg0->p_dist < 750.0f))) && (arg0->scp->pos.y < -16950.0f)) {
         ((EnBosLocal *)arg0)->y_speed = 0x43FA0000;
     }

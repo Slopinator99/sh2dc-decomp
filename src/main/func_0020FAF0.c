@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enONICtrlMain20FAF0: a name of ours, the original name is not known */
+/* enONICtrlAutomatic: the original name, found by its place between known functions and by its code */
 /* ONI per-frame control (calls the enONICtrl* state handler for e->x2; placed by address after enONICtrlMain) */
 typedef struct {
     char pad000[0x34];
@@ -27,13 +27,13 @@ typedef void (*CtrlFn)(Enemy *e);
 typedef struct {
     CtrlFn f[12];
 } __attribute__((aligned(16))) CtrlTable;
-void enemySetTargetHuman(Enemy *e, int n);
+void enSetBattleTarget(Enemy *e, int n);
 int enGetMode(void);            /* enGetMode */
 void enFlagResetNoDamage(Enemy *e);       /* enFlagResetNoDamage */
 void enONIStartDeath(Enemy *e);
 int enReduceTimer(Enemy *e);        /* enReduceTimer */
 float shGetDT(void);          /* shGetDT */
-void enONIExecAnime(Enemy *e);
+void enONIAnimeExec(Enemy *e);
 int enemyIsOnScreen(Enemy *e);
 void shSinCosV_Scale(float *v, float a, float s);     /* shSinCosV_Scale */
 void enMoveExec(Enemy *e);       /* enMoveExec */
@@ -42,10 +42,10 @@ void enSleepIn(Enemy *e);       /* enSleepIn */
 extern CtrlTable D_00374650;
 extern float warp_check;
 
-void enONICtrlMain20FAF0(Enemy *e) {
+void enONICtrlAutomatic(Enemy *e) {
     CtrlTable t = D_00374650;
 
-    enemySetTargetHuman(e, 0);
+    enSetBattleTarget(e, 0);
     if (e->x4 == 2 && enGetMode() < 3 && warp_check <= 0.0f) {
         enFlagResetNoDamage(e);
         if (enGetMode() < 2 && e->x2 < 8 && e->xC8->x2 < 8) {
@@ -70,7 +70,7 @@ void enONICtrlMain20FAF0(Enemy *e) {
             e->model->x164 = 0.0f;
         }
     }
-    enONIExecAnime(e);
+    enONIAnimeExec(e);
     if (e->x4 == 2 && enGetMode() >= 2 && enemyIsOnScreen(e) == 0) {
         shSinCosV_Scale(e->x40, e->model->rot, 250.0f * (float)(enGetMode() - 1));
     }

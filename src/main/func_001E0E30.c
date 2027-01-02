@@ -1,11 +1,11 @@
-/* itemIsUsable: a name of ours, the original name is not known */
+/* command_kind: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 
 extern u32 D_011377BC;
 extern u32 D_011377FC;
 
-s32 itemIsUsable(u32 arg0) {
+s32 command_kind(u32 arg0) {
     if ((arg0 == V2001(0x1F, 0x1C)) && !((D_011377BC >> 0xF) & 1)) {
         return 0xC;
     }

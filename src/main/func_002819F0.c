@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* pssCheckSkipButton: a name of ours, the original name is not known */
+/* pssCheckMovieCancel: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
 s32 shPadSet();
@@ -8,7 +8,7 @@ s32 pssSetControlData();
 extern s32 D_01222E90;
 extern s32 D_01222EB8;
 
-void pssCheckSkipButton(void) {
+void pssCheckMovieCancel(void) {
     if (D_01222E90 == 4) {
         shPadSet(D_01222E90);
         if (shPadGetTrigger(0, 0x40000000000000LL) != 0) {

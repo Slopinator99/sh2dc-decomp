@@ -6,7 +6,7 @@
 typedef int u128 __attribute__((mode(TI)));
 #pragma fast_fptosi on
 extern MC_WORK2 *D_011F3300; extern u64 *D_0064D810;
-f32 shGetDT(void); void fontSetColorTable(s32); void fontSetYesNo(s32); s32 shPadGetTrigger(s32, u64); void SeCall(s32, f32, void *); void spkOpenDGiftag(u64, s32, s32, s32); void spkCloseGiftag(void); s32 spkDmaKick(void); void d1cSend(s32);
+f32 shGetDT(void); void fontSetColor(s32); void fontSetYesNo(s32); s32 shPadGetTrigger(s32, u64); void SeCall(s32, f32, void *); void spkOpenDGiftag(u64, s32, s32, s32); void spkCloseGiftag(void); s32 spkDmaKick(void); void d1cSend(s32);
 static inline void pp(register u64 v) {
     register u64 *p = D_0064D810;
     D_0064D810 = p + 1;
@@ -27,7 +27,7 @@ s32 logoTellYesNo(void) {
         n = 32.0f * (D_011F3300->menu_count / 0.5f);
     }
     y = 0x182;
-    fontSetColorTable(0);
+    fontSetColor(0);
     fontSetYesNo(y);
     a = 0;
     if (shPadGetTrigger(0, 0x2200200)) {

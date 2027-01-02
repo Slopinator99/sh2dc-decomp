@@ -20,7 +20,7 @@ extern s32 D_011800E0;
 s32 ChizuSelect(void);
 void ChizuMarkerDraw(void);
 void ChizuConnectArrowDraw(void);
-void mapDrawPlayerMark(void);
+void ChizuCurrentPositionDraw(void);
 void ChizuDisplay(void) {
     Picture pic;
     f32 x0;
@@ -76,7 +76,7 @@ void ChizuDisplay(void) {
     ChizuMarkerDraw();
     ChizuConnectArrowDraw();
     if (D_011800E0 == ChizuSelect()) {
-        mapDrawPlayerMark();
+        ChizuCurrentPositionDraw();
     }
     d1cSend(spkDmaKick());
 }

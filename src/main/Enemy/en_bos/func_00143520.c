@@ -6,7 +6,7 @@
 typedef int u128 __attribute__((mode(TI)));
 
 
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); void enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDeath(EnLOCAL_DATA *); void enBOSSetAnime(EnLOCAL_DATA *, s32);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); void enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDeath(EnLOCAL_DATA *); void enBOSAnimeSet(EnLOCAL_DATA *, s32);
 s32 enBOSCheckDamage(EnLOCAL_DATA *dp) {
     EnLOCAL_DATA *tp;
     if (enCheckDamage(dp) == 0) {
@@ -33,7 +33,7 @@ s32 enBOSCheckDamage(EnLOCAL_DATA *dp) {
         return 2;
     }
     if ((dp->anim == 1 && dp->last_atk != 2 && dp->last_atk != 1) || dp->last_atk == 0xE || dp->last_atk == 0x11 || dp->last_atk == 0x15 || dp->last_atk == 0x16) {
-        enBOSSetAnime(dp, 8);
+        enBOSAnimeSet(dp, 8);
         return 1;
     }
     return 0;

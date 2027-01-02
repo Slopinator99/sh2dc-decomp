@@ -17,8 +17,8 @@ extern s32 D_01F2C35C, D_01F2C3A4;
 extern QuadWord D_01F2C3D0, D_01F2C3F0;
 extern s32 D_01F2C360, D_01F2C370, D_01F2C3E0, D_01F2C3A0, D_01F2C400, D_11C1E80;
 void ConnectCharaWorkAdminOut(s32);
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 void DramaDemoFade();
 void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
@@ -46,8 +46,8 @@ s32 func_01F25840(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         shCharacterSetPosAfterDemo(-1.5707964f, PL, &D_01F2C3D0);
         D_1144FB8 = 0;
         D_1137700.i = 0;
@@ -128,7 +128,7 @@ s32 func_01F25840(void) {
         shCharacter_Manage_Delete(0, 0x200, 0);
         shCharacterSetPosAfterDemo(0.0f, PL, &D_01F2C3F0);
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         PlayerEventMoveCancel();
         return 1;
     }

@@ -17,7 +17,7 @@ void enInitPath(f32, f32 *);
 s32 enSetPath(void *, f32 *, f32 *);
 void enTYUCheckWall(void *);
 s32 enTYUCanSeePlayer(void *);
-void enTYUSetAnime(void *, s32);
+void enTYUAnimeSet(void *, s32);
 float enTYUGetSpeed(void);
 void enTYUSoundMove(void *);
 void shSinCosV_Scale(f32 *, f32, f32);
@@ -36,7 +36,7 @@ void enTYUCtrlEscape(EnLOCAL_DATA *arg0) {
         return;
     }
     if (arg0->slv == 0) {
-        enTYUSetAnime(arg0, 1);
+        enTYUAnimeSet(arg0, 1);
         enInitPath(arg0->scp->rot.y, (f32 *)((s8 *)arg0 + 0x24));
         enFlagSetRotFloor(arg0);
         arg0->slv += 1;

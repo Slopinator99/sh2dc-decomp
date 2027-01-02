@@ -10,7 +10,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern volatile s32 D_1137884;
 extern volatile s32 D_1137880;
@@ -28,7 +28,7 @@ s32 func_01F25720(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         V2001(D_1137884, D_1137880) |= V2001(4, 8192);
         SeCallPos(0x4A3C, 1.0f, &D_01F27880, 0);
         fontMessageNum(&D_11D1E80, 4);
@@ -57,7 +57,7 @@ s32 func_01F25720(void) {
         }
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

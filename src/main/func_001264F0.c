@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* targetFindInFront: a name of ours, the original name is not known */
+/* shBattleGetTargetEnemy: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 
@@ -29,7 +29,7 @@ static inline f32 dist3(register f32 *a, register f32 *b) {
     }
     return d;
 }
-S *targetFindInFront(S *p) {
+S *shBattleGetTargetEnemy(S *p) {
     f32 pos[4];
     s32 res[16];
     s32 i;

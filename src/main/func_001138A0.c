@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* playerWorkInit: a name of ours, the original name is not known */
+/* PlayerInitOnConnect: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "sub_character.h"
 #include "sh2_types.h"
@@ -8,7 +8,7 @@ typedef int u128 __attribute__((mode(TI)));
 extern SubCharacter *volatile D_003FF780; extern _CL_HITPOLY_COLUMN D_003FFA40, D_003FFA70; extern f32 D_003FFAA0, D_003FFAA4;
 extern s32 D_003FF8B4, D_003FF8B0; extern f32 D_003FF7A4;
 void playerSetRoomLimit(void); s32 RoomNameJms(void); void playerAnimeStateClear(void); void playerResetMoveAngle(SubCharacter *);
-void playerWorkInit(void) {
+void PlayerInitOnConnect(void) {
 
     D_003FFA70.kind = 1;
     D_003FFA40.kind = 1;

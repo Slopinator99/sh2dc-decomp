@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* playerGetKeyState: a name of ours, the original name is not known */
+/* PlayerEventButtonCheck: the original name, found by its place between known functions and by its code */
 typedef struct {
     unsigned char lo : 4;
     unsigned char hi : 4;
@@ -17,7 +17,7 @@ extern unsigned char D_01236254;
 extern int D_003FF780;
 extern unsigned char D_003FF7E5;
 
-int playerGetKeyState(int kind) {
+int PlayerEventButtonCheck(int kind) {
     int ok = 0;
     unsigned int v;
 

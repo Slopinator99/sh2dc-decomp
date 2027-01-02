@@ -1,5 +1,5 @@
 /* CFLAGS: -O1,p */
-/* charaCopyAnimeFromPartner: a name of ours, the original name is not known */
+/* shCharacterAnimeCopyForReverseModel: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sh2_types.h"
@@ -10,7 +10,7 @@ s8 *shCharacterGetSubCharacter(u16, s16);
 s32 playerGetWeapon(void);
 void shUpdateWeaponMatrixAfterAnime(s8 *, s16);
 /* What the code shows of this data; names of the fields are ours. */
-void charaCopyAnimeFromPartner(SubCharacter *dp) {
+void shCharacterAnimeCopyForReverseModel(SubCharacter *dp) {
     SubCharacterDisp *p;
 
     p = (SubCharacterDisp *)shCharacterGetSubCharacter(dp->kind - 0x20, -1);

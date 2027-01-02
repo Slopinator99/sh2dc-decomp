@@ -22,7 +22,7 @@ typedef struct {
     Vec4 pos;           /* 0x10 */
 } PoolElem;
 void *HH_Vif1Packet_Current_Get(void);                          /* HH_Vif1Packet_Current_Get */
-int effectIsFlashlightOn(void);
+int HH_ClassWrapper_SpotLight_Enable_Check(void);
 float HH_ClassWrapper_SpotLight_ColorRatio_Calculator(Vec4 *pos, Vec4 *dir, float *p, float a, float b);
 float HH_ClassWrapper_Float_Clamp(float x, float lo, float hi);   /* clamp */
 void HH_ClassWrapper_WorldScreenMatrix_Get(Mat4 *m);                        /* HH_ClassWrapper_WorldScreenMatrix_Get */
@@ -69,7 +69,7 @@ unsigned int WaterPool00_Object_Draw(PoolObj *pThis, PoolElem *pElement) {
     pPk = HH_Vif1Packet_Current_Get();
     pVertex = D_003A62F0;
     pUv = D_003A6730[pThis->uv];
-    if (effectIsFlashlightOn()) {
+    if (HH_ClassWrapper_SpotLight_Enable_Check()) {
         D_0120E350 = HH_ClassWrapper_SpotLight_ColorRatio_Calculator(&pos, &dir, lwm.m[3], parameter, parameter);
         D_0120E350 = HH_ClassWrapper_Float_Clamp(D_0120E350, 0.2f, 1.0f);
     } else {

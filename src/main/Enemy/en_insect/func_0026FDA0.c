@@ -6,9 +6,9 @@
 typedef struct {
     void (*f[5])(EnLOCAL_DATA *);
 } CtrlTbl;
-void enemySetTargetHuman(EnLOCAL_DATA *e, int a);
+void enSetBattleTarget(EnLOCAL_DATA *e, int a);
 SubCharacter *enINSGetSubCharacter(EnLOCAL_DATA *e); /* enINSGetSubCharacter */
-void enemySetMoveTarget(EnLOCAL_DATA *e, float a, float b);
+void enSetHP(EnLOCAL_DATA *e, float a, float b);
 void enSoundCall3D(int id, float *pos, float vol); /* enSoundCall3D */
 void enINSUpdateClock(EnLOCAL_DATA *e);
 void enMoveExec(EnLOCAL_DATA *e); /* enMoveExec */
@@ -23,7 +23,7 @@ void enINSCtrlMain(EnLOCAL_DATA *e) {
     register float *d;
     register float *s;
 
-    enemySetTargetHuman(e, 1);
+    enSetBattleTarget(e, 1);
     if (e->sslv == -1) {
         n = enINSGetSubCharacter(e);
         d = &n->pos.x;
@@ -46,7 +46,7 @@ void enINSCtrlMain(EnLOCAL_DATA *e) {
         e->scp = n;
         n->battle.status = 0;
         e->sslv = 0;
-        enemySetMoveTarget(e, 1.0f, 1.0f);
+        enSetHP(e, 1.0f, 1.0f);
         e->slv = 0;
         if (e->mlv < 3) {
             float v = 0.7f;

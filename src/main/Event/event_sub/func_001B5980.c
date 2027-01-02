@@ -10,7 +10,7 @@ int ItemUse(s32);
 void fontClear(void);
 void fontMessageNum(char *, s32);
 int fontGetStatus(void);
-void playerSetEventFlag4000(s32, s32);
+void SCNowPlayableEventSwitch(s32, s32);
 extern int D_003FF780;
 extern int D_01137710;
 extern int ev_s_step;
@@ -20,7 +20,7 @@ s32 EvSubItemUse0(s32 kind, s32 message, s32 se, s32 stereo, f32 *pos, s32 xxx) 
     switch (ev_s_step) {
     case 0:
         if (xxx != 0) {
-            playerSetEventFlag4000(D_003FF780, 1);
+            SCNowPlayableEventSwitch(D_003FF780, 1);
         }
         ItemUse(kind);
         fontMessageNum(D_011C1E80, message & 0xFFFF);
@@ -48,7 +48,7 @@ s32 EvSubItemUse0(s32 kind, s32 message, s32 se, s32 stereo, f32 *pos, s32 xxx) 
         break;
     case 2:
         if (xxx != 0) {
-            playerSetEventFlag4000(D_003FF780, 0);
+            SCNowPlayableEventSwitch(D_003FF780, 0);
         }
         return 1;
     }

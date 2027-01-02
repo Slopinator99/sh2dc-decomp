@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* shSdBgmUpdate: a name of ours, the original name is not known */
+/* SeBgmManager: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "sh_vu_inline.h"
 #include "sub_character.h"
@@ -53,7 +53,7 @@ void sndGetSoundAryByCharaPos(Sound *);
 /* an assertion that does nothing in the released game, its test is still compiled */
 #define ASSERT(c) ((c) ? (void)0 : (void)0)
 
-void shSdBgmUpdate(void) {
+void SeBgmManager(void) {
     s32 i;
     s32 in;
     s32 out;

@@ -15,7 +15,7 @@ extern McSys *D_011F32D0;
 extern Playing_Info D_012361E0;
 extern int D_011F3310;
 void shQzero(void *p, int size);          /* shQzero */
-void mcPushJob(signed char kind, signed char id, short arg);
+void mcSetJob(signed char kind, signed char id, short arg);
 void func_002984B8(void *dst, void *src, int n);    /* memcpy */
 void mcSetSystemData(void *a, void *b);
 
@@ -30,12 +30,12 @@ int mcAutoLoadStep(void) {
         D_011F32D0->x490 = 0;
         D_011F32D0->x498 = 0.0f;
         D_011F32D0->x49C = 0;
-        mcPushJob(0x17, 0, 0);
+        mcSetJob(0x17, 0, 0);
         D_011F32D0->step++;
         break;
     case 1:
         if (McJobEmpty()) {
-            mcPushJob(0x17, 1, 0);
+            mcSetJob(0x17, 1, 0);
             D_011F32D0->step++;
         }
         break;

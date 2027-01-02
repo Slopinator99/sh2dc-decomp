@@ -7,14 +7,14 @@ s32 enReduceHP();
 s32 enCheckDamage();
 s32 enCheckSpray();
 s32 enCheckDeath();
-s32 enemyCountKill();
+s32 enKillCountUp();
 s32 enGetPlayerWeapon();
 s32 enemyGetOneHitMode();
 s32 enFlagResetCritical();
 void enSoundCall(int, void *, f32);
 s32 enSoundStop();
 s32 enEDBGetDamageMotion();
-s32 enEDBSetAnimeForce();
+s32 enEDBAnimeReset();
 
 void enEDBCtrlDamage(EnLOCAL_DATA *dp, s32 state) {
     s32 r;
@@ -26,7 +26,7 @@ void enEDBCtrlDamage(EnLOCAL_DATA *dp, s32 state) {
             { dp->mlv = 8; dp->slv = 0; };
             return;
         }
-        enEDBSetAnimeForce(dp, enEDBGetDamageMotion(dp));
+        enEDBAnimeReset(dp, enEDBGetDamageMotion(dp));
         if (dp->endurance <= 0.0f) {
             dp->endurance = dp->endurance_max;
         }
@@ -45,7 +45,7 @@ void enEDBCtrlDamage(EnLOCAL_DATA *dp, s32 state) {
             enSoundStop(0x471E);
             one = 1.0f;
             enSoundCall(0x471F, (s8 *)dp->scp + 0x20, one);
-            enemyCountKill(dp);
+            enKillCountUp(dp);
             { dp->mlv = 9; dp->slv = 0; };
             return;
         }

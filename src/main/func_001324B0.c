@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* shadowLightFindForChara: a name of ours, the original name is not known */
+/* sh2gfw_Get_ShadowLight: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -10,7 +10,7 @@ s32 shadowLightCalcSource(s32, s32, s32, s32);
 #ifdef VERSION_2001
 /* shadowLightCalcSource is part of this function in 2001 */
 typedef struct { s8 p0[0x10]; f32 f10, f14, f18, f1C; f32 p[4]; f32 q[4]; } Wd; typedef struct { SubCharacter *ch; Wd *w; s16 kind; s8 p[6]; } Tb;  extern Tb D_004C1284[]; extern SubCharacter *D_0064FD94;  s32 sh2gfw_Get_NightOrDay(void); f32 *drawEnvGetLightSource(s32 *); void sceVu0CopyVector(f32 *, f32 *); void sh2gde_getspotKTParams(f32 *, f32 *, f32 *, f32 *, s32); s32 drawEnvGetFlashlightState(void); void shGetJamesLightPos(f32 *, f32 *); f32 *drawEnvGetParamD0(void); f32 *drawEnvGetParamE0(void); void sceVu0SubVector(f32 *, f32 *, f32 *); void sceVu0Normalize(f32 *, f32 *);
-s32 shadowLightFindForChara(s32 flag, f32 *a, f32 *b, f32 *c, SubCharacter *key) {
+s32 sh2gfw_Get_ShadowLight(s32 flag, f32 *a, f32 *b, f32 *c, SubCharacter *key) {
     s32 i;
     s32 v;
     SubCharacter *ch;
@@ -87,7 +87,7 @@ s32 shadowLightFindForChara(s32 flag, f32 *a, f32 *b, f32 *c, SubCharacter *key)
     }
 }
 #else
-s32 shadowLightFindForChara(s32 flag, s32 a, s32 b, s32 c, s32 key) {
+s32 sh2gfw_Get_ShadowLight(s32 flag, s32 a, s32 b, s32 c, s32 key) {
     s32 i;
     s32 v;
 

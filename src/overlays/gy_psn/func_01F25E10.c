@@ -2,8 +2,8 @@
 #include "types.h"
 #include "version.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -55,9 +55,9 @@ s32 func_01F25E10(void) {
     switch (temp_v1) {
     case 0:
         V2001(D_11378AC |= 0x400000, D_11378AC |= 0x2);
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         ScreenEffectFadeStart(3, 0.0f);
-        playerRequestEventAnime(0x4E21);
+        PlayerEventAnimeSet(0x4E21);
         FcRead(&D_3D2CF0, gameGetReadBuffer());
         ST(0x1B);
     case 0x1B:
@@ -143,7 +143,7 @@ s32 func_01F25E10(void) {
         layer_adr &= ~0x1000000;
         layer_adr &= ~0x2000000;
         layer_adr &= ~0x4000000;
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

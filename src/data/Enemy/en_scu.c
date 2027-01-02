@@ -15,11 +15,11 @@ void enSCUCtrlPrecaution();
 void enSCUCtrlWaitCar();
 void enSCUCtrlWander();
 void enWaitRegenerate();
-void func_00148230();
-void func_00165920();
-void func_00165A90();
-void func_00165B40();
-void func_001686F0();
+void enDyingExec();
+void enSCUCtrlAutomatic();
+void enSCUCtrlSleep();
+void enSCUCtrlGoPlayable();
+void enSCUCtrlDown();
 
 char D_002D3E50[144] = {
     -118, 19, 0, 0, -118, 19, 1, 0, -119, 19, 1, 0, -115, 19, 0, 0, -114, 19, 0, 0, -113, 19, 0, 0, -112, 19, 0, 0,
@@ -30,10 +30,10 @@ char D_002D3E50[144] = {
 };
 
 typedef struct { void (*f[7])(s8 *); } Tbl;
-Tbl D_002D43A0 = { { (void *)enDummyCtrl, (void *)func_00165920, (void *)func_00165A90, (void *)func_00165B40, (void *)enSCUCtrlEvent, (void *)enSCUCtrlHand, (void *)enWaitRegenerate } };
+Tbl D_002D43A0 = { { (void *)enDummyCtrl, (void *)enSCUCtrlAutomatic, (void *)enSCUCtrlSleep, (void *)enSCUCtrlGoPlayable, (void *)enSCUCtrlEvent, (void *)enSCUCtrlHand, (void *)enWaitRegenerate } };
 
 typedef struct { void * f[12]; } TB;
-TB D_002D43C0 = { { (void *)enSCUCtrlWander, (void *)enSCUCtrlPrecaution, (void *)enSCUCtrlChase, (void *)enSCUCtrlBackward, (void *)enSCUCtrlAmbush, (void *)enSCUCtrlWaitCar, (void *)enSCUCtrlCrawl, (void *)enSCUCtrlAttack, (void *)enSCUCtrlDamage, (void *)enSCUCtrlConfuse, (void *)func_001686F0, (void *)func_00148230 } };
+TB D_002D43C0 = { { (void *)enSCUCtrlWander, (void *)enSCUCtrlPrecaution, (void *)enSCUCtrlChase, (void *)enSCUCtrlBackward, (void *)enSCUCtrlAmbush, (void *)enSCUCtrlWaitCar, (void *)enSCUCtrlCrawl, (void *)enSCUCtrlAttack, (void *)enSCUCtrlDamage, (void *)enSCUCtrlConfuse, (void *)enSCUCtrlDown, (void *)enDyingExec } };
 
 typedef struct { s16 v[5]; } S16x5;
 S16x5 D_002D43F0 = { { 0, 10, 30, 60, 100 } };

@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* mcBootCheckStep: a name of ours, the original name is not known */
+/* mcStartCheck: the original name, found by its place between known functions and by its code */
 /* RODATA: 0x3C88A0 */
 #include "types.h"
 #include "version.h"
@@ -8,21 +8,21 @@
 
 extern MC_WORK2 *D_011F3300;
 extern MC_WORK D_011F3310;
-void mcCancelCheckJobs(s8); void mcWorkInit(void); void func_00224760(void); void mcClearActiveFlag(void); void mcRequestLoad(s8); void mcLoadData2(s8, s16);
+void mcSetGetInfo(s8); void mcInit(void); void mcExec(void); void mcStepInit(void); void mcSearchDir(s8); void mcLoadData2(s8, s16);
 
-s32 mcBootCheckStep(void) {
+s32 mcStartCheck(void) {
     s32 i;
 
     if (!(D_011F3310.status & 4)) {
         D_011F3310.x04 = -1;
-        mcWorkInit();
+        mcInit();
         D_011F3310.status |= 4;
     }
-    func_00224760();
+    mcExec();
     switch (D_011F3300->menu_step) {
     case 0:
         for (i = 0; i < 2; i++) {
-            mcCancelCheckJobs(i);
+            mcSetGetInfo(i);
             D_011F3300->portstatus[i] = 1;
         }
         D_011F3300->autoload = -1;
@@ -36,7 +36,7 @@ s32 mcBootCheckStep(void) {
         if (D_011F3300->job_num == D_011F3300->job_end) {
             for (i = 0; i < 2; i++) {
                 if (D_011F3300->portstatus[i] < 2) {
-                    mcClearActiveFlag();
+                    mcStepInit();
                     break;
                 }
             }
@@ -73,11 +73,11 @@ s32 mcBootCheckStep(void) {
             return -2;
         }
         if ((a == 2 || a == 3) && !(D_011F3300->menu_info & 1)) {
-            mcRequestLoad(0);
+            mcSearchDir(0);
             D_011F3300->menu_step = V2001(5, 2);
         }
         if ((b == 2 || b == 3) && !(D_011F3300->menu_info & 2)) {
-            mcRequestLoad(1);
+            mcSearchDir(1);
             D_011F3300->menu_step = V2001(5, 2);
         }
         break;
@@ -85,7 +85,7 @@ s32 mcBootCheckStep(void) {
 #ifndef VERSION_2001
     case 5:
         if (D_011F3300->portstatus[D_011F3300->port] != 2 && D_011F3300->portstatus[D_011F3300->port] != 3) {
-            mcClearActiveFlag();
+            mcStepInit();
         } else if (D_011F3300->job == 4) {
             D_011F3300->menu_step = 2;
         }
@@ -93,7 +93,7 @@ s32 mcBootCheckStep(void) {
 #endif
     case 2:
         if (D_011F3300->portstatus[D_011F3300->port] != 2 && D_011F3300->portstatus[D_011F3300->port] != 3) {
-            mcClearActiveFlag();
+            mcStepInit();
         } else if (D_011F3300->dirnum == -1) {
             s32 n;
             if (D_011F3300->menu_num[0] != -1) {
@@ -143,7 +143,7 @@ s32 mcBootCheckStep(void) {
             || ((D_011F3300->portstatus[0] == 2 || D_011F3300->portstatus[0] == 3) && D_011F3300->dirstatus[0][0] == 0) || ((D_011F3300->portstatus[1] == 2 || D_011F3300->portstatus[1] == 3) && D_011F3300->dirstatus[1][0] == 0)
 #endif
             ) {
-            mcClearActiveFlag();
+            mcStepInit();
         }
         break;
     }

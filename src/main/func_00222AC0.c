@@ -5,12 +5,12 @@
 #include "sub_character.h"
 #include "vector_types.h"
 int enGetMode();                                        /* enGetMode */
-void enemySetTargetHuman(EnLOCAL_DATA *e, int a);
+void enSetBattleTarget(EnLOCAL_DATA *e, int a);
 void enSetSize(EnLOCAL_DATA *e, float a, float b, float c, float d); /* enSetSize */
-void enemySetMoveTarget(EnLOCAL_DATA *e, float a, float b);
+void enSetHP(EnLOCAL_DATA *e, float a, float b);
 void enFlagSetMoved(EnLOCAL_DATA *e);                                 /* enFlagSetMoved */
 void enemyClearDownFlags(EnLOCAL_DATA *e);
-void enARMSetAnime(EnLOCAL_DATA *e, int m);
+void enARMAnimeSet(EnLOCAL_DATA *e, int m);
 int enCheckSleepIn(EnLOCAL_DATA *e);                                  /* enCheckSleepIn */
 void enSleepIn(EnLOCAL_DATA *e);                                 /* enSleepIn */
 extern Float5 D_00376EE0;
@@ -22,10 +22,10 @@ void enARMInit(EnLOCAL_DATA *e) {
     e->kind2 = 1;
     e->mlv = 0;
     e->slv = 0;
-    enemySetTargetHuman(e, 0);
+    enSetBattleTarget(e, 0);
     enSetSize(e, 300.0f, 500.0f, 600.0f, 600.0f);
     e->type = 3;
-    enemySetMoveTarget(e, t.v[m], t.v[m]);
+    enSetHP(e, t.v[m], t.v[m]);
     enFlagSetMoved(e);
     if (e->scp->en_first_status == 5) {
         enemyClearDownFlags(e);
@@ -35,7 +35,7 @@ void enARMInit(EnLOCAL_DATA *e) {
         e->slv = 0;
     } else {
         e->flag |= 0x8442;
-        enARMSetAnime(e, 1);
+        enARMAnimeSet(e, 1);
         e->u.arm.arm = -1;
         if (enCheckSleepIn(e) != 0) {
             enSleepIn(e);

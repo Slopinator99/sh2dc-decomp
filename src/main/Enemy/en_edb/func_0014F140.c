@@ -18,9 +18,9 @@ void enMoveAngle(f32, f32 *);
 void enInitPath(f32, f32 *);
 s32 enSetPath(void *, f32 *, f32 *);
 void enEDBClearMark(void *);
-s32 enEDBCheckDamage(void *);
-s32 enEDBCheckAttackStart(void *, f32);
-void enEDBSetAnime(void *, s32);
+s32 enEDBSetDamage(void *);
+s32 enEDBCanSeePlayer(void *, f32);
+void enEDBAnimeSet(void *, s32);
 void enEDBAutoRecovery(void *);
 int enEDBGetPunchLimit(void);
 void shSinCosV_Scale(f32, f32, f32 *);
@@ -35,7 +35,7 @@ void enEDBCtrlSearch(EnLOCAL_DATA *arg0) {
     s8 temp_s1;
 
     if (enCheckDamage(arg0) != 0) {
-        if (enEDBCheckDamage(arg0) != 0) {
+        if (enEDBSetDamage(arg0) != 0) {
             arg0->mlv = 7;
             arg0->slv = 0;
             return;
@@ -47,7 +47,7 @@ void enEDBCtrlSearch(EnLOCAL_DATA *arg0) {
         }
     }
     if (arg0->slv == 0) {
-        enEDBSetAnime(arg0, 2);
+        enEDBAnimeSet(arg0, 2);
         enInitPath(arg0->scp->rot.y, (f32 *)&arg0->path.angle);
         enSetTimer(arg0, 0x258);
         enEDBClearMark(arg0);
@@ -56,7 +56,7 @@ void enEDBCtrlSearch(EnLOCAL_DATA *arg0) {
         arg0->u.edb.pcount = 0;
         arg0->slv += 1;
     }
-    temp_v0 = enEDBCheckAttackStart(arg0, arg0->scp->rot.y);
+    temp_v0 = enEDBCanSeePlayer(arg0, arg0->scp->rot.y);
     switch (temp_v0) {
     case 3:
         arg0->mlv = 6;

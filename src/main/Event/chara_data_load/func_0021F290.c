@@ -8,7 +8,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 id; void *a, *b, *c; } Tb; typedef struct { s16 id, h2, h4, h6; s32 p8[2]; f32 x10, x14, x18; s8 p1C[0x14]; } El;
 typedef struct { s8 st; s8 p[0x33]; } Ch;
 extern Stage_Data *stage; extern Ch D_011F2B41[0x25]; extern u32 D_011377B0[]; extern Tb D_00375F60[], D_00376050[]; extern s8 D_003D1160[], D_003D1158[], D_003D1140[], D_003D1120[], D_003D1128[], D_003D3E08[]; extern u8 D_0123626C; extern s32 D_01101BA4;
-void CharaDataDeleteAll(s32); void func_00221CE0(s32); void shQzero(void *, s32); s32 CharaAdminEnemyEntryCheck(Enemy_List *, s32); void BgCharaRelocateSet(s32, f32, f32); s32 RoomName(s32, f32, f32); void CharaDataLoadExec(CharaData_EntryList *, s32, s32);
+void CharaDataDeleteAll(s32); void CharaDataDeleteExtra(s32); void shQzero(void *, s32); s32 CharaAdminEnemyEntryCheck(Enemy_List *, s32); void BgCharaRelocateSet(s32, f32, f32); s32 RoomName(s32, f32, f32); void CharaDataLoadExec(CharaData_EntryList *, s32, s32);
 static inline s32 flg(s16 n) {
     return (D_011377B0[n >> 5] >> (n & 31)) & 1;
 }
@@ -23,7 +23,7 @@ void CharaDataLoadRoom(s32 room) {
     if (stage->chara_data_clear && stage->chara_data_clear()) {
         CharaDataDeleteAll(0);
     }
-    func_00221CE0(1);
+    CharaDataDeleteExtra(1);
     n = 0;
     shQzero(list, sizeof(list));
     for (i = 0; i < V2001(0x25, 0x23); i++) {

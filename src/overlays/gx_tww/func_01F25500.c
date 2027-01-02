@@ -12,7 +12,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 typedef struct { u16 a; u16 b; } Pair;
 extern FloatInt D_1137700;
@@ -25,7 +25,7 @@ extern Pair D_01F2DF80[];
 extern s32 D_01F2DF90;
 extern f32 D_01F2DFA0;
 extern s32 D_11C1E80;
-void playerRequestEventAnimeHold();
+void PlayerEventAnimeSetDirect();
 void DramaDemoFade(void);
 void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
 void vcMoveAndSetCamera(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -45,8 +45,8 @@ s32 func_01F25500(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnimeHold(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSetDirect(0x65);
         vcSetEventCamParamRefView(&D_01F2DF40, 0, &D_01F2DF50, 0, D_01F2DF70, 1);
         vcMoveAndSetCamera(0, 0, 0, 0, 0, 0, 0, 0);
         shCharacterSetPosAfterDemo(PL, &D_01F2DF90, D_01F2DFA0);
@@ -82,7 +82,7 @@ s32 func_01F25500(void) {
         break;
     case 0xD:
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

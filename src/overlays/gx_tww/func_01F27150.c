@@ -16,7 +16,7 @@ extern s32 D_01F2E3A0;
 extern f32 D_01F2E3D0, D_01F2E3D4, D_01F2E3D8, D_01F2E3E0, D_01F2E3E4, D_01F2E3E8;
 extern f32 D_01F2E3F0, D_01F2E3F8;
 void gameWaitLoadAll();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 charaDataGetJamesAnime(s32, s32);
 void shCharacterPlayerModelToDrama(void);
 s32 shCharacterGetSubCharacter(s32, s32);
@@ -42,11 +42,11 @@ s32 func_01F27150(void) {
         p = (f32 *)PL;
         D_01F2E9A0 = p[8] - -88717.0f;
         D_01F2E9A8 = p[10] - 70440.0f;
-        playerSetEventFlag2000(p, 1);
+        SCNowDemoEventSwitch(p, 1);
         D_01F2EA08 = charaDataGetJamesAnime(PL, D_01F2EA08);
         shCharacterPlayerModelToDrama();
         o = shCharacterGetSubCharacter(0x105, 0);
-        playerSetEventFlag2000(o, 1);
+        SCNowDemoEventSwitch(o, 1);
         D_01F2EA00 = charaDataGetJamesAnime(o, D_01F2EA00);
         shCharacterMariaModelToDrama();
         ST(0x16);
@@ -58,7 +58,7 @@ s32 func_01F27150(void) {
         }
         break;
     case 0xD:
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         v[0] = D_01F2E3D0 + D_01F2E9A0;
         v[1] = D_01F2E3D4;
@@ -66,7 +66,7 @@ s32 func_01F27150(void) {
         charaDataGetJamesAnime(PL, D_01F2EA08);
         shCharacterSetPosAfterDemo(PL, v, D_01F2E3F0);
         o = shCharacterGetSubCharacter(0x105, 0);
-        playerSetEventFlag2000(o, 0);
+        SCNowDemoEventSwitch(o, 0);
         charaDataGetJamesAnime(o, D_01F2EA00);
         shCharacterMariaModelToPlayable();
         v[0] = D_01F2E3E0 + D_01F2E9A0;

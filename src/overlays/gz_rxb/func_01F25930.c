@@ -2,8 +2,8 @@
 #include "types.h"
 #include "version.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 s32 EvSubItemGet();
 
@@ -13,8 +13,8 @@ s32 func_01F25930(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(*(volatile s32 *)0x3FF780, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(*(volatile s32 *)0x3FF780, 1);
+        PlayerEventAnimeSet(0x65);
         *(volatile s32 *)0x01137720 = 0xA;
         *(volatile s32 *)0x01137718 = 0;
     case 0xA:
@@ -30,7 +30,7 @@ s32 func_01F25930(void) {
         }
         break;
     case 0xD:
-        playerSetEventFlag4000(*(volatile s32 *)0x3FF780, 0);
+        SCNowPlayableEventSwitch(*(volatile s32 *)0x3FF780, 0);
         return 1;
     }
     return 0;

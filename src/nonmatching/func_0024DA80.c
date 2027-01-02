@@ -1,7 +1,7 @@
 int *Free_WaveElement_Search();
 int *Oldest_WaveElement_Search();
 
-int func_0024DA80(int a0, int *a1) {
+int Water00_WaveElement_Addition(int a0, int *a1) {
     int *v = Free_WaveElement_Search();
 
     if (v == 0) {

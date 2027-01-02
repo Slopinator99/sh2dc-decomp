@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p --tu-callee */
-/* mcOpenCreate: a name of ours, the original name is not known */
+/* mcOpenWO: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "MC/mc_types.h"
@@ -9,7 +9,7 @@ extern MC_WORK2 *D_011F3300;
 extern s32 D_011F3310;
 extern s32 D_011F331C;
 #ifdef VERSION_2001
-/* from the same original file (mcFinishJob.c); dropped after compiling (tools/mwcc_post.py) */
+/* from the same original file (mcNextJob.c); dropped after compiling (tools/mwcc_post.py) */
 static int callee_func_00224020(s8 *a0, s8 *a1) {
     while (*a0 == *a1) {
         if (*a0 == 0) {
@@ -54,7 +54,7 @@ static McTableEntry *callee_func_0022A570(s8 *path) {
     return 0;
 }
 
-void mcOpenCreate(s8 *path)
+void mcOpenWO(s8 *path)
 {
     if (callee_func_0022A570(path) == 0 && D_011F3300->free[D_011F3300->job_port] <= 0) {
         callee_func_002240D0();
@@ -65,7 +65,7 @@ void mcOpenCreate(s8 *path)
     D_011F3310 |= 0x10000;
 }
 #else
-void mcOpenCreate(s32 arg0)
+void mcOpenWO(s32 arg0)
 {
   int new_var;
   new_var = 0x10000;

@@ -8,12 +8,12 @@
 void FcRead();
 void CharaDataLoadDemo();
 s32 charaDataRead();
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 EvSubQuestion();
 s32 fontGetStatus();
 void CharaDataLoadCancel();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void CharaAdminPlayableDisplay();
 void charaDataRegister();
 s32 DramaDemoMain();
@@ -43,8 +43,8 @@ s32 func_01F25990(void) {
         FcRead(&D_3D2C50, b);
         CharaDataLoadDemo(&D_01F26520, 1);
         *(s32 *)0x01F26580 = charaDataRead(&D_3D2C40, 0x100);
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         ST(0x1E);
     case 0x1E:
         if (EvSubQuestion(0) == 0) {
@@ -59,7 +59,7 @@ s32 func_01F25990(void) {
         break;
     case 0x17:
         CharaDataLoadDemo(&D_01F26520, 0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         CharaAdminPlayableDisplay(0);
         charaDataRegister(0x40B, &D_3D2C40, *(s32 *)0x01F26580, 0);
         ST(0x18);
@@ -88,7 +88,7 @@ s32 func_01F25990(void) {
         break;
     case 6:
         CharaDataDeleteOne(0x103);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         PP[8] = -20418.5996f;
         PP[10] = -183079.047f;
@@ -97,7 +97,7 @@ s32 func_01F25990(void) {
         vcReturnPreAutoCamWork(1);
     case 0xD:
         func_221CE0(0);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

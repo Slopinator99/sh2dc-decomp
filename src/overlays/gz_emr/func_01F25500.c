@@ -20,7 +20,7 @@ extern s8 D_01F27700[], D_01F27710[], D_3D0730[];
 extern s8 D_01F27720[], D_01F27760[];
 extern f32 D_01F27770, D_01F27778, D_01F27780;
 SubCharacter *shCharacterGetSubCharacter();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void shCharacterPlayerModelToPlayable();
 void sh2gfw_Set_FilterBlur();
 void sh2gfw_Reset_FilterCommand();
@@ -46,7 +46,7 @@ s32 func_01F25500(void) {
     case 0:
         D_01F276D4 = D_01F27B08;
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(D_3FF780, 1);
+        SCNowDemoEventSwitch(D_3FF780, 1);
         D_1144FB0 = 0.0f;
         ST(0x16);
     case 0x16:
@@ -101,7 +101,7 @@ s32 func_01F25500(void) {
         sh2gfw_Reset_FilterCommand();
         shCharacter_Manage_Delete(0, 0x103, 0);
         CharaDataDeleteOne(0x109);
-        playerSetEventFlag2000(D_3FF780, 0);
+        SCNowDemoEventSwitch(D_3FF780, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

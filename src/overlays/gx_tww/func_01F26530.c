@@ -23,8 +23,8 @@ extern f32 D_12361F4, D_1137BAC;
 extern QuadWord D_01F2E220, D_01F2E230, D_01F2E240;
 extern s32 D_3D2B08, D_01F2E100, D_3D2B38, D_01F2E1C0, D_01F2E1F0;
 void gameWaitLoadAll();
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 void EvSubMovieReady();
 s32 EvSubMovieStart();
 s32 movieGetLastExitStatus();
@@ -32,14 +32,14 @@ void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 void EvSubMovieEnd();
 void ScreenEffectFadeStart(s32, f32);
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 s32 shPadGetTrigger(s32, u64);
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable();
 void vcReturnPreAutoCamWork();
 s32 CharaWorkCreate();
-void shSdBgmRequest();
+void SeBgmCall();
 void mapSetOption0();
 void mapSetOption1();
 
@@ -63,8 +63,8 @@ s32 func_01F26530(void) {
         D_11377F0 |= 0x2000;
         D_01F2E1C4 = D_01F2EA28;
         D_01F2E1F4 = D_01F2EA18;
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         ST(0x28);
         break;
     case 0x28:
@@ -89,7 +89,7 @@ s32 func_01F26530(void) {
         EvSubMovieEnd();
         ScreenEffectFadeStart(9, 0.5f);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ST(0x17);
     case 0x17:
         show = 1;
@@ -134,8 +134,8 @@ s32 func_01F26530(void) {
         CharaDataDeleteOne(0x103);
         CharaDataDeleteOne(0x106);
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
-        playerSetEventFlag4000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         D_11377B0 |= 0x8000;
@@ -145,7 +145,7 @@ s32 func_01F26530(void) {
         s = &D_01F2E230;
         *(p30 = &q30) = *s;
         CharaWorkCreate(0x105, 0, p30, p40, 0);
-        shSdBgmRequest(0xB);
+        SeBgmCall(0xB);
         D_1137870 |= V2001(0x40000, 0x20000000);
         V2001(D_113786C |= 2, D_113785C |= 4096);
         D_1137870 |= V2001(0x80000, 0x40000000);

@@ -20,7 +20,7 @@ extern V4 D_01F2AF30, D_01F2AF40, D_01F2AF50, D_01F2AF60, D_01F2AF70;
 extern u8 D_127AA80[];
 extern s32 D_01F2AE50, D_3D2BC8, D_01F2AED0, D_01F2AE00, D_01F2AE10, D_3D2650, D_3D2630, D_01F2AE90, D_3D2BE8,
     D_01F2AF00;
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 void CharaDataLoadDemo();
 void FcRead(s32 *, u8 *);
 void fsSync();
@@ -28,7 +28,7 @@ void SeCallPos(s32, V4 *, s32, f32);
 void SeCall(s32, s32, f32);
 s32 EvSubItemUse0(s32, s32, s32, s32, V4 *, s32);
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 void ScreenEffectFadeStart(s32, f32);
 void CharaAdminReCreate(s32, s32, s32, s32 *, s32 *, s32);
@@ -55,7 +55,7 @@ s32 func_01F25F80(void) {
     switch (D_1137720) {
     case 0:
         D_11377B8 |= 0x2000;
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         if (B(D_11377B8, 17)) {
             CharaDataLoadDemo(&D_01F2AE50, 0);
             { u8 *b = D_127AA80; FcRead(&D_3D2BC8, b); }
@@ -74,7 +74,7 @@ s32 func_01F25F80(void) {
             break;
         }
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ST(0x18);
     }
     case 0x18:
@@ -238,12 +238,12 @@ s32 func_01F25F80(void) {
     case 6:
         CharaDataDeleteOne(0x103);
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         CharaAdminReCreate(0x422, 0, 0, &D_01F2AE00, &D_01F2AE10, 0);
         vcReturnPreAutoCamWork(1);
         ST(0xD);
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         D_11377B8 &= ~0x20000;
         return 1;
     }

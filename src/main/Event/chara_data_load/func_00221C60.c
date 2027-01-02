@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* CharaDataUseFree (static) and func_00221CE0: the caller keeps $a3 and $t0-$t2 live across the call, which mwcc
+/* CharaDataUseFree (static) and CharaDataDeleteExtra: the caller keeps $a3 and $t0-$t2 live across the call, which mwcc
  * only does when the callee is a static function defined earlier in the same file. Its other callers are still asm
  * and reach it through the address symbol tools/link.py gives static helpers. */
 #pragma opt_common_subs on
@@ -36,7 +36,7 @@ extern CharaArea stage_anim[8];
 
 void shQzero(void *p, s32 n);
 
-void func_00221CE0(s32 all) {
+void CharaDataDeleteExtra(s32 all) {
     s32 i;
 
     if (all) {

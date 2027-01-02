@@ -29,7 +29,7 @@ void CharaDataLoadDemo();
 void DataLoadMessage();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void ScreenEffectFadeStart(s32, f32);
 s32 DramaDemoMain();
 s32 shPadGetTrigger(s32, u64);
@@ -51,7 +51,7 @@ void subtitleDraw(s32);
 s32 ScreenEffectFadeCheck();
 void CharaDataDeleteOne();
 void evSetEndingFlags();
-void shSdBgmRequest();
+void SeBgmCall();
 
 s32 func_01F25500(void) {
     s32 r;
@@ -67,10 +67,10 @@ s32 func_01F25500(void) {
         { u8 *b = D_127AA80; FcRead(&D_3D3F18, b); }
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         D_1137700.i = 0;
         D_01F27188 = 0;
-        shSdBgmRequest(0);
+        SeBgmCall(0);
         ST(0x16);
         break;
     case 0x16:
@@ -137,7 +137,7 @@ s32 func_01F25500(void) {
     case 0xD:
         ScreenEffectFadeStart(3, 0.0f);
         evSetEndingFlags(0x40);
-        shSdBgmRequest(0x2B);
+        SeBgmCall(0x2B);
         D_1137808 |= 0x1000000;
         D_1101B88 = 0xB;
         D_1101B8C = 0;

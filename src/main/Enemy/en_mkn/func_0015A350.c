@@ -10,14 +10,14 @@ int enAttackCheck(EnLOCAL_DATA *, u8);
 void enMoveAngleToPlayer(EnLOCAL_DATA* dp, float delta);
 void enMKNAnimeSet();
 void enMKNAutoRecovery();
-float enMKNGetAttackRate(void);
+float enMKNGetAttackProbability(void);
 float enMKNGetRepertAttackProbability(void);
 float enMKNGetAttackSpeed(EnLOCAL_DATA* dp);
 float enMKNGetRotSpeed(void);
 void enMKNSoundLife();
 int shRandI();
 float shRandF(void);
-s32 enMKNUpdateSight();
+s32 enMKNCanSeePlayer();
 
 void enMKNCtrlAttack(EnLOCAL_DATA *dp) {
     f32 r;
@@ -30,7 +30,7 @@ void enMKNCtrlAttack(EnLOCAL_DATA *dp) {
     switch (dp->slv) {
     case 0:
         r = shRandF();
-        if (r < enMKNGetAttackRate()) {
+        if (r < enMKNGetAttackProbability()) {
             if (dp->anim == 3) {
                 enMKNAnimeSet(dp, 4);
             } else if ((dp->anim == 4) || (shRandI() & 0x8000)) {
@@ -51,7 +51,7 @@ void enMKNCtrlAttack(EnLOCAL_DATA *dp) {
         enAttackCheck(dp, (dp->anim == 3) ? V2001(0x2C, 0x26) : V2001(0x2D, 0x27));
         if (dp->anim_n == -1) {
             r = shRandF();
-            if ((r < enMKNGetRepertAttackProbability()) && (enMKNUpdateSight(dp) == 3)) {
+            if ((r < enMKNGetRepertAttackProbability()) && (enMKNCanSeePlayer(dp) == 3)) {
                 dp->slv = 0;
             } else {
                 dp->mlv = 6;
@@ -63,7 +63,7 @@ void enMKNCtrlAttack(EnLOCAL_DATA *dp) {
     case 2:
         enMKNSoundLife(dp);
         if (dp->anim_n == -1) {
-            if (enMKNUpdateSight(dp) == 3) {
+            if (enMKNCanSeePlayer(dp) == 3) {
                 dp->slv = 0;
             } else {
                 dp->mlv = 6;

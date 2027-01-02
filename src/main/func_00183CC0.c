@@ -1,4 +1,4 @@
-/* drawGetLightPos: a name of ours, the original name is not known */
+/* sh2gfw_Get_ParallelDemoLight: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -6,7 +6,7 @@
 extern s16 D_00E55CC0[];
 extern s32 D_00E55CE0[][8];
 
-s32 drawGetLightPos(s32 arg0, register s32 *arg1, register s32 *arg2) {
+s32 sh2gfw_Get_ParallelDemoLight(s32 arg0, register s32 *arg1, register s32 *arg2) {
     register s32 *p;
 
     if (D_00E55CC0[arg0] != 0) {

@@ -4,11 +4,11 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enEDBCheckDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(EnLOCAL_DATA *); s32 enCheckPlayerCondition(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagSetCritical(EnLOCAL_DATA *); void enFlagResetCritical(EnLOCAL_DATA *); s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
-void enEDBSetAnime(EnLOCAL_DATA *, s32); void enEDBSetAnimeForce(EnLOCAL_DATA *, s32); s32 enEDBGetNearMeat(EnLOCAL_DATA *); s32 enEDBCheckArriveCorner(EnLOCAL_DATA *); s32 enEDBCheckMark(EnLOCAL_DATA *, s32); void enEDBSetMark(EnLOCAL_DATA *, s32); s32 enEDBCheckAttackStart(EnLOCAL_DATA *, f32); void enEDBGetSpeed(EnLOCAL_DATA *); void enEDBGetHoldSpeed(EnLOCAL_DATA *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(EnLOCAL_DATA *); void enEDBAddAfford(EnLOCAL_DATA *); f32 enCheckPath(EnLOCAL_DATA *, f32 *, f32 *); void enEDBAutoRecovery(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enEDBSetDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enGetPlayerPos(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(EnLOCAL_DATA *); s32 enCheckPlayerCondition(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagSetCritical(EnLOCAL_DATA *); void enFlagResetCritical(EnLOCAL_DATA *); s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
+void enEDBAnimeSet(EnLOCAL_DATA *, s32); void enEDBAnimeReset(EnLOCAL_DATA *, s32); s32 enEDBGetNearMeat(EnLOCAL_DATA *); s32 enEDBCheckArriveCorner(EnLOCAL_DATA *); s32 enEDBCheckMark(EnLOCAL_DATA *, s32); void enEDBSetMark(EnLOCAL_DATA *, s32); s32 enEDBCanSeePlayer(EnLOCAL_DATA *, f32); void enEDBGetSpeed(EnLOCAL_DATA *); void enEDBGetHoldSpeed(EnLOCAL_DATA *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(EnLOCAL_DATA *); void enEDBAddAfford(EnLOCAL_DATA *); f32 enCheckPath(EnLOCAL_DATA *, f32 *, f32 *); void enEDBAutoRecovery(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(EnLOCAL_DATA *);
 #define ST(a, s) dp->mlv = a; dp->slv = s;
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
-void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); s32 enNSEUpdateSight(EnLOCAL_DATA *); void enNSESetAnime(); void enNSESetAnimeForce(EnLOCAL_DATA *, s32); f32 enNSEGetRotSpeed(void); void enNSEAutoRecovery(EnLOCAL_DATA *);
+void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); s32 enNSECanSeePlayer(EnLOCAL_DATA *); void enNSEAnimeSet(); void enNSEAnimeReset(EnLOCAL_DATA *, s32); f32 enNSEGetRotSpeed(void); void enNSEAutoRecovery(EnLOCAL_DATA *);
 #pragma global_optimizer off
 void enNSECtrlPrecaution(EnLOCAL_DATA *dp) {
     s32 t;
@@ -18,7 +18,7 @@ void enNSECtrlPrecaution(EnLOCAL_DATA *dp) {
         ST(4, 0)
         return;
     }
-    if ((t = enNSEUpdateSight(dp)) >= 3) {
+    if ((t = enNSECanSeePlayer(dp)) >= 3) {
         ST(3, 0)
         return;
     }
@@ -32,11 +32,11 @@ void enNSECtrlPrecaution(EnLOCAL_DATA *dp) {
     }
     switch (dp->slv) {
     case 0:
-        enNSESetAnime(dp, 2);
+        enNSEAnimeSet(dp, 2);
         dp->slv++;
     case 1:
         if (dp->anim_n == -1) {
-            enNSESetAnimeForce(dp, 2);
+            enNSEAnimeReset(dp, 2);
         }
         break;
     }

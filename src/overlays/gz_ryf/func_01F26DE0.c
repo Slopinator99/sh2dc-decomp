@@ -2,8 +2,8 @@
 #include "types.h"
 #include "version.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -39,7 +39,7 @@ extern volatile u32 D_11378BC;
 extern volatile u32 D_11377E0;
 void func_01F27090();
 void func_01F27410();
-void evMoveCursor();
+void EvSubPictureCursor();
 s32 CharaWorkCreate();
 
 s32 func_01F26DE0(void) {
@@ -49,8 +49,8 @@ s32 func_01F26DE0(void) {
     switch (temp_v1) {
     case 0:
         V2001(D_11378C0 |= 0x800, D_11378BC|= 0x400000);
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         D_11376E8 = 0;
         D_11376F0 = 0;
         ST(2);
@@ -76,7 +76,7 @@ s32 func_01F26DE0(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         func_01F27090();
-        evMoveCursor(0);
+        EvSubPictureCursor(0);
         func_01F27410();
         evDrawCursorFade();
         if (((D_11377E0 >> 29) & 1) || shPadGetTrigger(0, 0x20000000000000ULL) != 0) {
@@ -101,7 +101,7 @@ s32 func_01F26DE0(void) {
             CharaWorkCreate(0x71A, 0, &D_01F297F0, &D_01F29800, 0);
         }
         ScreenEffectFadeStart(4, 0.0f);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

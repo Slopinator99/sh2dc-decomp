@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* mapDrawPlayerMark: a name of ours, the original name is not known */
+/* ChizuCurrentPositionDraw: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -23,7 +23,7 @@ extern f32 chz_mrk_dat_hotel_gbb;
 extern f32 D_01180168;
 extern f32 D_01180170;
 extern MarkRect D_00369190[2];
-void mapDrawPlayerMark(void) {
+void ChizuCurrentPositionDraw(void) {
     Picture pic;
     f32 q[2][4][2];
     f32 x;

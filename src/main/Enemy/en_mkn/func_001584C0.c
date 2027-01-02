@@ -5,7 +5,7 @@
 
 typedef struct { EnStateFunc f[13]; } TB;
 extern TB D_002D3780;
-void enemySetTargetHuman(EnLOCAL_DATA *, s32);
+void enSetBattleTarget(EnLOCAL_DATA *, s32);
 void enMKNAnimeExec(EnLOCAL_DATA *);
 void enMoveExec(EnLOCAL_DATA *);
 s32 enCheckSleepIn(EnLOCAL_DATA *);
@@ -16,7 +16,7 @@ void enSleepIn(EnLOCAL_DATA *);
 void enMKNCtrlAutomatic(s8 *dp) {
     TB t = D_002D3780;
 
-    enemySetTargetHuman((EnLOCAL_DATA *)dp, 0);
+    enSetBattleTarget((EnLOCAL_DATA *)dp, 0);
     t.f[dp[2]](dp);
     enMKNAnimeExec((EnLOCAL_DATA *)dp);
     enMoveExec((EnLOCAL_DATA *)dp);

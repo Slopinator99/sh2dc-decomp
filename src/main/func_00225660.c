@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
-/* mcResetJobs: a name of ours, the original name is not known */
+/* mcCheckAll: the original name, found by its place between known functions and by its code */
 #include "version.h"
 #include "MC/mc_types.h"
 extern MC_WORK2 *D_011F3300;
-void mcCancelCheckJobs(signed char id);
-void mcRequestReadInfo(signed char id);
+void mcSetGetInfo(signed char id);
+void mcCheckDir(signed char id);
 
-void mcResetJobs(void) {
+void mcCheckAll(void) {
     int i;
     int j;
 
@@ -20,8 +20,8 @@ void mcResetJobs(void) {
         }
     }
     D_011F3300->portstatus[2] = 0;
-    mcCancelCheckJobs(0);
-    mcCancelCheckJobs(1);
-    mcRequestReadInfo(0);
-    mcRequestReadInfo(1);
+    mcSetGetInfo(0);
+    mcSetGetInfo(1);
+    mcCheckDir(0);
+    mcCheckDir(1);
 }

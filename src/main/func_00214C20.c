@@ -22,7 +22,7 @@ void SeCallPos(s32, f32 *, s32, f32);
 void vcGetNowCamPos(f32 *);
 void vwGetViewAngle(f32 *);
 void HH_ClassWrapper_AmbientColor_Get(f32 *);
-s32 effectIsFlashlightOn(void);
+s32 HH_ClassWrapper_SpotLight_Enable_Check(void);
 void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(f32 *, f32 *, f32 *, f32 *);
 void sceVu0CopyMatrix(void *, void *);
 void shMulMatrix(void *, void *, void *);
@@ -33,7 +33,7 @@ f32 shRandF(void);
 f32 shGetFPS(void);
 void efRainDropDrawLINE(f32 *);
 s32 efRainDropDrawSpray(Drops *);
-void rainSetPos(Drops *, f32 *);
+void efRainDropInitSpray(Drops *, f32 *);
 void clCheckHitEyesOnlyFloorCeil(ClHit *, f32 *, f32 *);
 static inline void gsPush(u64 v) {
     register u64 a = v;
@@ -70,7 +70,7 @@ void rainTask(Rain *p) {
     } else {
         HH_ClassWrapper_AmbientColor_Get(D_011C1DC0);
     }
-    D_011C1DB0 = effectIsFlashlightOn();
+    D_011C1DB0 = HH_ClassWrapper_SpotLight_Enable_Check();
     if (D_011C1DB0 != 0) {
         HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(D_011C1DD0, D_011C1DE0, D_011C1DF0, D_011C1E00);
     }
@@ -116,7 +116,7 @@ void rainTask(Rain *p) {
         a[1] -= 250.0f;
         clCheckHitEyesOnlyFloorCeil(&hit, a, b);
         if (hit.x0 == 1) {
-            rainSetPos(q, hit.x10);
+            efRainDropInitSpray(q, hit.x10);
             p->xC++;
         } else if (b[1] >= 2500.0f + cam[1]) {
             p->xC = 0;

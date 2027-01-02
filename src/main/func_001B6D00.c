@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* evMoveCursor: a name of ours, the original name is not known */
+/* EvSubPictureCursor: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -17,7 +17,7 @@ extern float D_011376F0;
 
 extern s32 D_01137CC0;
 
-void evMoveCursor(s32 arg0) {
+void EvSubPictureCursor(s32 arg0) {
     Picture pic;
     f32 temp_f20;
     f32 temp_f21;

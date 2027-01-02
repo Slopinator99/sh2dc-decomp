@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* playerUpperStatus3D: a name of ours, the original name is not known */
+/* PlayerUpdateStatusUpper3D: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "Chacter/player_types.h"
@@ -8,7 +8,7 @@
 extern PlayerUpper D_003FF780; extern PlayerKeys D_003FFAAC; extern u8 D_003FF7F1, D_003FF7F8, D_01236254, D_01236268, D_003FFCAC; extern s32 D_003FFC64; extern u32 D_003FF814;
 void upper_st_set(s8, void *); void upper_flg_set(s32, void *); void actwithwep_flg_set(s32, void *); void player_flg_on(u32 *, u32); void player_flg_off(u32 *, u32); s32 u_anime_flg_on(s32); s32 upper_flg_on(s32); s32 PlayerNowItemName(s32); void ItemWeaponReload(s32, s32); void PlayerGetTarget(void); void PlayerCheckBothArmsAngle(void *); void playerTargetButtons3D(void); void playerTargetButtons2D(void);
 #define ST(n) upper_st_set(n, p); upper_flg_set(n, p);
-void playerUpperStatus3D(void *sc) { PlayerUpper *p = &D_003FF780; PlayerKeys *k = &D_003FFAAC; switch (D_003FF7F1) { case 0x15: if (p->x70 != 0x15) { ST(0x15) player_flg_on(&p->x88, 0x40); } return;
+void PlayerUpdateStatusUpper3D(void *sc) { PlayerUpper *p = &D_003FF780; PlayerKeys *k = &D_003FFAAC; switch (D_003FF7F1) { case 0x15: if (p->x70 != 0x15) { ST(0x15) player_flg_on(&p->x88, 0x40); } return;
 case 0x19: if (p->x70 != 0x19) { ST(0x19) player_flg_on(&p->x88, 0x40); } return;
 case 0x18: if (p->x70 != 0x18) { ST(0x18) player_flg_on(&p->x88, 0x40); } return;
 case 0x11: if (p->x70 != 0x11) { ST(0x11) } return;
@@ -40,7 +40,7 @@ case 0x14: if (p->x70 != 0x14) { ST(0x14) } break; case 0x11:  case 0x15: case 0
 #else
 void playerUpperStatusCommon(void);
 
-void playerUpperStatus3D(void) {
+void PlayerUpdateStatusUpper3D(void) {
     playerUpperStatusCommon();
 }
 #endif

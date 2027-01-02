@@ -6,8 +6,8 @@
 void spkOpenDGiftag(u64, int, int, int);     /* spkOpenDGiftag */
 void spkCloseGiftag(u64);                    /* spkCloseGiftag */
 void spkCloseOpenDGiftag(u64, int);               /* spkCloseOpenDGiftag */
-void packetBeginTag(int);
-void packetAddImageTransfer(void *, short, short, short, short, short, short, short);
+void spkStartEnvLoadImage(int);
+void spkSetEnvLoadImage(void *, short, short, short, short, short, short, short);
 void spkEndEnvLoadImage(void);                   /* spkEndEnvLoadImage */
 int sh2gfw_Get_BaseTBP0for2D(void);                    /* sh2gfw_Get_BaseTBP0for2D */
 extern u64 *D_0064D810;
@@ -23,9 +23,9 @@ void mcDrawBG(void) {
     u64 v;
 
     tbp = sh2gfw_Get_BaseTBP0for2D();
-    packetBeginTag(0x10);
+    spkStartEnvLoadImage(0x10);
     for (i = 0; i < 0x200; i += 0x80) {
-        packetAddImageTransfer(&D_0127AA80[i * 0x600], tbp, 8, 1, 0, i, 0x200, 0x80);
+        spkSetEnvLoadImage(&D_0127AA80[i * 0x600], tbp, 8, 1, 0, i, 0x200, 0x80);
     }
     spkEndEnvLoadImage();
     spkOpenDGiftag(0x1000000000008000ULL, 0xE, 0x80000001, 0x10);

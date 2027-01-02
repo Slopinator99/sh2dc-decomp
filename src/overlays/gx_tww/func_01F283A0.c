@@ -8,9 +8,9 @@ extern volatile s32 D_1137720;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 shCharacterGetSubCharacter();
-void playerRequestEventAnime();
+void PlayerEventAnimeSet();
 s32 EvSubItemGet();
 void shCharacter_Manage_Delete();
 s32 EvSubFileLoadAndFadeOut();
@@ -31,9 +31,9 @@ s32 func_01F283A0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         shCharacterGetSubCharacter(0x721, 0);
-        playerRequestEventAnime(0x65);
+        PlayerEventAnimeSet(0x65);
         ST(0x1E);
     case 0x1E:
         if (EvSubItemGet(V2001(0x4A, 0x47), 0xA) == 0) {
@@ -83,7 +83,7 @@ s32 func_01F283A0(void) {
         break;
     case 0xD:
         ScreenEffectFadeStart(4, 0.0f);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

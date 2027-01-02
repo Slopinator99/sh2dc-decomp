@@ -13,7 +13,7 @@ s32 itemReadPictures();
 s32 itemLoadFontPicture();
 void ScreenEffectFadeStart(int type, float time);
 s32 DataLoadMessage();
-s32 mcClearActiveFlag();
+s32 mcStepInit();
 s32 SetSavePointName();
 extern DbWatchPoint db_watch_point;
 extern s8 D_01137C98;
@@ -32,7 +32,7 @@ s32 itemmain(void) {
         db_watch_point.h = 0;
     }
     if ((shPadGetPress(0, 0x02200200) != 0) && (shPadGetPress(0, 0x10) < 0x60) && (shPadGetPress(0, 0x40) < 0x60) && (shPadGetPress(0, 0x20000) != 0) && (shPadGetPress(0, 0x80000) != 0) && (shPadGetPress(0, 2) != 0) && (shPadGetPress(0, 0x8000) != 0)) {
-        mcClearActiveFlag();
+        mcStepInit();
         SetSavePointName(0);
         db_watch_point.c = 9;
         db_watch_point.d = 0;

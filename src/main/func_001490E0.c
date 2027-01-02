@@ -1,4 +1,4 @@
-/* enemySightLineDistance: a name of ours, the original name is not known */
+/* enCheckPath2: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -18,7 +18,7 @@ void clCheckHitEyesOnlyWall(EnLineHit *, f32 *, f32 *);
 extern EnLineHit D_0058B2F0;
 
 #pragma peephole off
-f32 enemySightLineDistance(Enemy *e, register f32 *p1, register f32 *p2) {
+f32 enCheckPath2(Enemy *e, register f32 *p1, register f32 *p2) {
     f32 a[4] __attribute__((aligned(16)));
     f32 b[4] __attribute__((aligned(16)));
     EnLineHit *h;

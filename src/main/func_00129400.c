@@ -6,13 +6,13 @@
 extern s8 *D_00451590[];
 extern s32 D_00451408;
 s32 drawEnvIsShadowLight4(void);
-void func_00131E30(s8 *);
+void sh2gfw_Store_ShadowLight(s8 *);
 /* What the code shows of this data; names of the fields are ours. */
 void lightSelectShadowDefault(void) {
     s32 i;
 
     if (drawEnvIsShadowLight4() == 0) {
-        func_00131E30(D_00451590[0]);
+        sh2gfw_Store_ShadowLight(D_00451590[0]);
         return;
     }
     for (i = 0; i < D_00451408; i++) {
@@ -21,6 +21,6 @@ void lightSelectShadowDefault(void) {
         }
     }
     if (i < D_00451408) {
-        func_00131E30(D_00451590[i]);
+        sh2gfw_Store_ShadowLight(D_00451590[i]);
     }
 }

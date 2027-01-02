@@ -91,7 +91,7 @@ static inline void n4_(int a) { p_[14] = p_[15] & 271; q_[3] = g_(q_[5], 292.0f)
     p_[0] = (int) q_[254]; h_(14, 86, 100); p_[39] = 299; q_[19] = g_(g_(292.0f, q_[19]), 293.0f); }
 #endif
 extern Vec4Xyzw D_01180A90[];
-s32 itemApproachF(f32, f32, f32, f32);
+s32 move_near(f32, f32, f32, f32);
 
 #if defined(VERSION_2001) && defined(VERSION_PAL)
 /* n0_ and the like are filler, not game code: mwcc orders the constant arguments of a call below by a byte it never initialises,
@@ -130,106 +130,106 @@ void set_position(s32 step) {
         D_01180A90[3].w = 255.0f;
         break;
     case 1:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, -55.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, -65.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, -55.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, 65.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, 55.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, 65.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, 55.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, -65.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, -55.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, -65.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, -55.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, 65.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, 55.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, 65.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, 55.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, -65.0f);
         break;
     case 2:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, -240.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, 173.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, -240.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, 203.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, -80.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, 203.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, -80.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, 173.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, -240.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, 173.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, -240.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, 203.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, -80.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, 203.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, -80.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, 173.0f);
         break;
     case 4:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, 80.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, 173.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, 80.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, 203.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, 240.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, 203.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, 240.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, 173.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, 80.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, 173.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, 80.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, 203.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, 240.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, 203.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, 240.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, 173.0f);
         break;
     case 3:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, -80.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, 173.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, -80.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, 203.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, 80.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, 203.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, 80.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, 173.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, -80.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, 173.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, -80.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, 203.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, 80.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, 203.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, 80.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, 173.0f);
         break;
     case 5:
     case 9:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, -80.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, -203.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, -80.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, -63.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, 80.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, -63.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, 80.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, -203.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, -80.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, -203.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, -80.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, -63.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, 80.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, -63.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, 80.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, -203.0f);
         break;
     case 6:
     case 7:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, 80.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, -203.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, 80.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, -80.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, 240.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, -80.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, 240.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, -203.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, 80.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, -203.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, 80.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, -80.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, 240.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, -80.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, 240.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, -203.0f);
         break;
     case 8:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, -240.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, -203.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, -240.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, -60.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, -80.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, -60.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, -80.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, -203.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, -240.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, -203.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, -240.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, -60.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, -80.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, -60.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, -80.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, -203.0f);
         break;
     case 11:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, -230.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, 80.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, -230.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, 170.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, 230.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, 170.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, 230.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, 80.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, -230.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, 80.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, -230.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, 170.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, 230.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, 170.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, 230.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, 80.0f);
         break;
     case 12:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, -100.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, -150.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, -100.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, 50.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, 100.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, 50.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, 100.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, -150.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, -100.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, -150.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, -100.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, 50.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, 100.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, 50.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, 100.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, -150.0f);
         break;
     case 13:
-        D_01180A90[0].x = itemApproachF(2.0f, 1.0f, D_01180A90[0].x, -55.0f);
-        D_01180A90[0].y = itemApproachF(2.0f, 1.0f, D_01180A90[0].y, -52.0f);
-        D_01180A90[1].x = itemApproachF(2.0f, 1.0f, D_01180A90[1].x, -55.0f);
-        D_01180A90[1].y = itemApproachF(2.0f, 1.0f, D_01180A90[1].y, -48.0f);
-        D_01180A90[2].x = itemApproachF(2.0f, 1.0f, D_01180A90[2].x, 55.0f);
-        D_01180A90[2].y = itemApproachF(2.0f, 1.0f, D_01180A90[2].y, -48.0f);
-        D_01180A90[3].x = itemApproachF(2.0f, 1.0f, D_01180A90[3].x, 55.0f);
-        D_01180A90[3].y = itemApproachF(2.0f, 1.0f, D_01180A90[3].y, -52.0f);
+        D_01180A90[0].x = move_near(2.0f, 1.0f, D_01180A90[0].x, -55.0f);
+        D_01180A90[0].y = move_near(2.0f, 1.0f, D_01180A90[0].y, -52.0f);
+        D_01180A90[1].x = move_near(2.0f, 1.0f, D_01180A90[1].x, -55.0f);
+        D_01180A90[1].y = move_near(2.0f, 1.0f, D_01180A90[1].y, -48.0f);
+        D_01180A90[2].x = move_near(2.0f, 1.0f, D_01180A90[2].x, 55.0f);
+        D_01180A90[2].y = move_near(2.0f, 1.0f, D_01180A90[2].y, -48.0f);
+        D_01180A90[3].x = move_near(2.0f, 1.0f, D_01180A90[3].x, 55.0f);
+        D_01180A90[3].y = move_near(2.0f, 1.0f, D_01180A90[3].y, -52.0f);
         break;
     }
 }

@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
-/* mcIsSlotEmpty: a name of ours, the original name is not known */
+/* mcCheckCanSave: the original name, found by its place between known functions and by its code */
 #include "version.h"
 #include "MC/mc_types.h"
 extern MC_WORK2 *D_011F3300;
 
-int mcIsSlotEmpty(signed char slot) {
+int mcCheckCanSave(signed char slot) {
     int i;
     int empty;
 

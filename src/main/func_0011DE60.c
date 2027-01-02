@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* playerLowerStatus3D: a name of ours, the original name is not known */
+/* PlayerUpdateStatusLower2nd3D: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "Chacter/player_types.h"
@@ -9,7 +9,7 @@
 typedef int u128 __attribute__((mode(TI)));
 extern PlayerLower D_003FF780; extern u8 D_003FF7F0;
 s32 lower_flg_on(s32); void lower_st_set(s32, PlayerLower *); void lower_flg_set(s32, PlayerLower *); void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32);
-void playerLowerStatus3D(void) {
+void PlayerUpdateStatusLower2nd3D(void) {
     PlayerLower *p = &D_003FF780;
     switch (D_003FF7F0) {
     case 26:
@@ -64,7 +64,7 @@ void playerLowerStatus3D(void) {
 #else
 void playerLowerStatusCommon(void);
 
-void playerLowerStatus3D(void) {
+void PlayerUpdateStatusLower2nd3D(void) {
     playerLowerStatusCommon();
 }
 #endif

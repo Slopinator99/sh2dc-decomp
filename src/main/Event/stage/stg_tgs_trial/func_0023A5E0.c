@@ -2,7 +2,7 @@
 #include "version.h"
 #include "sub_character.h"
 /* EvProgFishKey (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int playerSetEventFlag2000();
+int SCNowDemoEventSwitch();
 int CharaAdminPlayableDisplay();
 int CharaDataLoadDemo();
 int DramaDemoMain();
@@ -20,7 +20,7 @@ int EvProgFishKey(void) {
     switch (D_01137720) {
     case 0:
         D_003FF780->status &= ~0x10;
-        playerSetEventFlag2000(D_003FF780, 1);
+        SCNowDemoEventSwitch(D_003FF780, 1);
         CharaAdminPlayableDisplay(0);
         CharaDataLoadDemo(D_0037E8A0, 0);
         D_01137720 = 0x16;
@@ -44,7 +44,7 @@ int EvProgFishKey(void) {
         CharaDataDeleteOne(0x41E);
         D_003FF780->status |= 0x10;
         CharaAdminPlayableDisplay(1);
-        playerSetEventFlag2000(D_003FF780, 0);
+        SCNowDemoEventSwitch(D_003FF780, 0);
         vcReturnPreAutoCamWork(1);
         return 1;
     }

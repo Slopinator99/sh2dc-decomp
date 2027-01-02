@@ -10,8 +10,8 @@ extern volatile s32 D_3FF780[];
 extern s32 D_3D2760[];
 extern s32 D_3D2768[];
 #define ST(n) D_1137720[0] = (n); ev_s_step[0] = 0
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 PlayerEventAnimeSuccessFrame();
 void shCharacterAnimePause();
 s32 EvSubFileLoadAndFadeOut();
@@ -32,8 +32,8 @@ s32 func_01F26190(void) {
     temp_v1 = D_1137720[0];
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(D_3FF780[0], 1);
-        playerRequestEventAnime(0x4E21);
+        SCNowPlayableEventSwitch(D_3FF780[0], 1);
+        PlayerEventAnimeSet(0x4E21);
         ST(0x10);
     case 16:
         if (PlayerEventAnimeSuccessFrame() == 0) {
@@ -86,7 +86,7 @@ s32 func_01F26190(void) {
         }
         ST(0xD);
     case 13:
-        playerSetEventFlag4000(D_3FF780[0], 0);
+        SCNowPlayableEventSwitch(D_3FF780[0], 0);
         return 1;
     }
     return 0;

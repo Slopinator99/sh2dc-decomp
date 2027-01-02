@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
-/* listAddHead: a name of ours, the original name is not known */
+/* _loadBgMem_PushUnitC: the original name, found by its place between known functions and by its code */
 
 #include "list_types.h"
-void listAddHead(ListHead *l, ListNode *n) {
+void _loadBgMem_PushUnitC(ListHead *l, ListNode *n) {
     register ListNode *h;
 
     if (l != 0 && n != 0) {

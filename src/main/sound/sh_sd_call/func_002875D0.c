@@ -4,12 +4,12 @@
 s32 sd_se_change();
 s32 shSdWaitExcl();
 s32 shSdSignalExcl();
-s32 sdIsEnabled();
+s32 shSdCallCheck();
 
 s32 shSdSeChange(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;
 
-    if (sdIsEnabled(0) == 0) {
+    if (shSdCallCheck(0) == 0) {
         return 0;
     }
     shSdWaitExcl();

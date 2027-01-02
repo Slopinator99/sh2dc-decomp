@@ -4,7 +4,7 @@
 
 extern MC_WORK2 *D_011F3300;
 extern s32 D_011F3310;
-void mcPushJob(s32, s32, s32);
+void mcSetJob(s32, s32, s32);
 
 /* mcLoadData (src/MC/mc.c) */
 void mcLoadData(s32 port, s32 dir, s32 file) {
@@ -29,5 +29,5 @@ void mcLoadData(s32 port, s32 dir, s32 file) {
         D_011F3310 |= 2;
         return;
     }
-    mcPushJob(10, port, (s16)((s8)dir * 15 + (s8)file));
+    mcSetJob(10, port, (s16)((s8)dir * 15 + (s8)file));
 }

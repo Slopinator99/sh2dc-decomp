@@ -3,7 +3,7 @@
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 void shSdCall();
 s32 shSdStat();
 void SubtitlesExec(f32, void *, s32, s32);
@@ -19,7 +19,7 @@ s32 func_01F26070(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         shSdCall(0x3F4, 0, 0, 0);
         ST(0x10);
     case 0x10:

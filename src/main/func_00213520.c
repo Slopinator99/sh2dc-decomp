@@ -1,4 +1,4 @@
-/* enONICheckPlayer: a name of ours, the original name is not known */
+/* enONICanSeePlayer: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -23,16 +23,16 @@ typedef struct Enemy {
     s8 padA0[0x28];
     struct Enemy *other;
 } Enemy;
-f32 *enemyGetTargetPos(Enemy *);
+f32 *enGetPlayerPos(Enemy *);
 f32 enemyCheckSightLine(Enemy *, f32 *, f32 *);
-s32 enemyIsLit(Enemy *);
+s32 enCheckSeeLight(Enemy *);
 f32 enONIGetFeelRange(void);
 s32 enCheckNoDamageHuman(Enemy *);
 f32 enCalcDirection(f32 *, f32 *);
 f32 enCalcAngleDifference(f32, f32);
 extern s32 D_0058B338;
 
-s32 enONICheckPlayer(Enemy *arg0) {
+s32 enONICanSeePlayer(Enemy *arg0) {
     register f32 *p;
     s32 n;
     f32 *t;
@@ -49,12 +49,12 @@ s32 enONICheckPlayer(Enemy *arg0) {
     Enemy *e;
 
     e = arg0;
-    p = enemyGetTargetPos(arg0);
+    p = enGetPlayerPos(arg0);
     n = D_0058B338;
     t = e->model->pos;
     d = enemyCheckSightLine(e, p, t);
     if (d >= 0.0f) {
-        if (n > 0 && enemyIsLit(e)) {
+        if (n > 0 && enCheckSeeLight(e)) {
             return 1;
         }
         return 0;

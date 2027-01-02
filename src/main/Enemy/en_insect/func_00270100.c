@@ -2,7 +2,7 @@
 #include "types.h"
 #include "enemy_work.h"
 
-f32 *enemyGetTargetPos(s8 *);
+f32 *enGetPlayerPos(s8 *);
 f32 enINSGetAttackRate(void);
 void enINSMove(EnLOCAL_DATA *, f32 *, f32, f32, f32);
 s32 SeCallPosChange(f32, s32, s32, s32);
@@ -13,7 +13,7 @@ void enINSCtrlAttack(EnLOCAL_DATA *arg0) {
     register f32 *s;
     f32 k;
 
-    s = enemyGetTargetPos((s8 *)arg0);
+    s = enGetPlayerPos((s8 *)arg0);
     p = v;
     asm {
         lq t7, 0(s)

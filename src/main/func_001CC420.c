@@ -6,12 +6,12 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern TitleMenuRow D_00366B24[]; extern s32 D_0117FD08, D_0117FD10, D_0117FD18, D_0117FD1C, D_0117FD20, D_0117FD24, D_0117FD28, D_0117FD2C, D_0117FD30, D_0117FD34, D_0117FD38, D_0117FD3C; extern f32 D_00366D34, D_0117FD0C, D_0117FD14; extern s8 D_0123626C; extern u8 D_01236255, D_01236254;
-extern DbWatchPoint db_watch_point; void titleDrawTitle(void); void titleDrawScenarioMenu(KR(PAL(void, s32), s32)); f32 shGetDT(void); s32 titleMenuInput(void); void shSdCall(s32, s32, s32, s32); s16 titleGetCursorSprite(s32); s32 titleGetCursorFromRiddleLevel(u8); s32 titleLevelToSprite(u8); void titleBacktoMainMenuFromLevelMenu(void); f32 shCosF(f32);
+extern DbWatchPoint db_watch_point; void titleDrawTitle(void); void titleDrawScenarioMenu(KR(PAL(void, s32), s32)); f32 shGetDT(void); s32 titleCheckPad(void); void shSdCall(s32, s32, s32, s32); s16 titleGetCursorSprite(s32); s32 titleGetCursorFromRiddleLevel(u8); s32 titleGetCursorFromBattleLevel(u8); void titleBacktoMainMenuFromLevelMenu(void); f32 shCosF(f32);
 void titleLevelStep(void) {
     titleDrawTitle();
     titleDrawScenarioMenu(KR(PAL(, 0), 0));
     D_0117FD0C -= shGetDT();
-    switch (titleMenuInput()) {
+    switch (titleCheckPad()) {
     case 0:
         break;
     case 1:
@@ -41,7 +41,7 @@ void titleLevelStep(void) {
         D_0117FD34 = -1;
         D_0117FD38 = -1;
         D_0117FD3C = -1;
-        D_0117FD08 = titleLevelToSprite(D_01236254);
+        D_0117FD08 = titleGetCursorFromBattleLevel(D_01236254);
         shSdCall(0x2712, 0, 0, 0);
         db_watch_point.c++;
         db_watch_point.d = 0;

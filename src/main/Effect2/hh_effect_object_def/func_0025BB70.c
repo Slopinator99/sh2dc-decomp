@@ -15,7 +15,7 @@ typedef struct {
     int pad28[2];
 } MemoryPoolDesc;
 char *HH_MemoryManager_AllocateMemoryBlock_Get(int a);
-char *memAlign16End(char *p, int size, int align);
+char *HH_MemoryManager_DesignateSize_Alignment16Address_Calculator(char *p, int size, int align);
 int RoomNameJms(void);        /* RoomNameJms */
 void wrapPrintf(const char *fmt, ...);
 
@@ -41,7 +41,7 @@ int MemoryPool_Inspect_and_Allocate(MemoryPool *pools, MemoryPoolDesc *desc, uns
             *o = d->pool;
             if (o->addr == 0) {
                 o->addr = p;
-                p = memAlign16End(p, o->size, o->align);
+                p = HH_MemoryManager_DesignateSize_Alignment16Address_Calculator(p, o->size, o->align);
             }
             r = 1;
             break;
@@ -52,7 +52,7 @@ int MemoryPool_Inspect_and_Allocate(MemoryPool *pools, MemoryPoolDesc *desc, uns
                 if (room == d->rooms[j]) {
                     *o = d->pool;
                     o->addr = p;
-                    p = memAlign16End(p, o->size, o->align);
+                    p = HH_MemoryManager_DesignateSize_Alignment16Address_Calculator(p, o->size, o->align);
                     r = 1;
                     break;
                 }

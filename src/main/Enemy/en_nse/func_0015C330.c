@@ -7,10 +7,10 @@
 extern Short5 D_002D3940;
 extern Float5 D_002D3950;
 s32 enGetMode(void);
-void enemySetTargetHuman(EnLOCAL_DATA *, s32);
+void enSetBattleTarget(EnLOCAL_DATA *, s32);
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
-void enNSESetAnime(EnLOCAL_DATA *, s32);
-void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32);
+void enNSEAnimeSet(EnLOCAL_DATA *, s32);
+void enSetHP(EnLOCAL_DATA *, f32, f32);
 void enSetSeeLightStatus(EnLOCAL_DATA *, f32, f32);
 void enFlagSetMoved(EnLOCAL_DATA *);
 s32 enCheckSleepIn(EnLOCAL_DATA *);
@@ -25,7 +25,7 @@ void enNSEInitData(EnLOCAL_DATA *dp) {
     dp->kind2 = 1;
     dp->mlv = 0;
     dp->slv = 0;
-    enemySetTargetHuman(dp, 0);
+    enSetBattleTarget(dp, 0);
     enSetSize(dp, 150.0f, 800.0f, 750.0f, 750.0f);
     dp->type = 2;
     switch (dp->scp->en_first_status) {
@@ -41,13 +41,13 @@ void enNSEInitData(EnLOCAL_DATA *dp) {
         s = 0.3f;
         dp->mlv = 6;
         dp->slv = 0;
-        enNSESetAnime(dp, 0x1A);
+        enNSEAnimeSet(dp, 0x1A);
         enSetSize(dp, 200.0f, 200.0f, 100.0f, 200.0f);
         break;
     case 5:
         dp->mlv = 7;
         dp->slv = 0;
-        enNSESetAnime(dp, dp->lie + 0x1A);
+        enNSEAnimeSet(dp, dp->lie + 0x1A);
         return;
     default:
         s = 1.0f;
@@ -56,9 +56,9 @@ void enNSEInitData(EnLOCAL_DATA *dp) {
     if (dp->scp->kind == 0x20B) {
         s *= 1.2f;
     }
-    enemySetMoveTarget(dp, s * a.v[m], s * b.v[m]);
+    enSetHP(dp, s * a.v[m], s * b.v[m]);
     enSetSeeLightStatus(dp, 2500.0f, 2500.0f);
-    enNSESetAnime(dp, 1);
+    enNSEAnimeSet(dp, 1);
     enFlagSetMoved(dp);
     if (enCheckSleepIn(dp) != 0) {
         enSleepIn(dp);

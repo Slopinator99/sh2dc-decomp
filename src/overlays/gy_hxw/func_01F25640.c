@@ -11,7 +11,7 @@ void fsSync();
 void CharaAdminPlayableDisplay();
 s32 DramaDemoMain();
 void CharaDataDeleteOne();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void shCharacterPlayerModelToPlayable();
 void charaDataRegister();
 void CharaAdminReCreate();
@@ -57,7 +57,7 @@ s32 func_01F25640(void) {
     case 0xD:
         CharaDataDeleteOne(0x103);
         CharaDataDeleteOne(0x418);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         PS[1] &= ~0x8000;

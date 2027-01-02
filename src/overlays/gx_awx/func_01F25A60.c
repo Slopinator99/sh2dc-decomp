@@ -5,7 +5,7 @@
 #include "Event/title_types.h"
 
 #pragma opt_common_subs on
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -13,7 +13,7 @@ s32 ScreenEffectFadeCheck();
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
 void evDrawCursorFade();
-void evMoveCursor(s32);
+void EvSubPictureCursor(s32);
 void func_01F26330(void);
 s32 func_01F265F0(void);
 s32 shPadGetTrigger(s32, u64);
@@ -56,14 +56,14 @@ s32 func_01F25A60(void) {
         EvSubPictureDisplayOnly();
         func_01F26330();
         if (D_1137720 == 8) {
-            evMoveCursor(0);
+            EvSubPictureCursor(0);
         }
         evDrawCursorFade();
         break;
     }
     switch (D_1137720) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         for (i = 0; i < 3; i++) {
             D_1F28228[i].f = 1.0f;
         }
@@ -184,7 +184,7 @@ s32 func_01F25A60(void) {
         break;
     case 0xD:
         ScreenEffectFadeStart(4, 0.0f);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         D_11377BC &= ~0x01000000;
         D_11377BC &= ~0x02000000;
         D_11377BC &= ~0x04000000;

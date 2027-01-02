@@ -6,10 +6,10 @@
 #include "vector_types.h"
 
 s32 enGetMode();
-void enemySetTargetHuman(EnLOCAL_DATA *, s32);
+void enSetBattleTarget(EnLOCAL_DATA *, s32);
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
-void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32);
-void enIKESetAnime(EnLOCAL_DATA *, s32);
+void enSetHP(EnLOCAL_DATA *, f32, f32);
+void enIKEAnimeSet(EnLOCAL_DATA *, s32);
 extern Float5 D_002D35D0;
 extern s32 D_0058B334;
 
@@ -25,7 +25,7 @@ void enIKEInitData(EnLOCAL_DATA *dp) {
     dp->kind2 = k;
     dp->mlv = k;
     dp->slv = 0;
-    enemySetTargetHuman((EnLOCAL_DATA *)dp, k);
+    enSetBattleTarget((EnLOCAL_DATA *)dp, k);
     if (dp->scp->pos.y < -2140.0f) {
         dp->mlv = 0;
         dp->slv = 0;
@@ -37,8 +37,8 @@ void enIKEInitData(EnLOCAL_DATA *dp) {
     enSetSize(dp, a, b, c, d);
     dp->type = 3;
     r = t.v[n];
-    enemySetMoveTarget((EnLOCAL_DATA *)dp, r, r);
+    enSetHP((EnLOCAL_DATA *)dp, r, r);
     dp->flag |= 0x42;
-    enIKESetAnime((EnLOCAL_DATA *)dp, 1);
+    enIKEAnimeSet((EnLOCAL_DATA *)dp, 1);
     D_0058B334++;
 }

@@ -20,7 +20,7 @@ void enMKNCtrlWaitFall();
 void enMKNCtrlWaitJump();
 void enMKNCtrlWander();
 void enWaitRegenerate();
-void func_00148230();
+void enDyingExec();
 
 s8 EnMKNAnime[128] = {
     -19, 19, 0, 0, -18, 19, 1, 0, -19, 19, 1, 0, -17, 19, 0, 0, -16, 19, 0, 0, -15, 19, 0, 0, -14, 19, 0, 0, -13, 19,
@@ -38,7 +38,7 @@ typedef struct { void (*f[7])(s8 *); } Tbl;
 Tbl D_002D3760 = { { (void *)enDummyCtrl, (void *)enMKNCtrlAutomatic, (void *)enMKNCtrlSleep, (void *)enMKNCtrlGoPlayable, (void *)enMKNCtrlEvent, (void *)enMKNCtrlHand, (void *)enWaitRegenerate } };
 
 typedef struct { void * f[13]; } TB;
-TB D_002D3780 = { { (void *)enMKNCtrlMannequin, (void *)enMKNCtrlMannequin2, (void *)enMKNCtrlWaitFall, (void *)enMKNCtrlWaitJump, (void *)enMKNCtrlWander, (void *)enMKNCtrlPrecaution, (void *)enMKNCtrlChase, (void *)enMKNCtrlAround, (void *)enMKNCtrlAttack, (void *)enMKNCtrlDamage, (void *)enMKNCtrlConfuse, (void *)enMKNCtrlDown, (void *)func_00148230 } };
+TB D_002D3780 = { { (void *)enMKNCtrlMannequin, (void *)enMKNCtrlMannequin2, (void *)enMKNCtrlWaitFall, (void *)enMKNCtrlWaitJump, (void *)enMKNCtrlWander, (void *)enMKNCtrlPrecaution, (void *)enMKNCtrlChase, (void *)enMKNCtrlAround, (void *)enMKNCtrlAttack, (void *)enMKNCtrlDamage, (void *)enMKNCtrlConfuse, (void *)enMKNCtrlDown, (void *)enDyingExec } };
 
 typedef struct { s16 v[5]; } S16x5;
 S16x5 D_002D37C8 = { { 0, 10, 30, 60, 100 } };

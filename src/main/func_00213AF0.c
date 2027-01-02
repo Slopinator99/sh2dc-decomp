@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enONIExecAnime: a name of ours, the original name is not known */
+/* enONIAnimeExec: the original name, found by its place between known functions and by its code */
 #include "enemy_work.h"
 #include "sub_character.h"
 void enAnimeExec(EnLOCAL_DATA *e, void *tbl, int n);
@@ -9,7 +9,7 @@ void enSoundCall(int id, float vol, void *pos);
 void enSoundCall3D(int id, float vol, void *pos);
 extern char D_00374490[];
 
-void enONIExecAnime(EnLOCAL_DATA *e) {
+void enONIAnimeExec(EnLOCAL_DATA *e) {
     int prev = e->anim_n;
 
     enAnimeExec(e, D_00374490, 0x1519);

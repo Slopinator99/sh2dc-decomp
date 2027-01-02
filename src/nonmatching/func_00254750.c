@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32; typedef s64 M2C_UNK64;
 M2C_UNK func_002BDDC0(void *, s32, s32);
 s32 func_002C1CF0(f32);
 
-void func_00254750(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
+void Water13_CurrentPosition_AreaIndex_Calculator(s32 arg0, s32 arg1, s32 *arg2, s32 *arg3) {
     struct { f32 f30; u8 p34[4]; f32 f38; } sp30_s;
     f32 t;
 

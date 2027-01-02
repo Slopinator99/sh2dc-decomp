@@ -20,8 +20,8 @@ extern V4 D_01F26520;
 extern volatile u32 D_113786C, D_11377CC;
 extern volatile u32 D_113785C, D_11377CC;
 extern volatile u32 D_1137860, D_11377CC;
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 EvSubFileLoadAndFadeOut(s32, s32 *, s32 *);
 void ScreenEffectFadeStart(s32, f32);
 void EvSubPictureStart();
@@ -41,7 +41,7 @@ void CharaDataLoadDemo();
 s32 FcGetFileSize(s32 *);
 void fsSync();
 u8 *charaDataGetJamesAnime(s32, u8 *);
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void shCharacterPlayerModelToDrama();
 void CharaAdminPlayableDisplay();
 s32 DramaDemoMain();
@@ -56,8 +56,8 @@ void shCharacter_Manage_Delete(s32, s32, s32);
 s32 func_01F256C0(void) {
     switch (D_1137720) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         ST(2);
         D_1137700.i = 0x3F800000;
     case 2:
@@ -173,7 +173,7 @@ s32 func_01F256C0(void) {
         CharaDataLoadDemo(&D_01F264E0, 0);
         fsSync(0, -1);
         D_01F26580 = charaDataGetJamesAnime(PL, (u8 *)D_01F26580);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         shCharacterPlayerModelToDrama();
         ScreenEffectFadeStart(4, 0.5f);
         CharaAdminPlayableDisplay(1);
@@ -188,8 +188,8 @@ s32 func_01F256C0(void) {
         CharaAdminPlayableDisplay(0xF);
         CharaDataDeleteOne(0x104);
         D_01F26580 = charaDataGetJamesAnime(PL, (u8 *)D_01F26580);
-        playerSetEventFlag2000(PL, 0);
-        playerSetEventFlag4000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         q = D_01F26520;

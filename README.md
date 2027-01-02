@@ -47,7 +47,7 @@ Serial: `SLUS_202.28`
 ![Code in C: functions](docs/progress/us-c-functions-5c0e7896.svg)
 ![Code in C: bytes](docs/progress/us-c-code-ff392536.svg)
 ![Data in source: bytes](docs/progress/us-data-557b6b7a.svg)
-![Original names: main](docs/progress/us-names-a380f793.svg)
+![Original names: main](docs/progress/us-names-e60698d1.svg)
 
 | | Main executable | 60 overlays | Total |
 |---|---:|---:|---:|
@@ -60,8 +60,8 @@ Serial: `SLUS_202.28`
 | Data in source, bytes | 25.9% (335,950 / 1,294,984) | 100.0% (179,456 / 179,456) | 34.9% (515,406 / 1,474,440) |
 | Data extracted from your files, bytes | 74.0% (958,596 / 1,294,984) | 0.0% (0 / 179,456) | 65.0% (958,596 / 1,474,440) |
 | Variables without a start value, bytes | 99.5% (28,347,164 / 28,466,816), 2,117 variables | 3.0% (882 / 28,800), 222 variables | - |
-| Functions with their original name | 76.0% (4,141 / 5,448) | not counted | - |
-| Functions with a name of ours | 22.5% (1,229 / 5,448) | not counted | - |
+| Functions with their original name | 81.1% (4,422 / 5,448) | not counted | - |
+| Functions with a name of ours | 18.8% (1,025 / 5,448) | not counted | - |
 
 </details>
 
@@ -75,7 +75,7 @@ Serial: `SLES_511.56`
 ![Code in C: functions](docs/progress/pal-c-functions-35c50639.svg)
 ![Code in C: bytes](docs/progress/pal-c-code-83f24d2f.svg)
 ![Data in source: bytes](docs/progress/pal-data-b60bcefb.svg)
-![Original names: main](docs/progress/pal-names-a380f793.svg)
+![Original names: main](docs/progress/pal-names-e60698d1.svg)
 
 | | Main executable | 60 overlays | Total |
 |---|---:|---:|---:|
@@ -88,8 +88,8 @@ Serial: `SLES_511.56`
 | Data in source, bytes | 25.9% (335,950 / 1,295,048) | 100.0% (179,456 / 179,456) | 34.9% (515,406 / 1,474,504) |
 | Data extracted from your files, bytes | 74.0% (958,596 / 1,295,048) | 0.0% (0 / 179,456) | 65.0% (958,596 / 1,474,504) |
 | Variables without a start value, bytes | 99.5% (28,347,300 / 28,466,944), 2,117 variables | 3.0% (882 / 28,800), 222 variables | - |
-| Functions with their original name | 76.0% (4,141 / 5,448) | not counted | - |
-| Functions with a name of ours | 22.5% (1,229 / 5,448) | not counted | - |
+| Functions with their original name | 81.1% (4,422 / 5,448) | not counted | - |
+| Functions with a name of ours | 18.8% (1,025 / 5,448) | not counted | - |
 
 </details>
 

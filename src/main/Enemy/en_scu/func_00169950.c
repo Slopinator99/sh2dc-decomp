@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern s8 D_002D3E50[]; void enAnimeExec(EnLOCAL_DATA *, s8 *, s32); void enSetTrans(EnLOCAL_DATA *); void enSetTransWalk(EnLOCAL_DATA *); s32 BgIsOut(s32); void shSinCosV_Scale(f32 *, f32, f32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); void enEfctPoisonFog(f32 *, f32 *); s32 enemyGetFloorLimit(EnLOCAL_DATA *); void enSoundCall(s32, f32, f32 *); void enSoundCall3D(s32, f32, f32 *); void shEnemySCU_EffectFoot(SubCharacter *, s32);
+extern s8 D_002D3E50[]; void enAnimeExec(EnLOCAL_DATA *, s8 *, s32); void enSetTrans(EnLOCAL_DATA *); void enSetTransWalk(EnLOCAL_DATA *); s32 BgIsOut(s32); void shSinCosV_Scale(f32 *, f32, f32); f32 *enGetPlayerPos(EnLOCAL_DATA *); void enEfctPoisonFog(f32 *, f32 *); s32 enemyGetFloorLimit(EnLOCAL_DATA *); void enSoundCall(s32, f32, f32 *); void enSoundCall3D(s32, f32, f32 *); void shEnemySCU_EffectFoot(SubCharacter *, s32);
 static inline void cpv(register f32 *d, register f32 *s) {
     asm {
         ASM_NOREORDER
@@ -32,7 +32,7 @@ void enSCUAnimeExec(EnLOCAL_DATA *dp) {
             cpv(pos, &dp->scp->pos.x);
             pos[1] -= 700.0f;
             shSinCosV_Scale(vec, dp->scp->rot.y, BgIsOut(0) ? 2500.0f : 1250.0f);
-            vec[1] += 0.5f * (enemyGetTargetPos(dp)[1] - dp->scp->pos.y);
+            vec[1] += 0.5f * (enGetPlayerPos(dp)[1] - dp->scp->pos.y);
             enEfctPoisonFog(pos, vec);
             if (dp->anim_n > 48000) {
                 dp->anim_step = 2;

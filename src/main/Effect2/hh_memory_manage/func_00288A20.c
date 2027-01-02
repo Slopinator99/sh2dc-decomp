@@ -3,7 +3,7 @@
 
 s32 effectTextureLoadUnder();
 s32 MemoryBlock_Allocate();
-s32 memAlign64End();
+s32 HH_MemoryManager_DesignateSize_Alignment64Address_Calculator();
 s32 MemShareGetEffect2WorkAddr();
 
 s32 HH_MemoryManager_MemoryBlock_Allocate_TextureBuffer(void) {
@@ -21,7 +21,7 @@ s32 HH_MemoryManager_MemoryBlock_Allocate_TextureBuffer(void) {
         }
     }
     if (var_s0 != 0) {
-        MemoryBlock_Allocate(2, memAlign64End(memAlign64End(var_v0, 0x60000, 1), 0x80000, 1));
+        MemoryBlock_Allocate(2, HH_MemoryManager_DesignateSize_Alignment64Address_Calculator(HH_MemoryManager_DesignateSize_Alignment64Address_Calculator(var_v0, 0x60000, 1), 0x80000, 1));
         effectTextureLoadUnder();
         effectTextureLoadUnder(3);
     }

@@ -4,8 +4,8 @@
 #include "version.h"
 extern u8 D_0123626C, D_01236266, D_01236254, D_01236255, D_012361E4, D_012361E8, D_003A9BF0[], D_003A9C00[], D_003A9C08[]; extern u32 D_011377FC, D_01137808; extern u16 D_012361EA, D_012361EE, D_012361F0, D_012361F2; extern f32 D_012361F4, D_012361F8, D_012361FC, D_01236200, D_01236204, D_01236208;
 extern char D_003C9E00[]; extern s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C;
-void fontSetColorTable(s32); void result_font_print(s32, s32, s32, s32); void font_printf(char *, s32, s32, s32, ...); void fontCrushOn(void); void fontCrushOff(void); void color1(void); void resultSetTextColor(void); void fontPrintWord(u16 *, s32, s32, s32, s32); s32 shPadGetTrigger(s32, u64); void ScreenEffectFadeStart(s32, f32);
-u32 rankPointsDifficulty(void); u32 GameCalcRankItemGet(void); u32 rankPointsEnding(void); u32 GameCalcRankSaveCount(void); u32 GameCalcRankClearTime(void); u32 rankPointsItems(void); u32 GameCalcRankKillByShot(void); u32 GameCalcRankKillByFight(void); u32 GameCalcRankBoatClearTime(void); u32 GameCalcRankJamesDamage(void); s32 GameCalcRankTotal(void);
+void fontSetColor(s32); void result_font_print(s32, s32, s32, s32); void font_printf(char *, s32, s32, s32, ...); void fontCrushOn(void); void fontCrushOff(void); void color1(void); void resultSetTextColor(void); void fontPrintWord(u16 *, s32, s32, s32, s32); s32 shPadGetTrigger(s32, u64); void ScreenEffectFadeStart(s32, f32);
+u32 rankPointsDifficulty(void); u32 GameCalcRankItemGet(void); u32 GameCalcRankEndingKind(void); u32 GameCalcRankSaveCount(void); u32 GameCalcRankClearTime(void); u32 GameCalcRankHiddenItemGet(void); u32 GameCalcRankKillByShot(void); u32 GameCalcRankKillByFight(void); u32 GameCalcRankBoatClearTime(void); u32 GameCalcRankJamesDamage(void); s32 GameCalcRankTotal(void);
 static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
  cvt.w.s f, f
  mfc1 r, f
@@ -16,10 +16,10 @@ static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
 #define COL(F_, N_) if (F_() >= N_) resultSetTextColor(); else color1();
 void resultScreenDraw(void) {
     u16 buf[16]; s32 m; s32 i; s32 n;
-    fontSetColorTable(7); result_font_print(0, 0x100, 0x28, 1); fontCrushOn(); fontSetColorTable(0xA);
+    fontSetColor(7); result_font_print(0, 0x100, 0x28, 1); fontCrushOn(); fontSetColor(0xA);
     for (i = 0; i < 15; i++) {
 #ifndef VERSION_2001
-        if (D_0123626C == 1 && (i == 1 || i == 2 || i == 3 || i == 0xB || i == 0xC || i == 0xE)) fontSetColorTable(0x11); else fontSetColorTable(0xA);
+        if (D_0123626C == 1 && (i == 1 || i == 2 || i == 3 || i == 0xB || i == 0xC || i == 0xE)) fontSetColor(0x11); else fontSetColor(0xA);
 #endif
         result_font_print(D_003A9BF0[i], XP - 0x10, i * 24 + 0x50 + (i == 0xE) * 4, 3);
     }
@@ -36,7 +36,7 @@ void resultScreenDraw(void) {
     else if ((D_01137808 >> 23) & 1) n = 0x1B;
 #endif
     if (n != 0) result_font_print(n, XP, 0x80, 0);
-    V2001(if (D_0123626C != 1), ) { COL(rankPointsEnding, 20) }
+    V2001(if (D_0123626C != 1), ) { COL(GameCalcRankEndingKind, 20) }
     for (m = 0, i = 0; i < 4; i++) if (D_012361E4 & (1 << i)) m++;
     V2001(if (D_0123626C != 1), ) {
 #ifndef VERSION_2001
@@ -52,7 +52,7 @@ void resultScreenDraw(void) {
     color1();
     font_printf("\\h%.2fkm", XP, 0xE0, 0, D_012361F8 / 500.0f / 1000.0f);
     font_printf("\\h%.2fkm", XP, 0xF8, 0, D_012361FC / 500.0f / 1000.0f);
-    COL(rankPointsItems, 15)
+    COL(GameCalcRankHiddenItemGet, 15)
     n = 0;
     V2001(if (D_0123626C != 1), ) for (i = 0; i < V2001(8, 7); i++) if (D_012361E8 & (1 << i)) n++;
     if (n != 0) font_printf("\\h%d%s(+%d)", XP, 0x110, 0, D_012361EE, n >= V2001(8, 7) ? "\\4" : "\\0", n); else font_printf("\\h%d", XP, 0x110, 0, D_012361EE);
@@ -67,7 +67,7 @@ void resultScreenDraw(void) {
     V2001(if (D_0123626C != 1), ) font_printf("\\h%.2fm/s", XP, 0x170, 0, D_01236204);
     COL(GameCalcRankJamesDamage, 5) font_printf("\\h%d pt%s", XP, 0x188, 0, ftoi(D_01236208), D_01236208 >= 2.0f ? "s" : D_003C9E00);
     n = GameCalcRankTotal();
-    if (n <= 99) color1(); else fontSetColorTable(4);
+    if (n <= 99) color1(); else fontSetColor(4);
     V2001(if (D_0123626C != 1), ) {
         if (n <= 9) {
             for (i = 0; i < n; i++) buf[i] = 0x138;

@@ -6,7 +6,7 @@ s32 loadBg2x2_ResetSectionAll();
 s32 loadBg2x2_GetLoadWork();
 s32 loadBg2x2_CheckSlotWork();
 s32 loadBg2x2_CheckCacheWork();
-s32 loadPoolInit();
+s32 _loadBgMem_InitLoad();
 extern s32 *D_0120D9C0;
 extern s32 D_01235700;
 extern s32 D_01235C80;
@@ -21,7 +21,7 @@ void loadBg2x2_CheckLoadWork(void) {
         if (r != 0) {
             if (D_0120D9C0 == NULL) {
                 D_0120D9C0 = &D_01235700;
-                loadPoolInit(&D_01235700, 0x18000, 0x50, &D_01235C80, &D_01235780, r);
+                _loadBgMem_InitLoad(&D_01235700, 0x18000, 0x50, &D_01235C80, &D_01235780, r);
                 loadBg2x2_ResetSectionAll();
             }
             break;

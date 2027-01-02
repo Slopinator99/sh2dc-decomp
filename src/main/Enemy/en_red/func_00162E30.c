@@ -8,7 +8,7 @@
 typedef int u128 __attribute__((mode(TI)));
 
 
-s32 enCheckSpray(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enGetPlayerDistance(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); f32 shGetDT(void);
+s32 enCheckSpray(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enGetPlayerPos(EnLOCAL_DATA *); f32 enGetPlayerDistance(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); f32 shGetDT(void);
 #define SPOS ((f32 *)&dp->scp->pos)
 #define ST(a, s) dp->mlv = a; dp->slv = s;
 s32 enREDSetDamage(EnLOCAL_DATA *); void enREDAnimeSet(EnLOCAL_DATA *, s32); void enREDAnimeReset(EnLOCAL_DATA *, s32); s32 enREDCanSeePlayer(EnLOCAL_DATA *); void enREDGetWalkSpeed(EnLOCAL_DATA *); f32 enREDGetRotSpeed(void); void enREDSoundLife(EnLOCAL_DATA *); void enREDGetAttackSpeed(EnLOCAL_DATA *);
@@ -43,7 +43,7 @@ void enREDCtrlStair(EnLOCAL_DATA *dp) {
             return;
         }
     }
-    if (dp->slv != 4 && enemyGetTargetPos(dp)[2] < -99400.0f && dp->scp->pos.z < -99400.0f) {
+    if (dp->slv != 4 && enGetPlayerPos(dp)[2] < -99400.0f && dp->scp->pos.z < -99400.0f) {
         ST(1, 0)
         return;
     }
@@ -65,7 +65,7 @@ void enREDCtrlStair(EnLOCAL_DATA *dp) {
         }
         break;
     case 3:
-        target = enemyGetTargetPos(dp);
+        target = enGetPlayerPos(dp);
         break;
     case 4:
         {

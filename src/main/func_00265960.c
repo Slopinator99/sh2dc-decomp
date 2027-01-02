@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* loadUnitMove: a name of ours, the original name is not known */
+/* _loadBgMem_MoveMemL2C: the original name, found by its place between known functions and by its code */
 typedef struct {
     int size;  /* 0x00 */
     int pad4;
@@ -12,7 +12,7 @@ typedef struct {
 } Unit;
 void UtilMemCpy(void *d, void *s, int n);
 
-void loadUnitMove(Pool *sp, Pool *dp, Unit *su, Unit *du) {
+void _loadBgMem_MoveMemL2C(Pool *sp, Pool *dp, Unit *su, Unit *du) {
     int size = sp->size;
     char *s = sp->buf;
     char *d = dp->buf;

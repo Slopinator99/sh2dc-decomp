@@ -6,11 +6,11 @@
 
 typedef int u128 __attribute__((mode(TI)));
 s32 enCheckDamage(EnLOCAL_DATA *);
-void enTYUSetAnime(EnLOCAL_DATA *, s32);
+void enTYUAnimeSet(EnLOCAL_DATA *, s32);
 f32 enGetPlayerDirection(EnLOCAL_DATA *);
 void enInitPath(f32 *, f32);
 void enFlagSetRotFloor(EnLOCAL_DATA *);
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 void enSetPath(EnLOCAL_DATA *, f32 *, void *);
 void enMoveAngle(f32 *, f32);
 f32 enCalcSpeedRate(s8 *, f32, f32 *);
@@ -34,14 +34,14 @@ void enTYUCtrlChase(EnLOCAL_DATA *dp) {
         return;
     }
     if (b[3] == 0) {
-        enTYUSetAnime(dp, 1);
+        enTYUAnimeSet(dp, 1);
         enInitPath(&dp->path.angle, enGetPlayerDirection(dp));
         enFlagSetRotFloor(dp);
         b[3]++;
     }
-    enSetPath(dp, enemyGetTargetPos(dp), (s8 *)dp->scp + 0x20);
+    enSetPath(dp, enGetPlayerPos(dp), (s8 *)dp->scp + 0x20);
     enMoveAngle(&dp->path.angle, 0.08726646f);
-    t = enTYUGetSpeed() * enCalcSpeedRate((s8 *)dp->scp + 0x20, dp->path.angle, enemyGetTargetPos(dp));
+    t = enTYUGetSpeed() * enCalcSpeedRate((s8 *)dp->scp + 0x20, dp->path.angle, enGetPlayerPos(dp));
     a = dp->path.angle;
     ((SubCharacter *)dp->scp)->rot.y = a;
     shSinCosV_Scale((u128 *)&dp->vec, a, t);

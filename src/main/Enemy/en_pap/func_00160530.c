@@ -5,7 +5,7 @@
 s32 enCheckDamage(EnLOCAL_DATA *);
 s32 enCheckSpray(EnLOCAL_DATA *);
 void enReduceHP(EnLOCAL_DATA *);
-void enPAPSetAnime(EnLOCAL_DATA *, s32);
+void enPAPAnimeSet(EnLOCAL_DATA *, s32);
 s32 enGetMode(void);
 void enSetTimer(EnLOCAL_DATA *, s32);
 s32 enReduceTimer(EnLOCAL_DATA *);
@@ -23,7 +23,7 @@ void enPAPCtrlConfuse(s8 *dp) {
     }
     if (dp[3] == 0) {
         enReduceHP((EnLOCAL_DATA *)dp);
-        enPAPSetAnime((EnLOCAL_DATA *)dp, 2);
+        enPAPAnimeSet((EnLOCAL_DATA *)dp, 2);
         dp[3]++;
     }
     st = dp[3];

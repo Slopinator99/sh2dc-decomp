@@ -1,5 +1,5 @@
 /* CFLAGS: -O1,p */
-/* modelDrawCharacter: a name of ours, the original name is not known */
+/* Model3Draw_n: the original name, found by its place between known functions and by its code */
 /* */
 /* CFLAGS: -O2,p */
 #include "types.h"
@@ -11,7 +11,7 @@ extern SubCharacter *D_0064FD94; extern s32 D_0045186C; extern volatile u32 D_10
 void ModelCommonWorkFlip(void); s32 modelGetFogColor(void); void Model3UpdateMatrices(B *, void *, void *, void *); void sh2_Model3UpdateTextures(B *); void Model3UpdateEnvelopeMatrices(B *, void *); void Model3UpdateLightEnv(B *, void *); void Model3UpdateGlobalAmbient(void);
 void *Model3WorkClusterWeights(void *); void modelSetLightParam(void *, void *); void Model3UpdateClusters(B *, void *); void Exec_ModelDraw_OVFunc(A *); void Model3DrawVu1Parts(B *, void *); void sh2gfw_Init_CharacterOT(void); void Model3DrawVu0Parts(B *, void *);
 s32 CharacterOt_IsEmpty(void); void sh2_Model_DummySyncOT(void); void sh2gfw_set_d1cid(void); void modelSetLightTableForNight(void); void CharacterOt_ExecPre(void); void CharacterOt_ExecPost(void);
-void modelDrawCharacter(A *a_, B *b_, void *c_, void *d_) { A *a; void *d; B *b; void *c; b = b_; d = d_; c = c_; a = a_; {
+void Model3Draw_n(A *a_, B *b_, void *c_, void *d_) { A *a; void *d; B *b; void *c; b = b_; d = d_; c = c_; a = a_; {
     void *t;
     D_10000000;
     ModelCommonWorkFlip();

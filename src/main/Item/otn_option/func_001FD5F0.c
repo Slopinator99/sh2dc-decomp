@@ -18,7 +18,7 @@ static inline void PK(u64 x) {
 }
 #define PA(x, y, z) { u64 v; u64 c; v = (u64)menuToGsX(x) | ((u64)menuToGsY(y) << 16) | ((u64)menuToGsX(z) << 32); c = 0xFF00000000000000; PK(v | c); }
 extern s16 D_011C17B8, D_011C17B2; extern u8 D_011C17CC, D_011C17B1, D_012361E5; extern f32 D_011C17B4;
-s32 ScreenEffectFadeCheck(void); s32 shPadGetRepeat(s32, s32); s32 shPadGetTrigger(s32, u64); void SeCall(f32, s32, s32); s32 optionApproachF(f32, f32, f32, f32);
+s32 ScreenEffectFadeCheck(void); s32 shPadGetRepeat(s32, s32); s32 shPadGetTrigger(s32, u64); void SeCall(f32, s32, s32); s32 option_near(f32, f32, f32, f32);
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 #ifndef VERSION_KR
 static f64 tu_context(f64 a, f64 b) { return a + b; }
@@ -65,7 +65,7 @@ void look_cur(void) {
             SeCall(1.0f, 0x2710, 0);
         }
     }
-    { f32 b_ = 1.0f; D_011C17B4 = optionApproachF(2.0f, b_, D_011C17B4, D_011C17B2 * 27 - 140); }
+    { f32 b_ = 1.0f; D_011C17B4 = option_near(2.0f, b_, D_011C17B4, D_011C17B2 * 27 - 140); }
     for (i = 0; i < 15; i++) {
         { u64 a_ = 0x1000000000008000; s32 pr = 0xFFFF0005; spkOpenDGiftag(a_, 0xE, pr, 0); }
         PK(0x30000);

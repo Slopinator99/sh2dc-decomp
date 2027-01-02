@@ -1,8 +1,8 @@
 #include "types.h"
 
-s32 evPictureMessageStep();
+s32 EvSubMapGet();
 extern s32 D_3D27F0;
 
 void func_01F257D0(void) {
-    evPictureMessageStep(&D_3D27F0, 2);
+    EvSubMapGet(&D_3D27F0, 2);
 }

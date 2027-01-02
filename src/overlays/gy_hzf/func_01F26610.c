@@ -19,14 +19,14 @@ extern FloatInt D_01F29C38, D_01F29C30, D_01F29C28;
 extern u16 D_1137C42;
 extern s8 D_1137C38[], D_1137C3C[];
 extern s32 D_3D2728, D_3D27E0, D_3D2798, D_3D27A0;
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 EvSubFileLoadAndFadeOut(s32, s32 *, s32 *);
 void ScreenEffectFadeStart(s32, f32);
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
 void EvSubPictureFilter();
 void evDrawCursorFade();
-void evMoveCursor(s32);
+void EvSubPictureCursor(s32);
 void func_01F27320(void);
 void func_01F278F0(void);
 void func_01F27E50(s32);
@@ -47,7 +47,7 @@ s32 func_01F26610(void) {
 
     switch (D_1137720) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         for (i = 0; i < 4; i++) {
             D_01F29C40[i] = -1;
         }
@@ -125,7 +125,7 @@ s32 func_01F26610(void) {
         EvSubPictureDisplayOnly();
         func_01F27320();
         if (!(B(D_11377C8, 6) && B(D_11377C8, 5))) {
-            evMoveCursor(0);
+            EvSubPictureCursor(0);
         }
         func_01F278F0();
         evDrawCursorFade();
@@ -273,7 +273,7 @@ s32 func_01F26610(void) {
             }
         }
         ScreenEffectFadeStart(4, 0.0f);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

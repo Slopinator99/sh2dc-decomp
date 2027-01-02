@@ -12,8 +12,8 @@ extern volatile u32 D_11377B4;
 extern volatile u32 D_11377FC;
 extern volatile s32 D_1137710;
 extern volatile s32 D_1137708;
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 PlayerEventAnimeSuccessFrame();
 void shCharacterAnimePause();
 s32 evMessageStep();
@@ -27,8 +27,8 @@ s32 func_01F266C0(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x4E21);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x4E21);
         ST(0x10);
     case 0x10:
         if (D_1137710 != 0) {
@@ -107,7 +107,7 @@ s32 func_01F266C0(void) {
         D_11377B4 &= ~0x2000000;
         D_11377B4 &= ~0x8000000;
         D_11377FC &= ~8;
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

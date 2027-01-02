@@ -2,7 +2,7 @@
 /* src/DS_Pad/ds_sequencer.c, the whole file in address order (beta debug symbols).
  * One file because the original keeps caller-saved registers (a0-a3, t0) live across calls to the helpers below:
  * mwcc only does that when the callee is a static function defined earlier in the same file. The helpers marked
- * static are only called from this file. func_0021C950/970/A00/A40/AD0 have no name in the beta symbols.
+ * static are only called from this file. EntryRecord_Get_fromTableIndex/970/A00/A40/AD0 have no name in the beta symbols.
  * See docs/progress.md, "Whole-file matching: ds_sequencer.c". */
 #include "common.h"
 #include "DS_Pad/ds_sequencer.h"
@@ -73,11 +73,11 @@ static int EntryRecord_EntryCount_Decrement(void);
 static float Sequence_Different_Time_Get(void);
 static void Sequence_Different_Time_Set(float Time);
 int EntryRecord_Handle_Create(void);
-static EntryRecord *func_0021C950(int i);
-static EntryRecord *func_0021C970(int Handle);
-int func_0021CA00(int Handle);
-static int func_0021CA40(int ID);
-static int func_0021CAD0(int Attribute);
+static EntryRecord *EntryRecord_Get_fromTableIndex(int i);
+static EntryRecord *EntryRecord_Get_fromHandle(int Handle);
+int EntryRecord_Handle_Search(int Handle);
+static int EntryRecord_ID_Search(int ID);
+static int EntryRecord_Attribute_Search(int Attribute);
 void EntryRecord_Time_Count(EntryRecord *pER);
 void EntryRecord_Time_Set(EntryRecord *pER, float Time);
 void EntryRecord_Ratio_Set(EntryRecord *pER, float Ratio);
@@ -112,7 +112,7 @@ void SequencerManager(void) {
     int handle;
 
     for (i = 0; i < 20; i++) {
-        pER = func_0021C950(i);
+        pER = EntryRecord_Get_fromTableIndex(i);
         if (EntryRecord_Enable_Check(pER) != 0) {
             handle = EntryRecord_Handle_Get(pER);
             switch (EntryRecord_Condition_Get(pER)) {
@@ -324,24 +324,24 @@ static void Sequence_Different_Time_Set(float Time) {
 int EntryRecord_Handle_Create(void) {
     int h = D_00375DC8->Handle + 1;
 
-    while (func_0021CA00(h) != 0) {
+    while (EntryRecord_Handle_Search(h) != 0) {
         h++;
     }
     D_00375DC8->Handle = h;
     return h;
 }
 
-static EntryRecord *func_0021C950(int i) {
+static EntryRecord *EntryRecord_Get_fromTableIndex(int i) {
     return &D_011F1ED0[i];
 }
 
-static EntryRecord *func_0021C970(int Handle) {
+static EntryRecord *EntryRecord_Get_fromHandle(int Handle) {
     EntryRecord *found = NULL;
     int i;
     EntryRecord *pER;
 
     for (i = 0; i < 20; i++) {
-        pER = func_0021C950(i);
+        pER = EntryRecord_Get_fromTableIndex(i);
         if (EntryRecord_Enable_Check(pER) != 0 && EntryRecord_Handle_Get(pER) == Handle) {
             found = pER;
             break;
@@ -350,22 +350,22 @@ static EntryRecord *func_0021C970(int Handle) {
     return found;
 }
 
-int func_0021CA00(int Handle) {
+int EntryRecord_Handle_Search(int Handle) {
     int r = 0;
 
-    if (func_0021C970(Handle) != NULL) {
+    if (EntryRecord_Get_fromHandle(Handle) != NULL) {
         r = 1;
     }
     return r;
 }
 
-static int func_0021CA40(int ID) {
+static int EntryRecord_ID_Search(int ID) {
     int h = 0;
     int i;
     EntryRecord *pER;
 
     for (i = 0; i < 20; i++) {
-        pER = func_0021C950(i);
+        pER = EntryRecord_Get_fromTableIndex(i);
         if (EntryRecord_Enable_Check(pER) != 0 && EntryRecord_ID_Get(pER) == ID) {
             h = EntryRecord_Handle_Get(pER);
             break;
@@ -374,13 +374,13 @@ static int func_0021CA40(int ID) {
     return h;
 }
 
-static int func_0021CAD0(int Attribute) {
+static int EntryRecord_Attribute_Search(int Attribute) {
     int h = 0;
     int i;
     EntryRecord *pER;
 
     for (i = 0; i < 20; i++) {
-        pER = func_0021C950(i);
+        pER = EntryRecord_Get_fromTableIndex(i);
         if (EntryRecord_Enable_Check(pER) != 0 && EntryRecord_Attribute_Get(pER) == Attribute) {
             h = EntryRecord_Handle_Get(pER);
             break;
@@ -407,7 +407,7 @@ EntryRecord *EntryRecordTable_FreeSpace_Search(void) {
     EntryRecord *pER;
 
     for (i = 0; i < 20; i++) {
-        pER = func_0021C950(i);
+        pER = EntryRecord_Get_fromTableIndex(i);
         if (pER->Enable == 0) {
             found = pER;
             break;
@@ -420,7 +420,7 @@ void EntryRecordTable_All_Initialize(void) {
     unsigned int i;
 
     for (i = 0; i < 20; i++) {
-        EntryRecord_Initialize(func_0021C950(i));
+        EntryRecord_Initialize(EntryRecord_Get_fromTableIndex(i));
     }
 }
 
@@ -437,22 +437,22 @@ int EntryRecord_Entry(unsigned int *pHandle, DSR_Header *pDSR, unsigned short Co
         pObj = pDSR->Object;
         switch (pObj->Permission) {
         case 1:
-            if (func_0021CAD0(pObj->Attribute) != 0) {
+            if (EntryRecord_Attribute_Search(pObj->Attribute) != 0) {
                 ok = 0;
             }
             break;
         case 2:
-            if (func_0021CA40(pObj->ID) != 0) {
+            if (EntryRecord_ID_Search(pObj->ID) != 0) {
                 ok = 0;
             }
             break;
         case 3:
-            if (func_0021CAD0(pObj->Attribute) != 0 || func_0021CA40(pObj->ID) != 0) {
+            if (EntryRecord_Attribute_Search(pObj->Attribute) != 0 || EntryRecord_ID_Search(pObj->ID) != 0) {
                 ok = 0;
             }
             break;
         case 4:
-            if (func_0021CAD0(pObj->Attribute) != 0 && func_0021CA40(pObj->ID) != 0) {
+            if (EntryRecord_Attribute_Search(pObj->Attribute) != 0 && EntryRecord_ID_Search(pObj->ID) != 0) {
                 ok = 0;
             }
             break;
@@ -646,7 +646,7 @@ void EventManager(void) {
     EntryRecord *pER;
 
     while (EventMessageQueue_deQueue(&msg) != 0) {
-        pER = func_0021C970(msg.Handle);
+        pER = EntryRecord_Get_fromHandle(msg.Handle);
         if (pER != NULL) {
             switch (msg.Type) {
             case 1:

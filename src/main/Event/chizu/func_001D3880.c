@@ -5,7 +5,7 @@
 
 s32 shPadGetPress();
 s32 shPadGetTrigger(s32, u64);
-s32 func_001D4230();
+s32 ChizuConnectCheck();
 f32 shGetDT();
 extern s32 D_011800E0;
 extern s32 D_011800E8;
@@ -24,13 +24,13 @@ void ChizuControl(void) {
         if (shPadGetTrigger(0, 0x100000ULL << 32) != 0) {
             D_01180160 = 1;
         } else if (shPadGetTrigger(0, 0x04400400) != 0) {
-            D_011800E8 = func_001D4230(D_011800E0, 0);
+            D_011800E8 = ChizuConnectCheck(D_011800E0, 0);
         } else if (shPadGetTrigger(0, 0x08800800) != 0) {
-            D_011800E8 = func_001D4230(D_011800E0, 1);
+            D_011800E8 = ChizuConnectCheck(D_011800E0, 1);
         } else if (shPadGetTrigger(0, 0x01100100) != 0) {
-            D_011800E8 = func_001D4230(D_011800E0, 2);
+            D_011800E8 = ChizuConnectCheck(D_011800E0, 2);
         } else if (shPadGetTrigger(0, 0x02200200) != 0) {
-            D_011800E8 = func_001D4230(D_011800E0, 3);
+            D_011800E8 = ChizuConnectCheck(D_011800E0, 3);
         }
 #ifndef VERSION_2001
         if ((D_0123626C == 1) && (D_011800E8 == 1)) {

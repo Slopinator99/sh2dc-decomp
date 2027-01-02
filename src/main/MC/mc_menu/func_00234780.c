@@ -9,7 +9,7 @@ s32 fontCrushOn();
 s32 fontCrushOff();
 s32 mcDrawFrame();
 s32 mcDrawSlot();
-s32 mcDrawSlots();
+s32 mcDrawStatus();
 s32 mcDrawBG();
 s32 mcDrawBGWord();
 s32 mcDmaKick();
@@ -31,7 +31,7 @@ void mcDrawMenu(void) {
         fontShadowOff();
         mcDrawFrame();
         mcDrawSlot();
-        mcDrawSlots();
+        mcDrawStatus();
         d1cSend(spkDmaKick());
     }
 }

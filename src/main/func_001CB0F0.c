@@ -7,7 +7,7 @@ typedef int u128 __attribute__((mode(TI)));
 extern volatile s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 db_watch_point, D_01101B84, D_01101B88, D_01101BA8;
 extern s32 D_0117FB48, D_0117FD00, D_0117FD04, D_0117FD08, D_0117FD10, D_0117FD18[], D_0117FD1C[], D_0117FCE8, D_0117FCE0; extern f32 D_0117FD0C, D_0117FD14;
 extern u8 D_01236254, D_01236255; extern s8 *D_0117FD84, *D_0117FD88; extern s8 D_003C4860[], D_003C48C0[], D_003C48F0[], D_003C4950[], D_003C49B0[], D_003C49E0[], D_003D3ED0[], D_003D2718[];
-s8 *gameGetReadBuffer(void); void ScreenEffectInit(void); void ScreenEffectFadeStart(s32, f32); s32 FcRead(s8 *, s8 *); void mcClearActiveFlag(void); s32 fsSync(s32, s32); void wrapPrintf(s8 *, ...); void titleChangeMainMenu(void);
+s8 *gameGetReadBuffer(void); void ScreenEffectInit(void); void ScreenEffectFadeStart(s32, f32); s32 FcRead(s8 *, s8 *); void mcStepInit(void); s32 fsSync(s32, s32); void wrapPrintf(s8 *, ...); void titleChangeMainMenu(void);
 #ifdef VERSION_KR
 extern s8 D_PAL_003C4960[];
 #endif
@@ -47,7 +47,7 @@ void titleMain(void) {
         D_0117FCE8 = FcRead(D_003D3ED0, buf = D_0117FD84);
 #endif
         D_0117FCE0 = 0;
-        mcClearActiveFlag();
+        mcStepInit();
         D_01101B8C = D_01101B8C + 1;
         D_01101B90 = 0;
         D_01101B94 = 0;

@@ -18,9 +18,9 @@ extern QuadWord D_01F2B090;
 extern s32 D_3D2C00, D_3D2C08, D_3D2C20, D_3D2C28, D_127AA80;
 extern s32 D_01F2B000, D_01F2B060, D_01F2AFD0, D_01F2B030;
 extern s32 D_01F2AE00, D_01F2AE10, D_01F2AE20, D_01F2AE30;
-void playerSetEventFlag4000();
-void playerSetEventFlag2000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void SCNowDemoEventSwitch();
+void PlayerEventAnimeSet();
 void FcRead();
 void CharaDataLoadDemo();
 s32 charaDataRead();
@@ -54,8 +54,8 @@ s32 func_01F26DE0(void) {
     switch (st) {
     case 0:
         D_11377B8 |= 0x2000;
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         if (f != 0) {
             { s32 *b = &D_127AA80; FcRead(&D_3D2C08, b); }
             CharaDataLoadDemo(&D_01F2B000, 1);
@@ -95,7 +95,7 @@ s32 func_01F26DE0(void) {
             charaDataRegister(0x422, &D_3D2C20, D_01F2B398, 0);
         }
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         D_01F2B388 = 0;
         shCharacter_Manage_Delete(0, 0x422, 0);
         ST(0x16);
@@ -131,7 +131,7 @@ s32 func_01F26DE0(void) {
         CharaDataDeleteOne(0x103);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         if (f == 0) {
             CharaAdminReCreate(0x422, 0, 0, &D_01F2AE00, &D_01F2AE10, 0);
@@ -142,7 +142,7 @@ s32 func_01F26DE0(void) {
         asm { nop }
     case 0xD:
         func_221CE0(0);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

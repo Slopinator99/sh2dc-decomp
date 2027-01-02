@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
 /* EvProgEmptyBox (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int playerSetEventFlag4000();
+int SCNowPlayableEventSwitch();
 int EvSubFileLoadAndFadeOut();
 int EvSubPictureStart();
 int EvSubPictureDisplayOnly();
@@ -15,7 +15,7 @@ extern char D_003D2798[];
 int EvProgEmptyBox(void) {
     switch (D_01137720) {
     case 0:
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         D_01137720 = 2;
         ev_s_step = 0;
         break;
@@ -44,7 +44,7 @@ int EvProgEmptyBox(void) {
         }
         break;
     case 13:
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         return 1;
     }
     return 0;

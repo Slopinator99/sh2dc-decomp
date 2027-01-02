@@ -8,7 +8,7 @@
 typedef struct { s32 x0; s8 p4[0x12]; s16 x16; s32 x18; SubCharacter *x1C; f32 x20[4]; s8 p30[0x10]; f32 x40[4]; f32 x50[4]; f32 x60[4]; s8 p70[0x10]; f32 x80; f32 x84; f32 x88; f32 x8C; } Lit;
 extern SubCharacter *D_0064FD94;
 extern s32 D_010F6CD0;
-Lit *lightGetWork(void);
+Lit *LightPointer(void);
 void sceVu0SubVector(f32 *, f32 *, f32 *);
 void sceVu0Normalize(f32 *, f32 *);
 void sceVu0CopyVector(f32 *, f32 *);
@@ -64,7 +64,7 @@ void lightUpdateFlatMatrix(void) {
     f32 d;
     SubCharacter *o;
 
-    p = lightGetWork();
+    p = LightPointer();
     flat = 0;
     o = D_0064FD94;
     subVector(dir, &o->pos.x, p->x20);

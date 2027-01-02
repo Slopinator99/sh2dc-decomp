@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* mcMakeSaveImage: a name of ours, the original name is not known */
+/* mcMakeDirData3: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "MC/mc_types.h"
@@ -13,7 +13,7 @@ void func_002984B8(void *, void *, s32);
 u64 mcGetClock();
 void shCdReadClock(s8 *);
 void mcMakeDirDataSub(void);
-void mcMakeSaveImage(void) {
+void mcMakeDirData3(void) {
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
     s8 stamp[8];
 #endif

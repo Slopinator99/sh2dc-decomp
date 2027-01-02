@@ -2,7 +2,7 @@
 /* impactRingPush: a name of ours, the original name is not known */
 #include "types.h"
 #include "version.h"
-/* impactRingPush (the descriptor ring push), QueueObject_deQueue (func_0024B0E0) and ImpactDescriptor_Post (src/Effect2/hh_class_manager.c). One file
+/* impactRingPush (the descriptor ring push), QueueObject_deQueue (HHManager_QueueObject_deQueue) and ImpactDescriptor_Post (src/Effect2/hh_class_manager.c). One file
    because impactRingPush is static: ImpactDescriptor_Post keeps its result in t1 across the call, which mwcc only
    does for a static callee defined earlier in the same file. */
 
@@ -30,7 +30,7 @@ static s32 impactRingPush(Ring *r, Q64 *e) {
     return ret;
 }
 
-s32 func_0024B0E0(Ring *r, Q64 *e) {
+s32 HHManager_QueueObject_deQueue(Ring *r, Q64 *e) {
     u32 i;
     s32 ret = 0;
 

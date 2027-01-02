@@ -4,8 +4,8 @@
 
 #define NULL ((void *)0)
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -48,7 +48,7 @@ s32 func_01F26ED0(void) {
 
     switch (D_1137720) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         ST(0x10);
         *(__int128 *)&pos = 0;
         *(__int128 *)&rot = 0;
@@ -87,7 +87,7 @@ s32 func_01F26ED0(void) {
         }
         ST(0xD);
         layer_adr &= ~0x10000;
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

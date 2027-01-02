@@ -1,4 +1,4 @@
-/* mcMakeFilePath: a name of ours, the original name is not known */
+/* mcSetExtraFileName: the original name, found by its place between known functions and by its code */
 #include "version.h"
 #include "MC/mc_types.h"
 extern MC_WORK2 *D_011F3300;
@@ -6,7 +6,7 @@ extern char D_00377708[];
 void sprintf();
 
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-void mcMakeFilePath(char *a)
+void mcSetExtraFileName(char *a)
 {
     char *d;
     char *s;
@@ -42,7 +42,7 @@ void mcMakeFilePath(char *a)
     *d = 0;
 }
 #else
-void mcMakeFilePath(int a0) {
+void mcSetExtraFileName(int a0) {
     sprintf(D_011F3300->fname, "/%s%s/%s%s", D_00377708, a0, D_00377708, a0);
 }
 #endif

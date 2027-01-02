@@ -110,7 +110,7 @@ static s32 ChizuPossessionCheck(u32 arg0) {
 
 typedef struct { s8 a, b, c, d; } Mp;
 extern Mp D_00367A20[]; extern u8 D_0123626C; extern s32 D_011800E0; s32 ChizuSelect(void);
-s32 func_001D4230(s32 stage, s32 kind) {
+s32 ChizuConnectCheck(s32 stage, s32 kind) {
     s32 n;
 
     switch (kind) {
@@ -205,7 +205,7 @@ s32 func_001D4230(s32 stage, s32 kind) {
                 return 0x15;
             }
         }
-        return func_001D4230(n, kind);
+        return ChizuConnectCheck(n, kind);
     }
     n = ChizuPossessionCheck(n) ? n : 0;
     return n;

@@ -5,7 +5,7 @@
 #define NULL ((void *)0)
 s8 targetCountFlagged();
 s8 shBattleCheckTargetChara();
-s32 targetFindInFront();
+s32 shBattleGetTargetEnemy();
 s32 shBattleGetTargetChara();
 s32 shBattleGetNearDeadlyTargetEnemy();
 extern s32 D_003FF780;
@@ -23,7 +23,7 @@ void PlayerGetTargetInfo(void) {
     D_003FFCA4 = targetCountFlagged();
     D_003FFC68 = shBattleGetTargetChara(D_003FF780, 0);
     if (D_01236254 < 2) {
-        D_003FFC6C = targetFindInFront(D_003FF780);
+        D_003FFC6C = shBattleGetTargetEnemy(D_003FF780);
     }
     if ((D_003FFC64 != NULL) && ((D_003FFC68 == 0) || (((SubCharacter *)D_003FFC64)->battle.status & 2))) {
         D_003FFC64 = NULL;

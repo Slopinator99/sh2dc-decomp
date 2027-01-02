@@ -24,9 +24,9 @@ void HH_Class_WaterCommon_Area_Enable_Manager(u32 *, WaveArea_Infomeation *, u32
 f32 HH_MathWrapper_Sinf(f32);
 f32 HH_MathWrapper_Cosf(f32);
 void Water12_ClearWaves(HH_Object_Water_12 *);
-u32 func_00253450(HH_Object_Water_12 *, ImpactQueue_Element *);
-void func_002534C0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
-u32 func_002536D0(HH_Object_Water_12 *, f32 *, f32 *, u32, u32);
+u32 Water12_Object_Initialize(HH_Object_Water_12 *, ImpactQueue_Element *);
+void Water12_CurrentPosition_AreaIndex_Calculator(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
+u32 Water12_Object_Draw(HH_Object_Water_12 *, f32 *, f32 *, u32, u32);
 s32 rand(void);
 u32 HH_DBG_Wrapper_T0_COUNT_Get(void);
 u32 HH_DBG_Wrapper_T0_COUNT_Delta(void);
@@ -42,7 +42,7 @@ u32 HH_Class_Water_12(void *pBlock, ImpactQueue_Element *pElement) {
 
     switch (pThis->Step) {
     case 0:
-        func_00253450(pThis, pElement);
+        Water12_Object_Initialize(pThis, pElement);
         pThis->Step = 1;
         break;
     case 1:
@@ -74,7 +74,7 @@ u32 HH_Class_Water_12(void *pBlock, ImpactQueue_Element *pElement) {
                 Wave_Element wave_element;
                 u32 x;
                 u32 z;
-                func_002534C0(pElement, &D_0039BC80[area], &x, &z);
+                Water12_CurrentPosition_AreaIndex_Calculator(pElement, &D_0039BC80[area], &x, &z);
                 wave_element.Enable = 1;
                 wave_element.Area = area;
                 wave_element.Impact_Grid_Index[0] = x;
@@ -133,7 +133,7 @@ u32 HH_Class_Water_12(void *pBlock, ImpactQueue_Element *pElement) {
         for (i = 0; i < 1; i++) {
             if (pThis->Area_Enable_Table[i] != 0) {
                 WaveArea_Infomeation *pArea_Info = &D_0039BC80[i];
-                func_002536D0(pThis, pThis->pArea_Grid_Y_Value_Table[i], pArea_Info->World_Location,
+                Water12_Object_Draw(pThis, pThis->pArea_Grid_Y_Value_Table[i], pArea_Info->World_Location,
                               pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
             }
         }

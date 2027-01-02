@@ -9,7 +9,7 @@ static s32 EnemyTY23Init(SubCharacter *s) { return 0; }
 void SCStayModelSwitch(SubCharacter *, s32);
 s32 fptodp(f32);
 void shCharacterWorldScreenObjectSetNew(SubCharacter *, s32);
-s32 enemyGetKindIndex(s16);
+s32 enTransID(s16);
 void *enemyGetFreeWork(s32);
 void enemyInitWork(void *, SubCharacter *);
 void EnemyTY23Function(SubCharacter *s) {
@@ -20,7 +20,7 @@ void EnemyTY23Function(SubCharacter *s) {
             EnemyTY23Init(s);
             SCStayModelSwitch(s, 1);
             shCharacterWorldScreenObjectSetNew(s, fptodp(1.0f));
-            dp = enemyGetFreeWork(enemyGetKindIndex(s->kind));
+            dp = enemyGetFreeWork(enTransID(s->kind));
             s->enemy_p = dp;
             enemyInitWork(dp, s);
             s->eye_y = s->center_y = s->pos.y - 50.0f;

@@ -51,7 +51,7 @@ void fsSync(s32, s32);
 void shPathMakeIop(void *, void *);
 void shCdSearchFile();
 void shCdSync(s32);
-void shSdTransferToSpu(s32, s32, void *);
+void SeCallInit(s32, s32, void *);
 void shSdSifInit(void);
 void threadVbeLoopStart(void *, s32, s32, s32, s32);
 void fcCdInitW(s32, void *, s32);
@@ -127,7 +127,7 @@ s32 init_sh2_filesys(void)
       path = &buf;
     }
     shCdSync(0);
-    shSdTransferToSpu(sect, mmode, path);
+    SeCallInit(sect, mmode, path);
     shSdSifInit();
     shCdSync(0);
     threadVbeLoopStart(D_01173640, 0x1000, 0xA, 0, -1);

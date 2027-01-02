@@ -18,9 +18,9 @@ void enMoveAngle(f32, f32 *);
 void enInitPath(f32, f32 *);
 s32 enSetPath(void *, f32 *, f32 *);
 f32 enCheckPath(void *, f32 *, f32 *);
-s32 enEDBCheckDamage(void *);
-void enEDBSetAnime(void *, s32);
-void enEDBSetAnimeForce(void *, s32);
+s32 enEDBSetDamage(void *);
+void enEDBAnimeSet(void *, s32);
+void enEDBAnimeReset(void *, s32);
 void enEDBAutoRecovery(void *);
 f32 enEDBGetWalkSpeed(void *);
 void shSinCosV_Scale(f32 *, f32, f32);
@@ -35,7 +35,7 @@ void enEDBCtrlAway(EnLOCAL_DATA *arg0) {
     s8 temp_v1;
 
     if (enCheckDamage(arg0) != 0) {
-        if (enEDBCheckDamage(arg0) != 0) {
+        if (enEDBSetDamage(arg0) != 0) {
             arg0->mlv = 7;
             arg0->slv = 0;
             return;
@@ -51,7 +51,7 @@ block_7:
     temp_v1 = arg0->slv;
     switch (temp_v1) {
     case 0:
-        enEDBSetAnime(arg0, 2);
+        enEDBAnimeSet(arg0, 2);
         {
             SubCharacter *p = arg0->scp;
 
@@ -109,7 +109,7 @@ block_25:
                 } else {
                     var_v0 = 1;
                 }
-                enEDBSetAnimeForce(arg0, var_v0 + 4);
+                enEDBAnimeReset(arg0, var_v0 + 4);
                 arg0->slv = 2;
             } else {
                 enMoveAngle(0.05235988f, (f32 *)&arg0->path.angle);
@@ -124,7 +124,7 @@ block_25:
         if (arg0->anim_n == -1) {
             shSinCosV_Scale(sp30, arg0->scp->rot.y, 500.0f);
             if (enCheckPath(arg0, sp30, (f32 *)(s8 *)&arg0->scp->pos) < 0.0f) {
-                enEDBSetAnime(arg0, 2);
+                enEDBAnimeSet(arg0, 2);
                 enInitPath(arg0->scp->rot.y, (f32 *)&arg0->path.angle);
                 arg0->slv = 1;
             } else {

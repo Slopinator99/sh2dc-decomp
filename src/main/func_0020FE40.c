@@ -11,18 +11,18 @@ typedef struct {
     s8 c2;
 } EnLocal;
 extern s8 D_003745B0[];
-void enemySetTargetHuman(EnLocal *, s32);
+void enSetBattleTarget(EnLocal *, s32);
 void enONICtrlWait20FFB0(EnLocal *);
 s32 enReduceTimer(EnLocal *);
 s32 enGetMode(void);
 f32 shGetDT(void);
-void enONIExecAnime(EnLocal *);
+void enONIAnimeExec(EnLocal *);
 void enMoveExec(EnLocal *);
 
 void enONICtrlMain20FE40(EnLocal *dp) {
     s8 i;
 
-    enemySetTargetHuman(dp, 0);
+    enSetBattleTarget(dp, 0);
     switch (dp->st) {
     case 0:
         enONICtrlWait20FFB0(dp);
@@ -46,6 +46,6 @@ void enONICtrlMain20FE40(EnLocal *dp) {
             dp->f50 = dp->f54;
         }
     }
-    enONIExecAnime(dp);
+    enONIAnimeExec(dp);
     enMoveExec(dp);
 }

@@ -5,15 +5,15 @@
 #include "sub_character.h"
 int enCheckDamage(EnLOCAL_DATA *e);        /* enCheckDamage */
 int enCheckSpray(EnLOCAL_DATA *e);        /* enCheckSpray */
-int enONICheckDamageResult(EnLOCAL_DATA *e);
+int enONISetDamage(EnLOCAL_DATA *e);
 void enReduceHP(EnLOCAL_DATA *e);       /* enReduceHP */
-void enONISetAnime(EnLOCAL_DATA *e, int m);
+void enONIAnimeSet(EnLOCAL_DATA *e, int m);
 float enCalcDirection(float *a, float *b);    /* enCalcDirection */
 float enONIGetRotSpeed(void);          /* enONIGetRotSpeed */
 void enMoveAngle(float *ang, float s);    /* enMoveAngle */
 void enAttackCheck(EnLOCAL_DATA *e, int n);    /* enAttackCheck */
 void enAttackStart(EnLOCAL_DATA *e);       /* enAttackStart */
-void enONISetAnimeForce(EnLOCAL_DATA *e, int m);
+void enONIAnimeReset(EnLOCAL_DATA *e, int m);
 int enGetMode(void);            /* enGetMode */
 EnLOCAL_DATA *enGetNearOtherEnemy(EnLOCAL_DATA *e);     /* enGetNearOtherEnemy */
 int enemyGetOneHitMode(void);
@@ -32,7 +32,7 @@ void enONICtrlConfuse(EnLOCAL_DATA *e) {
                 e->slv = 0;
             }
         } else {
-            if (enONICheckDamageResult(e) == 0) {
+            if (enONISetDamage(e) == 0) {
                 e->mlv = 0;
                 e->slv = 0;
             }
@@ -41,7 +41,7 @@ void enONICtrlConfuse(EnLOCAL_DATA *e) {
     }
     if (e->slv == 0) {
         enReduceHP(e);
-        enONISetAnime(e, 2);
+        enONIAnimeSet(e, 2);
         e->slv++;
     }
     if (e->slv >= 4) {
@@ -81,7 +81,7 @@ void enONICtrlConfuse(EnLOCAL_DATA *e) {
                 }
                 if (d < 1250.0f) {
                     enAttackStart(e);
-                    enONISetAnimeForce(e, 3);
+                    enONIAnimeReset(e, 3);
                     goto done;
                 }
             }
@@ -129,7 +129,7 @@ void enONICtrlConfuse(EnLOCAL_DATA *e) {
                     if (d < 1250.0f) {
                         e->u.oni.tp = t;
                         enAttackStart(e);
-                        enONISetAnime(e, 3);
+                        enONIAnimeSet(e, 3);
                         enInitPath(e->scp->rot.y, &e->path.angle);
                         e->slv = 4;
                         goto end;

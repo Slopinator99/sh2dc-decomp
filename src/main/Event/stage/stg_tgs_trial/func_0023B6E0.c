@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
 #pragma fast_fptosi on
 /* EvProgTrialEnd (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int playerSetEventFlag4000();
-int playerRequestEventAnime();
+int SCNowPlayableEventSwitch();
+int PlayerEventAnimeSet();
 int evDrawCursorFade();
 float shGetDT(void);
 void shQzero(void *p, int n);
@@ -40,8 +40,8 @@ int EvProgTrialEnd(void) {
 
     switch (D_01137720) {
     case 0:
-        playerSetEventFlag4000(D_003FF780, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
+        PlayerEventAnimeSet(0x65);
         D_01137700 = 0.0f;
         D_01137720 = 0x10;
         ev_s_step = 0;

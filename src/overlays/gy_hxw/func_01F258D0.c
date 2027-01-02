@@ -12,7 +12,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern FloatInt D_1144FB0;
 extern FloatInt D_01F27998;
@@ -23,7 +23,7 @@ extern s32 D_01F27804;
 extern s32 D_01F27800;
 extern s32 D_01F27820;
 extern s32 D_01F27824;
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void shCharacterPlayerModelToDrama(void);
 void CharaAdminPlayableDisplay();
 f32 shGetDT(void);
@@ -39,7 +39,7 @@ s32 func_01F258D0(void) {
     switch (temp_v1) {
     case 0:
         D_01F27804 = D_01F279E0;
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         shCharacterPlayerModelToDrama();
         CharaAdminPlayableDisplay(0);
         D_1144FB0.i = 0;

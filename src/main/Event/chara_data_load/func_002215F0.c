@@ -5,7 +5,7 @@
 int FcGetFileSize(int file);            /* FcGetFileSize */
 char *charaDataAlloc(int size);
 void CharaDeleteNoUseOne(void);
-void func_00285680(int file, char *addr);
+void LoadBgEventFileLoad(int file, char *addr);
 void FcRead(int file, char *addr);
 extern LoadSlot stage_anim[8];
 
@@ -23,7 +23,7 @@ char *charaDataRead(int file, int mode) {
         CharaDeleteNoUseOne();
     }
     if (mode & 4) {
-        func_00285680(file, p);
+        LoadBgEventFileLoad(file, p);
     } else {
         FcRead(file, p);
     }

@@ -1,4 +1,4 @@
-/* enBOSSetAnime: a name of ours, the original name is not known */
+/* enBOSAnimeSet: the original name, found by its place between known functions and by its code */
 
 #include "enemy_work.h"
 #include "Enemy/en_types.h"
@@ -8,7 +8,7 @@ extern EnAnimeRow EnBOSAnime[];
 void enAnimeRestart(EnLOCAL_DATA *, int);
 void enAnimeSet(EnLOCAL_DATA *, int, int);
 
-void enBOSSetAnime(EnLOCAL_DATA *a0, int a1) {
+void enBOSAnimeSet(EnLOCAL_DATA *a0, int a1) {
     if (a1 == a0->anim) {
         enAnimeRestart(a0, a1);
     } else {

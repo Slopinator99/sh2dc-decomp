@@ -30,7 +30,7 @@ typedef struct {
     f32 pos[4];
 } Enemy;
 void enSetSize(Enemy *, f32, f32, f32, f32);
-void enemySetMoveTarget(f32, f32, Enemy *);
+void enSetHP(f32, f32, Enemy *);
 void enFlagSetRotFloor(Enemy *);
 
 #ifndef VERSION_2001
@@ -45,7 +45,7 @@ void enTY2InitData(Enemy *arg0) {
     arg0->b1 = 1;
     enSetSize(arg0, 100.0f, 150.0f, 75.0f, 100.0f);
     e->b5 = 1;
-    enemySetMoveTarget(1.0f, 1.0f, e);
+    enSetHP(1.0f, 1.0f, e);
     e->x10 = 0x410;
     switch (e->model->kind) {
     case 5:

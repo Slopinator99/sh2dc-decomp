@@ -18,8 +18,8 @@ extern s32 D_01F298E0[][8];
 #define B(f, n) (((f) >> (n)) & 1)
 #define HALF_PI 1.5707964f
 #define PI 3.1415927f
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 s32 EvSubQuestion();
 s32 EvSubItemGet();
@@ -47,8 +47,8 @@ void shCharacter_Manage_Delete();
 s32 func_01F25920(void) {
     switch (D_1137720) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         ST(2);
     case 2:
         if (EvSubFileLoadAndFadeOut(0, &D_3D3EC0, &D_3D3ED8) == 0) {
@@ -445,7 +445,7 @@ s32 func_01F25920(void) {
         D_1137804 &= ~0x8000;
         D_1137804 &= ~0x1000000;
         ScreenEffectFadeStart(4, 0.0f);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

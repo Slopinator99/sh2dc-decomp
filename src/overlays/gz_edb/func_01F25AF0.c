@@ -10,7 +10,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern volatile s32 D_11377FC;
 extern s32 D_01F26B80;
@@ -21,7 +21,7 @@ extern QuadWordVec D_01F26AB0;
 extern s32 D_01F26660;
 extern s32 D_01F26680;
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void CharaDataDeleteOne();
 s32 DramaDemoMain(s32 *);
 void shCharacterPlayerModelToPlayable(void);
@@ -40,7 +40,7 @@ s32 func_01F25AF0(void) {
     case 0:
         D_01F26A74 = D_01F26B80;
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         CharaDataDeleteOne(0x205);
         ST(0x16);
     case 0x16:
@@ -51,7 +51,7 @@ s32 func_01F25AF0(void) {
     case 0xD:
         CharaDataDeleteOne(0x103);
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         ((f32 *)PL)[8] = 140215.547f;
         ((f32 *)PL)[10] = -100404.25f;

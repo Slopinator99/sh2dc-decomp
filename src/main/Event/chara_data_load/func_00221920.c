@@ -4,7 +4,7 @@
 #pragma opt_common_subs on
 
 s32 CharaDataInfoFree();
-s32 func_00221CE0();
+s32 CharaDataDeleteExtra();
 extern s32 D_011F2B40[];
 
 void CharaDataDeleteAll(s32 arg0) {
@@ -12,7 +12,7 @@ void CharaDataDeleteAll(s32 arg0) {
     s8 *temp_a0;
     s8 temp_v1;
 
-    func_00221CE0(1);
+    CharaDataDeleteExtra(1);
     var_s0 = 0;
     while (var_s0 < V2001(0x25, 0x23)) {
         temp_a0 = (signed char *)(&D_011F2B40[(var_s0) * 13]);

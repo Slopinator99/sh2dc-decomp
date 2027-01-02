@@ -6,7 +6,7 @@
 int enCheckDamage(EnLOCAL_DATA *e);        /* enCheckDamage */
 void enInitPath(float r, void *p);   /* enInitPath */
 int enARMCanSeePlayer(EnLOCAL_DATA *e);
-void enARMSetAnime(EnLOCAL_DATA *e, int m);
+void enARMAnimeSet(EnLOCAL_DATA *e, int m);
 void enAttackStart(EnLOCAL_DATA *e);       /* enAttackStart */
 void enAttackCheck(EnLOCAL_DATA *e, int n);    /* enAttackCheck */
 void enARMGetMoveSpeed(EnLOCAL_DATA *e);       /* enARMGetMoveSpeed */
@@ -32,10 +32,10 @@ void enARMCtrlTurn(EnLOCAL_DATA *e) {
             }
         }
         if (enARMCanSeePlayer(e) == 2) {
-            enARMSetAnime(e, 5 - e->u.arm.arm);
+            enARMAnimeSet(e, 5 - e->u.arm.arm);
             enAttackStart(e);
         } else {
-            enARMSetAnime(e, 3 - e->u.arm.arm);
+            enARMAnimeSet(e, 3 - e->u.arm.arm);
         }
         e->slv++;
     }
@@ -57,10 +57,10 @@ void enARMCtrlTurn(EnLOCAL_DATA *e) {
     if (e->anim_n == -1) {
         if (++e->slv < 4) {
             if (enARMCanSeePlayer(e) == 2) {
-                enARMSetAnime(e, 5 - e->u.arm.arm);
+                enARMAnimeSet(e, 5 - e->u.arm.arm);
                 enAttackStart(e);
             } else {
-                enARMSetAnime(e, 3 - e->u.arm.arm);
+                enARMAnimeSet(e, 3 - e->u.arm.arm);
             }
         } else {
             e->mlv = 0;

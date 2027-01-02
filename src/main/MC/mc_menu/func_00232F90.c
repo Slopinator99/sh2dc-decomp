@@ -2,7 +2,7 @@
 
 extern int D_011F3310;
 int ScreenEffectFadeCheck();
-void mcClearActiveFlag(void);
+void mcStepInit(void);
 void fontClear(void);
 
 int mcAfterLoadMenu(void) {
@@ -11,7 +11,7 @@ int mcAfterLoadMenu(void) {
     }
     if (ScreenEffectFadeCheck() != 0) {
         D_011F3310 &= ~0x800;
-        mcClearActiveFlag();
+        mcStepInit();
         fontClear();
         return 1;
     }

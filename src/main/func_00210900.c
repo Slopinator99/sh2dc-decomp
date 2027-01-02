@@ -10,7 +10,7 @@ typedef int u128 __attribute__((mode(TI)));
 
 
 #pragma fast_fptosi on
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enONICheckDamageResult(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); void enONISetAnime(EnLOCAL_DATA *, s32); void enInitPath(f32 *, f32); s16 enCalcTimer(s32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); void enSetPath(EnLOCAL_DATA *, f32 *, f32 *); f32 enONIGetRotSpeed(void); void enMoveAngle(f32 *, f32); f32 enCalcSpeedRate(f32 *, f32, f32 *); f32 enONIGetWalkSpeed(EnLOCAL_DATA *); s32 enGetMode(void); f32 enGetPlayerDirection(EnLOCAL_DATA *); f32 enCalcAngleDifference(f32, f32); s32 shGetDF(void); s32 enONICheckPlayer(EnLOCAL_DATA *); s32 enONIIsPlayerInArea(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enONISetDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); void enONIAnimeSet(EnLOCAL_DATA *, s32); void enInitPath(f32 *, f32); s16 enCalcTimer(s32); f32 *enGetPlayerPos(EnLOCAL_DATA *); void enSetPath(EnLOCAL_DATA *, f32 *, f32 *); f32 enONIGetRotSpeed(void); void enMoveAngle(f32 *, f32); f32 enCalcSpeedRate(f32 *, f32, f32 *); f32 enONIGetWalkSpeed(EnLOCAL_DATA *); s32 enGetMode(void); f32 enGetPlayerDirection(EnLOCAL_DATA *); f32 enCalcAngleDifference(f32, f32); s32 shGetDF(void); s32 enONICanSeePlayer(EnLOCAL_DATA *); s32 enONIIsPlayerInArea(EnLOCAL_DATA *);
 static inline s32 f2i(register f32 x) {
     register s32 r;
     asm {
@@ -27,7 +27,7 @@ void enONICtrlWalk210900(EnLOCAL_DATA *dp) {
     f32 *tp;
     s32 r;
     if (enCheckDamage(dp)) {
-        if (enONICheckDamageResult(dp)) {
+        if (enONISetDamage(dp)) {
             return;
         }
         if (enCheckSpray(dp)) {
@@ -37,15 +37,15 @@ void enONICtrlWalk210900(EnLOCAL_DATA *dp) {
         }
     }
     if (dp->slv == 0) {
-        enONISetAnime(dp, 1);
+        enONIAnimeSet(dp, 1);
         enInitPath(&dp->path.angle, dp->scp->rot.y);
         dp->u.oni.timer2 = enCalcTimer(0x3C);
         dp->slv++;
     }
-    enSetPath(dp, enemyGetTargetPos(dp), (f32 *)&dp->scp->pos);
+    enSetPath(dp, enGetPlayerPos(dp), (f32 *)&dp->scp->pos);
     enMoveAngle(&dp->path.angle, enONIGetRotSpeed());
     dp->scp->rot.y = dp->path.angle;
-    tp = enemyGetTargetPos(dp);
+    tp = enGetPlayerPos(dp);
     d = enCalcSpeedRate((f32 *)&dp->scp->pos, dp->scp->rot.y, tp);
     r2 = 4096.0f * enONIGetWalkSpeed(dp);
     dp->anim_s = f2i(r2 * d);
@@ -55,7 +55,7 @@ void enONICtrlWalk210900(EnLOCAL_DATA *dp) {
     if ((dp->u.oni.timer2 -= (s16)shGetDF()) <= 0) {
         dp->u.oni.timer2 = 0;
     }
-    r = enONICheckPlayer(dp);
+    r = enONICanSeePlayer(dp);
     if (r == 2) {
         dp->mlv = 6;
         dp->slv = 0;

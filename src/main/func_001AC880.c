@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* dropShadowDrawMain: a name of ours, the original name is not known */
+/* sh2shd_exe_drop_shadow: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -17,7 +17,7 @@ static inline void cpq(register Qw *d, register Qw *s) { asm { lq $6, 0(s)
 #define TS(x) { g.d[1] = 0x47; g.d[0] = x; Q(D_002D6630) Q(g.q) }
 #define LP(a, b, c) for (i = 0; i < 0x34; i++) if (e->kind == D_0064FE30[i].chara_id && D_0064FE4C[i].x1C) sh2shd_add_char(e, (void *)(s32)D_0064FE4C[i].x1C, 0, a, b, c);
 #pragma global_optimizer off
-s32 dropShadowDrawMain(s32 a0) { s32 j; s32 room; SubCharacter *e; s32 i;  Qw g; f32 pos[4] __attribute__((aligned(16))), n[4] __attribute__((aligned(16))), c1[4] __attribute__((aligned(16))), c2[4] __attribute__((aligned(16))), c3[4] __attribute__((aligned(16))), d1[4] __attribute__((aligned(16))), d2[4] __attribute__((aligned(16))), d3[4] __attribute__((aligned(16))); u64 t[2] __attribute__((aligned(16))); s32 a; s32 b; s32 fc;
+s32 sh2shd_exe_drop_shadow(s32 a0) { s32 j; s32 room; SubCharacter *e; s32 i;  Qw g; f32 pos[4] __attribute__((aligned(16))), n[4] __attribute__((aligned(16))), c1[4] __attribute__((aligned(16))), c2[4] __attribute__((aligned(16))), c3[4] __attribute__((aligned(16))), d1[4] __attribute__((aligned(16))), d2[4] __attribute__((aligned(16))), d3[4] __attribute__((aligned(16))); u64 t[2] __attribute__((aligned(16))); s32 a; s32 b; s32 fc;
  room = DramaDemoNumber(); get_map_id(&a, &b);
  if (room == 0x48 || room == 0x49 || room == 0x4A || room == 0x4B) { for (e = D_00406594; e; e = e->next) if ((e->kind == 0x103 && (room == 0x48 || room == 0x49)) || (e->kind == 0x102 && (room == 0x4A || room == 0x4B)) || e->kind == 0x205 || e->kind == 0x108 || (e->kind >= 0x800 && e->kind <= V2001(0x80A, 0x808))) LP(c1, c2, c3) }
  else if (a == 0xB && (b == 0xBD || b == 0xC1)) { for (e = D_00406594; e; e = e->next) if (e->kind == 0x101 || e->kind == 0x205 || (e->kind >= 0x800 && e->kind <= V2001(0x80A, 0x808))) LP(d1, d2, d3) }

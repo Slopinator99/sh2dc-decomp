@@ -11,20 +11,20 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern volatile s32 layer_adr;
 extern QuadWord D_01F286A0;
 extern QuadWord D_01F286B0;
 extern QuadWord D_01F286C0;
-void playerRequestEventAnime();
+void PlayerEventAnimeSet();
 s32 PlayerEventAnimeSuccessFrame(void);
 void shCharacterAnimePause();
 s32 EvSubItemUse0(s32, s32, s32, s32, QuadWord *, s32);
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck(void);
 void shCharacterAnimeRestart();
-void playerRequestEventAnimeHold();
+void PlayerEventAnimeSetDirect();
 void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 
 s32 func_01F26990(void) {
@@ -40,8 +40,8 @@ s32 func_01F26990(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x4E21);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x4E21);
         ST(0x10);
     case 0x10:
         if (PlayerEventAnimeSuccessFrame() == 0) {
@@ -69,7 +69,7 @@ s32 func_01F26990(void) {
         SeCallPos(0x2B36, 1.0f, (float *)pq2, 0);
         ScreenEffectFadeStart(4, 0.0f);
         shCharacterAnimeRestart(PL);
-        playerRequestEventAnimeHold(0x65);
+        PlayerEventAnimeSetDirect(0x65);
         layer_adr |= 0x8000;
         ST(3);
         src = &D_01F286C0;
@@ -82,7 +82,7 @@ s32 func_01F26990(void) {
         }
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

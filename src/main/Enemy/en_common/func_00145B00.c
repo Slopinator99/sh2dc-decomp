@@ -3,12 +3,12 @@
 #include "version.h"
 #include "sh_vu_inline.h"
 #include "enemy_work.h"
-void *enemyGetTargetPos(EnLOCAL_DATA *);
+void *enGetPlayerPos(EnLOCAL_DATA *);
 float shAtanV(void *);
 float enGetPlayerDirection(EnLOCAL_DATA *o)
 {
     VuVec v;
     char *p = (char *)o->scp + 0x20;
-    vuSub(v, enemyGetTargetPos(o), p);
+    vuSub(v, enGetPlayerPos(o), p);
     return shAtanV(v);
 }

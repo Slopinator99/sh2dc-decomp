@@ -25,7 +25,7 @@ void sceVif1PkOpenGifTag(_anon0 *, u128);
 void HH_ClassWrapper_MemoryCopy128Align_DesignateCycle(u32 *, u32 *, u32, u32, u32);
 void sceVu0AddVector();
 void sceVu0OuterProduct();
-f32 func_002547F0(f32 *, f32 *, f32 *);
+f32 Water13_Specular_Calculator(f32 *, f32 *, f32 *);
 void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N();
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 void sceVu0FTOI0Vector();

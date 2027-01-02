@@ -8,7 +8,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_0058B2DC;
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enPAPCheckDamageResult(EnLOCAL_DATA *); void enPAPSetAnime(EnLOCAL_DATA *, s32); s32 enCheckHuggedPlayer(void); f32 enGetPlayerDirection(EnLOCAL_DATA *); void enPAPMoveAngle(EnLOCAL_DATA *); void *enemyGetTargetPos(EnLOCAL_DATA *); f32 enCalcSpeedRate(void *, f32, void *); f32 enPAPGetWalkSpeed(EnLOCAL_DATA *); s32 enPAPCheckPlayer(EnLOCAL_DATA *); f32 enCalcAngleDifference(f32, f32); void enPAPAutoRecovery(EnLOCAL_DATA *); void enPAPSoundSigns(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enPAPCheckDamageResult(EnLOCAL_DATA *); void enPAPAnimeSet(EnLOCAL_DATA *, s32); s32 enCheckHuggedPlayer(void); f32 enGetPlayerDirection(EnLOCAL_DATA *); void enPAPMoveAngle(EnLOCAL_DATA *); void *enGetPlayerPos(EnLOCAL_DATA *); f32 enCalcSpeedRate(void *, f32, void *); f32 enPAPGetWalkSpeed(EnLOCAL_DATA *); s32 enPAPCanSeePlayer(EnLOCAL_DATA *); f32 enCalcAngleDifference(f32, f32); void enPAPAutoRecovery(EnLOCAL_DATA *); void enPAPSoundSigns(EnLOCAL_DATA *);
 void enPAPCtrlChase(EnLOCAL_DATA *dp) {
     s32 t;
     void *p;
@@ -16,10 +16,10 @@ void enPAPCtrlChase(EnLOCAL_DATA *dp) {
         return;
     }
     if (dp->slv == 0) {
-        enPAPSetAnime(dp, 1);
+        enPAPAnimeSet(dp, 1);
         dp->slv++;
     } else if (dp->slv == 2 && dp->anim_n == -1) {
-        enPAPSetAnime(dp, 1);
+        enPAPAnimeSet(dp, 1);
         dp->slv = 1;
     }
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
@@ -33,9 +33,9 @@ void enPAPCtrlChase(EnLOCAL_DATA *dp) {
     dp->path.angle = dp->scp->rot.y;
     enPAPMoveAngle(dp);
     if (dp->slv != 2) {
-        p = enemyGetTargetPos(dp);
+        p = enGetPlayerPos(dp);
         dp->anim_s = (s32)(4096.0f * enPAPGetWalkSpeed(dp) * enCalcSpeedRate(&dp->scp->pos.x, dp->scp->rot.y, p));
-        t = enPAPCheckPlayer(dp);
+        t = enPAPCanSeePlayer(dp);
         if (t == 2) {
             dp->mlv = 4;
             dp->slv = 0;
@@ -43,7 +43,7 @@ void enPAPCtrlChase(EnLOCAL_DATA *dp) {
             dp->mlv = 0;
             dp->slv = 0;
         } else if (enCalcAngleDifference(dp->path.markangle, dp->path.angle) > 1.5707964f) {
-            enPAPSetAnime(dp, 0x1E);
+            enPAPAnimeSet(dp, 0x1E);
             dp->slv = 2;
         }
     }

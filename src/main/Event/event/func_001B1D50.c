@@ -78,7 +78,7 @@ static s32 ItemListElement(ItemListEntry *arg0, s32 arg1) {
     }
 }
 
-s32 playerSetEventFlag4000();
+s32 SCNowPlayableEventSwitch();
 s32 fontClear();
 s32 fontMessageNum();
 s32 fontGetStatus();
@@ -141,14 +141,14 @@ s32 EventExecMessage(void) {
             D_011377B0[temp_v0 >> 5] |= 1 << (temp_v0 & 0x1F);
         }
         EventExecSubFlagSet((s8 *)temp_s0);
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         D_01137728 = 2;
         D_01137720 = 0;
         ev_s_step = 0;
     }
     if ((fontGetStatus() == -2) || (D_01137710 != 0)) {
         fontClear();
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         return 1;
     }
     return 0;
@@ -205,14 +205,14 @@ s32 EventExecDoor(void) {
             D_011377B0[n >> 5] |= 1 << (n & 0x1F);
         }
         EventExecSubFlagSet((s8 *)e);
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         D_01137728 = 2;
         D_01137720 = 0;
         ev_s_step = 0;
     }
     if ((fontGetStatus() == -2) || (D_01137710 != 0)) {
         fontClear();
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         return 1;
     }
     return 0;
@@ -226,7 +226,7 @@ typedef struct {
 extern EventItemTable D_002E2E90[];
 extern f32 D_011376B0;
 f32 CharToFloat2(char *a0);
-s32 playerRequestEventAnime();
+s32 PlayerEventAnimeSet();
 s32 PlayerEventAnimeSuccessFrame(void);
 s32 shCharacterAnimePause();
 s32 shCharacterAnimeRestart();
@@ -242,15 +242,15 @@ s32 EventExecItem(void) {
     switch (D_01137728) {
     case 0:
         e = stage[3] + ((D_011376E0 - 0x400) * 0x10);
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         D_011376B0 = ((SubCharacter *)D_003FF780)->pos.y;
         if (D_011376B0 - CharToFloat2((char *)e + 8) < 100.0f) {
-            playerRequestEventAnime(0x4E21);
+            PlayerEventAnimeSet(0x4E21);
             D_01137728 = 4;
             D_01137720 = 0;
             ev_s_step = 0;
         } else {
-            playerRequestEventAnime(0x65);
+            PlayerEventAnimeSet(0x65);
             D_01137728 = 1;
             D_01137720 = 0;
             ev_s_step = 0;
@@ -303,7 +303,7 @@ s32 EventExecItem(void) {
         }
         break;
     case 6:
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         return 1;
     }
     return 0;
@@ -325,7 +325,7 @@ s32 EventExecSave(void) {
 
     switch (D_01137728) {
     case 0:
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         if (((u32)D_011377B0[0] >> 5) & 1) {
             D_01137728 = 7;
             D_01137720 = 0;
@@ -373,7 +373,7 @@ s32 EventExecSave(void) {
         break;
     case 6:
         ScreenEffectFadeStart(4, 0.0f);
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         return 1;
     }
     return 0;
@@ -521,7 +521,7 @@ s32 EventExecMove(void) {
         } else {
             D_01101BA4 &= ~4;
         }
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         D_01137728 = 2;
         D_01137720 = 0;
         ev_s_step = 0;
@@ -539,7 +539,7 @@ s32 EventExecMove(void) {
             SeStop(n);
         }
         EventSoundPlay(D_002E2D60[D_01137690].snd2, 1.0f, D_011376A0, 0);
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         ScreenEffectFadeStart(4, 0.0f);
         if (D_01137730 == 3) {
             D_01137730 = 4;

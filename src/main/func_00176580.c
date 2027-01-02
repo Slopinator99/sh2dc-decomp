@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* packetAddImageTransfer: a name of ours, the original name is not known */
+/* spkSetEnvLoadImage: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #ifndef VERSION_2001
@@ -9,7 +9,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 typedef union { s32 w[4]; u64 d[2]; } Q; extern Q *D_0064D810;
-void packetAddImageTransfer(s32 addr, s16 bp, s16 bw, s16 psm, s16 x, s16 y, s16 w, s16 h) {
+void spkSetEnvLoadImage(s32 addr, s16 bp, s16 bw, s16 psm, s16 x, s16 y, s16 w, s16 h) {
     s32 n;
     Q *q;
 

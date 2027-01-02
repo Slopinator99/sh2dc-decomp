@@ -6,7 +6,7 @@
 s32 enCheckDamage();
 void enInitPath(EnPATH_DATA *, f32);
 s32 enIKECheckNearPlayer();
-s32 enIKESetAnime();
+s32 enIKEAnimeSet();
 s32 enIKESoundSwing();
 f32 shSinF(f32);
 s32 shRandI();
@@ -27,7 +27,7 @@ void enIKECtrlSwing(EnLOCAL_DATA *arg0) {
         return;
     }
     if (arg0->slv == 0) {
-        enIKESetAnime(arg0, 1);
+        enIKEAnimeSet(arg0, 1);
         sc = arg0->scp;
         enInitPath((EnPATH_DATA *)((s8 *)arg0 + 0x24), sc->rot.y);
         arg0->u.ike.direc = (shRandI() >> 0xA) & 1;

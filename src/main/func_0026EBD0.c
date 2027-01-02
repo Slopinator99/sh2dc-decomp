@@ -10,7 +10,7 @@ typedef struct { s16 x0, x2, x4, x6; s32 x8; } Ent;
 typedef struct { Img *x0; s16 x4, x6, x8, xA, xC, xE; } Tb;
 typedef struct { u16 *x0; s16 x4, x6, x8, xA; f32 xC, x10; Ent e[16]; Tb t[16]; } Sub;
 extern Sub D_0120E160; extern u16 D_0116907E; extern s16 D_01169080; extern s32 D_0116A56C;
-u16 *fontGetMesAdr(u16 *, u16); s32 fontPrintWord(u16 *, s32, s32, s32, s32); void fontClear(void); void fontSetStreamMax(s32, s32, s32); s32 sh2gfw_Get_BaseTBP0for2D(void); void packetBeginTag(u16); void packetAddImageTransfer(void *, s16, s16, s16, s16, s16, s16, s16); void spkEndEnvLoadImage(void); void spkOpenDGiftag(u64, s32, s32, u16); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, s32);
+u16 *fontGetMesAdr(u16 *, u16); s32 fontPrintWord(u16 *, s32, s32, s32, s32); void fontClear(void); void fontSetStreamMax(s32, s32, s32); s32 sh2gfw_Get_BaseTBP0for2D(void); void spkStartEnvLoadImage(u16); void spkSetEnvLoadImage(void *, s16, s16, s16, s16, s16, s16, s16); void spkEndEnvLoadImage(void); void spkOpenDGiftag(u64, s32, s32, u16); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, s32);
 static inline s32 ftoi(register f32 f) { register s32 r; asm { ASM_NOREORDER
  cvt.w.s f, f
  mfc1 r, f
@@ -76,11 +76,11 @@ s32 subtitleDraw(f32 dt) {
     }
     for (i = 0; i < n; i++) {
         img = imgs[i]; clut = (Clut *)((u8 *)img + img->x14);
-        packetBeginTag(i + 0x10);
-        packetAddImageTransfer((u8 *)img + img->xD, tbp, img->x8 / 64, img->x18, 0, 0, img->x8 >> img->x1A, img->xA >> img->x1A);
+        spkStartEnvLoadImage(i + 0x10);
+        spkSetEnvLoadImage((u8 *)img + img->xD, tbp, img->x8 / 64, img->x18, 0, 0, img->x8 >> img->x1A, img->xA >> img->x1A);
         if (img->x19 >= 0x13) {
-            if (clut->x4 == 0) packetAddImageTransfer((u8 *)clut + clut->x8, 0x3600, 4, 0, 0, 0, clut->xE, clut->xF);
-            else packetAddImageTransfer((u8 *)clut + clut->x8, 0x3600, 4, 2, 0, 0, 0x100, 1);
+            if (clut->x4 == 0) spkSetEnvLoadImage((u8 *)clut + clut->x8, 0x3600, 4, 0, 0, 0, clut->xE, clut->xF);
+            else spkSetEnvLoadImage((u8 *)clut + clut->x8, 0x3600, 4, 2, 0, 0, 0x100, 1);
         }
         spkEndEnvLoadImage(); spkOpenDGiftag(0x1000000000008000ULL, 0xE, -1, i + 0x10);
         PK0 PK(0x3F)

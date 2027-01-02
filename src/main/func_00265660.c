@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
-/* listRemove: a name of ours, the original name is not known */
+/* _loadBgMem_TakeoutUnitC: the original name, found by its place between known functions and by its code */
 
 #include "list_types.h"
-void listRemove(ListHead *l, ListNode *n) {
+void _loadBgMem_TakeoutUnitC(ListHead *l, ListNode *n) {
     register ListNode *h;
     register ListNode *t;
     ListNode *p;

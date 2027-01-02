@@ -2,7 +2,7 @@
 #include "types.h"
 #include "enemy_work.h"
 
-s32 enemyCheckWakeUp();
+s32 enCheckSleepOut();
 s32 enSleepOut();
 s32 enFlagSetLieDown();
 s32 enemyClearCollisionFlag();
@@ -11,7 +11,7 @@ extern s32 D_0058B334;
 void enTYUCtrlSleep(EnLOCAL_DATA *arg0) {
     s8 temp_a0;
 
-    if (enemyCheckWakeUp() != 0) {
+    if (enCheckSleepOut() != 0) {
         enSleepOut(arg0);
         D_0058B334 += 1;
         temp_a0 = arg0->sslv;

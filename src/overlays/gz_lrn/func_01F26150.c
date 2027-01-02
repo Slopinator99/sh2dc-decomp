@@ -16,8 +16,8 @@ extern volatile u32 D_11377DC;
 #define PL D_3FF780
 #define PP ((f32 *)D_3FF780)
 #define ST(n) D_1137720 = (n); ev_s_step = 0
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 EvSubFileLoadAndFadeOut();
 void ScreenEffectFadeStart(s32, f32);
 void EvSubPictureStart();
@@ -29,7 +29,7 @@ void EvSubPictureFilter();
 s32 EvSubItemUse0(s32, s32, s32, s32, QuadWord *, s32);
 f32 shGetDT(void);
 s32 shPadGetTrigger(s32, u64);
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void FcRead();
 s32 FcGetFileSize();
 void fsSync();
@@ -70,8 +70,8 @@ s32 func_01F26150(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         D_1137700 = 0;
         p = PP;
         *(f32 *)0x01F29410 = p[8];
@@ -136,7 +136,7 @@ s32 func_01F26150(void) {
         }
         break;
     case 6:
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         b = D_127AA80;
         FcRead(&D_3D3248, b);
         n = FcGetFileSize(&D_3D3248);
@@ -156,11 +156,11 @@ s32 func_01F26150(void) {
         break;
     case 0xD:
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         charaDataGetJamesAnime(PL, D_01F29400);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         shCharacterSetPosAfterDemo(PL, &D_1F29410, *(f32 *)0x01F29408);
         pv = &v;
         pv->v = 0;

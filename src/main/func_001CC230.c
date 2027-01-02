@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p --tu-context */
-/* titleMenuInput: a name of ours, the original name is not known */
+/* titleCheckPad: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
@@ -9,7 +9,7 @@ s32 shPadGetRepeat(s32, u64);
 s32 shPadGetTrigger(s32, u64);
 /* stands for the earlier function of the original file that used a double helper; dropped after compiling (tools/mwcc_post.py) */
 static f64 tu_context(f64 a, f64 b) { return a + b; }
-s32 titleMenuInput(void)
+s32 titleCheckPad(void)
 {
   s32 r;
   r = 0;

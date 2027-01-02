@@ -24,7 +24,7 @@ extern QuadWord D_011F6690;
 extern char *D_0039BAF0;
 void sceVu0CopyVector();
 
-int func_002521F0(char *a0) {
+int Water11_Object_Initialize(char *a0) {
     QuadWord loc;
 
     *(int *)&((HH_Object_Water_11 *)a0)->Timer = 0;
@@ -41,7 +41,7 @@ int func_002521F0(char *a0) {
 void sceVu0SubVector();
 s32 fptoui(f32);
 
-void func_00252260(void *pThis, f32 *Current_Position, s32 *x, s32 *z) {
+void Water11_CurrentPosition_AreaIndex_Calculator(void *pThis, f32 *Current_Position, s32 *x, s32 *z) {
     f32 local[4];
 
     sceVu0SubVector(local, (u8 *)pThis + 0x10, Current_Position);
@@ -55,7 +55,7 @@ void sceVu0ScaleVectorXYZ(f32 *, f32 *, f32);
 void sceVu0Normalize();
 extern f32 D_0039BB50;
 
-f32 func_00252300(f32 *view_dir, f32 *dir, f32 *n0) {
+f32 Water11_Specular_Calculator(f32 *view_dir, f32 *dir, f32 *n0) {
     f32 refl[4];
     f32 tmp[4];
     f32 d;
@@ -82,7 +82,7 @@ f32 func_00252300(f32 *view_dir, f32 *dir, f32 *n0) {
 }
 
 /* SpecularRGBA_Calculator */
-asm void func_00252430(s32 *a, f32 *b, f32 *c, f32 d) {
+asm void Water11_SpecularRGBA_Calculator(s32 *a, f32 *b, f32 *c, f32 d) {
     lui $v1, (0x437F0000 >> 16)
     mtc1 $v1, $f0
     lqc2 $vf30, 0x0($a1)
@@ -129,7 +129,7 @@ void sceVif1PkOpenGifTag(_anon0 *, u128);
 void HH_ClassWrapper_MemoryCopy128Align_DesignateCycle(u32 *, u32 *, u32, u32, u32);
 void sceVu0AddVector();
 void sceVu0OuterProduct();
-f32 func_00252300(f32 *, f32 *, f32 *);
+f32 Water11_Specular_Calculator(f32 *, f32 *, f32 *);
 void HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N();
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 void sceVu0FTOI0Vector();
@@ -147,7 +147,7 @@ extern f32 D_0039BBC8;      /* light_alpha */
 extern f32 D_0039BC00;      /* sx */
 extern f32 D_0039BC08;      /* ty */
 
-u32 func_00252470(HH_Object_Water_01 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocation, u32 Grid_X_Max, u32 Grid_Z_Max) {
+u32 Water11_Object_Draw(HH_Object_Water_01 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocation, u32 Grid_X_Max, u32 Grid_Z_Max) {
     _anon0 *pPk;
     u32 x_grid_max;
     u32 z_grid_max;
@@ -230,7 +230,7 @@ u32 func_00252470(HH_Object_Water_01 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocat
             vec0[3] = 1.0f;
             vec1[3] = 1.0f;
             sceVu0OuterProduct(n0, vec0, vec1);
-            specular_ratio = func_00252300(view_dir, dir, n0);
+            specular_ratio = Water11_Specular_Calculator(view_dir, dir, n0);
             if (z_index == 0) {
                 f32 color_scale;
                 HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(xyzf, stq0, lsm, clip_mat, Grid_Vertex0, 0x3F);
@@ -242,7 +242,7 @@ u32 func_00252470(HH_Object_Water_01 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocat
                     sceVu0AddVector(Rgba, Rgba, Ambient_Color);
                     sceVu0ClampVector(Rgba, Rgba, 0.0f, 255.0f);
                     if (Grid_Vertex0[1] != 0.0f) {
-                        func_00252430(rgba, Rgba, D_0039BBB0, specular_ratio);
+                        Water11_SpecularRGBA_Calculator(rgba, Rgba, D_0039BBB0, specular_ratio);
                     } else {
                         sceVu0FTOI0Vector(rgba, Rgba);
                     }
@@ -267,7 +267,7 @@ u32 func_00252470(HH_Object_Water_01 *pThis, f32 *pGrid_Y_Value, f32 *WorldLocat
                     sceVu0AddVector(Rgba, Rgba, Ambient_Color);
                     sceVu0ClampVector(Rgba, Rgba, 0.0f, 255.0f);
                     if (Grid_Vertex1[1] != 0.0f) {
-                        func_00252430(rgba, Rgba, D_0039BBB0, specular_ratio);
+                        Water11_SpecularRGBA_Calculator(rgba, Rgba, D_0039BBB0, specular_ratio);
                     } else {
                         sceVu0FTOI0Vector(rgba, Rgba);
                     }

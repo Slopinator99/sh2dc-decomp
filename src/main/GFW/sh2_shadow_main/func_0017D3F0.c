@@ -7,7 +7,7 @@ extern s32 D_00E827D0;
 s32 Get_NowRoomShadowDense(void);
 s32 sh2gfw_Get_NightOrDay(void);
 s32 sh2gfw_Check_JmsSpotOnOff(void);
-s32 evCanUseFlashlight(void);
+s32 LightSpotOnOffCheck(void);
 s32 shadowIsSpecialRoom(void);
 void sh2shd_bg_shadow_off(void);
 void shadow_main(s32, s8 *, s8 *);
@@ -20,7 +20,7 @@ void sh2gfw_ShadowControl_Main(void) {
     m = Get_NowRoomShadowDense();
 
     if (sh2gfw_Get_NightOrDay()) {
-        if (!sh2gfw_Check_JmsSpotOnOff() || !evCanUseFlashlight()) {
+        if (!sh2gfw_Check_JmsSpotOnOff() || !LightSpotOnOffCheck()) {
             if (shadowIsSpecialRoom() == 9) {
                 sh2shd_bg_shadow_off();
             }

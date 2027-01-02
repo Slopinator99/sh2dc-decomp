@@ -1,4 +1,4 @@
-/* enSCUCheckCeiling: a name of ours, the original name is not known */
+/* enSCUCheckUpper: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -10,7 +10,7 @@ s32 enSCUCheckCeilingAt(EnLOCAL_DATA *, f32 *);
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-s32 enSCUCheckCeiling(EnLOCAL_DATA *arg0) {
+s32 enSCUCheckUpper(EnLOCAL_DATA *arg0) {
     EnLOCAL_DATA *e;
     f32 p[4] __attribute__((aligned(16)));
     register f32 *s;

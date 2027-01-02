@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
-/* enEDBCheckDamage: a name of ours, the original name is not known */
+/* enEDBSetDamage: the original name, found by its place between known functions and by its code */
 /* RODATA: 0x003C22F0 */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s8 p0[0x34]; f32 x34; s8 p38[0x100]; f32 x138; s8 p13C[0x28]; f32 x164, x168, x16C; } Sb;
 typedef struct { s8 b0, b1, b2, b3, b4, b5, b6, b7, b8, b9; s8 pA[0x16]; Sb *x20; s8 p24[0x2C]; f32 x50; s8 p54[0x84]; f32 xD8; s8 pDC[6]; s8 xE2; } St;
 s32 enCheckSpray(St *); f32 enReduceHP(St *); s32 enemyGetOneHitMode(void); void enSetHitBack(St *); s32 enCheckCritical(St *); s32 enGetMode(void); f32 enGetPlayerDirection(St *); f32 enCalcAngleDifference(f32, f32);
-s32 enEDBCheckDamage(St *p) {
+s32 enEDBSetDamage(St *p) {
     s32 k;
     f32 sv;
 

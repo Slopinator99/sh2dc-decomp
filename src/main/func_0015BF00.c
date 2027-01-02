@@ -1,4 +1,4 @@
-/* enMKNGetAttackRate: a name of ours, the original name is not known */
+/* enMKNGetAttackProbability: the original name, found by its place between known functions and by its code */
 
 #include "vector_types.h"
 extern Float5 D_002D3800;
@@ -6,7 +6,7 @@ extern Float5 D_002D3800;
 int BgIsOut(int);
 int enGetMode();
 
-float enMKNGetAttackRate(void) {
+float enMKNGetAttackProbability(void) {
     Float5 t = D_002D3800;
 
     if (BgIsOut(0) != 0) {

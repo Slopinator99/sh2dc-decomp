@@ -1,6 +1,6 @@
 /* CFLAGS: -O2,p */
 /* effectPoolIsInBox: a name of ours, the original name is not known */
-/* effectPoolIsInBox (static) and func_00292690: the caller keeps $t0/$a1-$a3 live across the call, which mwcc only
+/* effectPoolIsInBox (static) and effectPoolFindBox: the caller keeps $t0/$a1-$a3 live across the call, which mwcc only
  * does when the callee is a static function defined earlier in the same file. */
 #include "types.h"
 
@@ -27,7 +27,7 @@ static int effectPoolIsInBox(Box *b, f32 *p) {
     return r;
 }
 
-int func_00292690(Box *b, f32 *p) {
+int effectPoolFindBox(Box *b, f32 *p) {
     int r = 0;
     int i;
 

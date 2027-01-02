@@ -1,14 +1,14 @@
-/* shSdStageBankUpdate: a name of ours, the original name is not known */
+/* SeSoundLoad: the original name, found by its place between known functions and by its code */
 #include "version.h"
 
 extern unsigned char D_0123626C; /* 1: Born From a Wish */
 extern int D_010F1680;
 void shSdCall(int, int, int, int);
-void shSdRoomBankCall(int);
+void SeSoundEffectLoad(int);
 void SeSoundEffect3dLoad(int);
 void shSdWatchPointUpdate(void);
 
-void shSdStageBankUpdate(void) {
+void SeSoundLoad(void) {
 #ifndef VERSION_2001
     if (D_0123626C == 0) {
         if (D_010F1680 == 0) {
@@ -22,7 +22,7 @@ void shSdStageBankUpdate(void) {
         D_010F1680 = 0;
     }
 #endif
-    shSdRoomBankCall(0);
+    SeSoundEffectLoad(0);
     SeSoundEffect3dLoad(0);
     shSdWatchPointUpdate();
 }

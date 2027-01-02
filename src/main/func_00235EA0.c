@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* mcPrintSaveInfo: a name of ours, the original name is not known */
+/* mcDrawAddInfo: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "mc_2001.h"
@@ -23,7 +23,7 @@ typedef struct { u8 x0, x1, x2, x3, x4, x5, x6, x7; volatile f32 x8, xC; } A1;
 #define MARKS_LARGE D_PAL_0036F1C0
 extern S7 MARKS, MARKS_LARGE;
 static inline s32 to_int(f32 f) { return (s32)f; }
-void mcPrintSaveInfo(A1 *a, s32 b)
+void mcDrawAddInfo(A1 *a, s32 b)
 {
     u16 bufa[8];
     u16 bufb[8];
@@ -97,7 +97,7 @@ extern char TIME_FORMAT[];
 void sprintf();
 u16 *dicSetStr(char *);
 static inline s32 to_int(f32 f) { return (s32)f; }
-void mcPrintSaveInfo(A1 *a, s32 b)
+void mcDrawAddInfo(A1 *a, s32 b)
 {
     u16 buf[8];
     char texta[16];
@@ -138,7 +138,7 @@ void mcPrintSaveInfo(A1 *a, s32 b)
 }
 #endif
 #else
-void mcPrintSaveInfo(A *a, s32 b) { s32 k = D_011F3300->menu_infotype; if (a->x5 == 0 && k <= 2) k = 0; fontAllCenter2On(); if (D_01236266 == 0) { switch (k) { case 0: mcPrintPlayTime(ftoi(a->x10) / 60, 0x1D4, (s16)b + 4); break;
+void mcDrawAddInfo(A *a, s32 b) { s32 k = D_011F3300->menu_infotype; if (a->x5 == 0 && k <= 2) k = 0; fontAllCenter2On(); if (D_01236266 == 0) { switch (k) { case 0: mcPrintPlayTime(ftoi(a->x10) / 60, 0x1D4, (s16)b + 4); break;
  case 1: { s32 q = ftoi(a->x14) / 60; if (a->x2 == 0x50) q = ftoi((a->x14 - a->x10)) / 60; if (a->x2 == 0xFF) q = ftoi((a->x14 - a->x10)) / 60; fontSetColorDirect(0x60, 0x60, 0x20, 0x80); mcPrintPlayTime(q, 0x1D4, (s16)b + 4); } break;
  case 2: { u16 buf[8]; S7 t = D_003777B8; s32 i; k = 0; for (i = 0; i < 7; i++) if (a->x5 & (1 << i)) buf[k++] = t.a[i]; if (k) { if (k > 5) for (i = 0; i < k; i++) buf[i] -= 0x15B; buf[k] = 0xFFFF; fontPrintStr(buf, 0x1D4, (s16)b + 4); } } break;
 #if defined(VERSION_PAL) || defined(VERSION_KR)

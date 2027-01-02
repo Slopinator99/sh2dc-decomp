@@ -11,7 +11,7 @@ s32 enREDSetDamage(EnLOCAL_DATA *);
 s32 enCheckSpray(EnLOCAL_DATA *);
 void enREDAnimeSet(EnLOCAL_DATA *, s32);
 void enInitPath(f32 *, f32);
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 void enSetPath(EnLOCAL_DATA *, f32 *, void *);
 f32 enREDGetRotSpeed(void);
 void enMoveAngle(f32 *, f32);
@@ -53,10 +53,10 @@ void enREDCtrlChase(EnLOCAL_DATA *dp) {
         enInitPath(&dp->path.angle, dp->scp->rot.y);
         dp->slv++;
     }
-    enSetPath(dp, enemyGetTargetPos(dp), (void *)&dp->scp->pos.x);
+    enSetPath(dp, enGetPlayerPos(dp), (void *)&dp->scp->pos.x);
     enMoveAngle(&dp->path.angle, enREDGetRotSpeed());
     dp->scp->rot.y = dp->path.angle;
-    target = enemyGetTargetPos(dp);
+    target = enGetPlayerPos(dp);
     dp->anim_s = ftoi(4096.0f * enREDGetWalkSpeed(dp) * enCalcSpeedRate(&dp->scp->pos.x, dp->scp->rot.y, target));
     see = enREDCanSeePlayer(dp);
     if (see == 5) {
@@ -68,10 +68,10 @@ void enREDCtrlChase(EnLOCAL_DATA *dp) {
     } else if (see == 0 && dp->sslv != 2) {
         dp->mlv = 0;
         dp->slv = 0;
-    } else if (dp->sslv == 2 && !(enemyGetTargetPos(dp)[2] <= -99300.0f)) {
+    } else if (dp->sslv == 2 && !(enGetPlayerPos(dp)[2] <= -99300.0f)) {
         dp->mlv = 3;
         dp->slv = 0;
-    } else if (dp->sslv == 2 && !(dp->scp->pos.z <= -99400.0f) && enemyGetTargetPos(dp)[2] < -99400.0f) {
+    } else if (dp->sslv == 2 && !(dp->scp->pos.z <= -99400.0f) && enGetPlayerPos(dp)[2] < -99400.0f) {
         dp->mlv = 3;
         dp->slv = 0;
         dp->slv = 5;

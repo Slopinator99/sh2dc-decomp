@@ -10,7 +10,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern volatile s32 D_11377F8;
 extern s8 D_01F27AB0[];
@@ -19,12 +19,12 @@ extern s32 D_01F27AC4;
 extern s32 D_01F27F00;
 extern s32 D_01F27AC0;
 void SubtitlesExec(f32, void *, s32, s32);
-void playerRequestEventAnime();
+void PlayerEventAnimeSet();
 f32 SubtitlesManager(void);
 s32 shSdStat(void);
 s32 shPadGetTrigger(s32, u64);
 void shSdCall();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 charaDataGetJamesAnime(s32, s32);
 void shCharacterPlayerModelToDrama(void);
 s32 DramaDemoMain(s32 *);
@@ -40,8 +40,8 @@ s32 func_01F25510(void) {
     case 0:
         D_11377F8 |= 0x40000000;
         SubtitlesExec(0.0f, D_01F27AB0, 3, V2001(0xEABA, 0xEAB2));
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x4E22);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x4E22);
         ST(0x1C);
         break;
     case 0x1C:
@@ -55,7 +55,7 @@ s32 func_01F25510(void) {
         break;
     case 6:
         D_01F27AC4 = D_01F27F08;
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         D_01F27F00 = charaDataGetJamesAnime(PL, D_01F27F00);
         shCharacterPlayerModelToDrama();
         ST(0x16);
@@ -72,8 +72,8 @@ s32 func_01F25510(void) {
     case 0xD:
         ScreenEffectFadeStart(1, 0.0f);
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag2000(PL, 0);
-        playerSetEventFlag4000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         return 1;
     }

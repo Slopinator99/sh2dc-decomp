@@ -9,7 +9,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern volatile s32 D_1137744;
 extern volatile s32 D_11377F0;
@@ -23,7 +23,7 @@ extern s32 D_3D18C8;
 extern s32 D_3D1200;
 extern s32 D_01F2C4F0;
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 charaDataRegister(s32, s32 *, s32, s32);
 s32 *shCharacterGetSubCharacter(s32, s32);
 s32 DramaDemoMain(s32 *);
@@ -42,7 +42,7 @@ s32 func_01F261C0(void) {
         D_1137744 = 0;
         D_01F2C4C4 = D_01F2C354;
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         D_01F2C800 = charaDataRegister(0x200, &D_3D18C8, D_01F2C800, 0);
         shCharacterGetSubCharacter(0x200, 4)[1] &= ~0x10;
         D_11377F0 &= ~0x40;
@@ -60,7 +60,7 @@ s32 func_01F261C0(void) {
         shCharacterGetSubCharacter(0x200, 4)[1] |= 0x10;
         D_01F2C800 = charaDataRegister(0x200, &D_3D1200, D_01F2C800, 1);
         shCharacterSetPosAfterDemo(PL, &D_01F2C4F0, D_01F2C840);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

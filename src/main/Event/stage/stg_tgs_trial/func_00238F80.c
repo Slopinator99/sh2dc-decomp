@@ -2,13 +2,13 @@
 #include "version.h"
 #pragma fast_fptosi on
 /* EvProgBoxWithKey (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int playerSetEventFlag4000();
+int SCNowPlayableEventSwitch();
 int EvSubFileLoadAndFadeOut();
 int EvSubPictureStart();
 int EvSubPictureDisplayOnly();
 int EvSubPictureFilter();
 int evDrawCursorFade();
-int evMoveCursor();
+int EvSubPictureCursor();
 int shPadGetTrigger();
 int evMessageStep();
 int EvSubItemUse0();
@@ -45,7 +45,7 @@ int EvProgBoxWithKey(void) {
         } else {
             D_011F52F0 = 1.0f;
         }
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         D_011376E8 = 0.0f;
         D_011376F0 = 0.0f;
         ST(2);
@@ -92,7 +92,7 @@ int EvProgBoxWithKey(void) {
         EvSubPictureDisplayOnly();
         EvProgBoxWithKeyLayer();
         EvProgBoxWithKeyCursor();
-        evMoveCursor(0);
+        EvSubPictureCursor(0);
         evDrawCursorFade();
         if (D_01137C38[0] == D_01137C3C[0] && D_01137C38[1] == D_01137C3C[1] &&
             D_01137C38[2] == D_01137C3C[2] && D_01137C38[3] == D_01137C3C[3]) {
@@ -107,7 +107,7 @@ int EvProgBoxWithKey(void) {
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
         EvProgBoxWithKeyLayer();
-        evMoveCursor(0);
+        EvSubPictureCursor(0);
         evDrawCursorFade();
         D_011F52F0 -= 0.5f * shGetDT();
         if (D_011F52F0 <= 0.0f) {
@@ -189,7 +189,7 @@ int EvProgBoxWithKey(void) {
         }
         break;
     case 13:
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         D_011377C8 &= ~4;
         return 1;
     }

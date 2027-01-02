@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
-/* optionApproachF: a name of ours, the original name is not known */
+/* option_near: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
-s32 optionApproachF(f32 d, f32 m, f32 a, f32 b)
+s32 option_near(f32 d, f32 m, f32 a, f32 b)
 {
   if (a < b)
   {

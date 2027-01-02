@@ -7,7 +7,7 @@ void FcRead();
 void fsSync();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 s32 shPadGetTrigger(s32, u64);
 s32 evMessageStep();
@@ -38,7 +38,7 @@ s32 func_01F259E0(void) {
         fsSync(0, -1);
         CharaDataLoadDemo(&D_01F263C0, 0);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         if ((*(volatile u32 *)0x011377BC >> 1) & 1) {
             ST(0x18);
         } else {
@@ -74,7 +74,7 @@ s32 func_01F259E0(void) {
         CharaDataDeleteOne(0x103);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         return 1;
     }

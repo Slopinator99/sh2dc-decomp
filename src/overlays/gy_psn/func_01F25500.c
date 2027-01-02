@@ -8,7 +8,7 @@
 void evForceFlashlightOn();
 void FcRead();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void CharaDataLoadDemo();
 s32 DramaDemoMain();
 void ScreenEffectFadeStart(s32, f32);
@@ -60,7 +60,7 @@ s32 func_01F25500(void) {
         b = &D_128BA80;
         FcRead(&D_3D2F38, b);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         PS[1] |= 0x8000;
         CharaDataLoadDemo(&D_01F27CD0, 0);
         ST(0x17);
@@ -122,7 +122,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x108);
         CharaDataDeleteOne(0x42A);
         CharaDataDeleteOne(0x418);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         PS[1] &= ~0x8000;
         CharaAdminReCreate(0x42C, 0, 0, &D_01F27D50, &D_01F27D60, 0);

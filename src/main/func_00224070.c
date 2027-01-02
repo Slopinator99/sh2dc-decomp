@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* mcFinishJob: a name of ours, the original name is not known */
+/* mcNextJob: the original name, found by its place between known functions and by its code */
 /* RODATA: 0x3C88D0 */
 /* Memory-card code (src/MC/mc.c). The first four functions are static in the original: their callers keep values in
    the caller-saved registers those leave alone, which mwcc only does for a static callee defined earlier in the
@@ -17,7 +17,7 @@
 #endif
 extern MC_WORK2 *D_011F3300;
 typedef struct { s32 flag; s8 p4, slot, slot2, p7; s32 id; s32 fd; } Mj; extern Mj D_011F3310;
-void mcCancelCheckJobs(signed char id);
+void mcSetGetInfo(signed char id);
 
 /* "/<save directory>/*" */
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
@@ -30,7 +30,7 @@ extern s8 D_003C88C0[];
 #endif
 extern s8 D_00377708[];
 
-static int func_00224020(s8 *a0, s8 *a1) {
+static int cmpstr(s8 *a0, s8 *a1) {
     while (*a0 == *a1) {
         if (*a0 == 0) {
             return 1;
@@ -41,30 +41,30 @@ static int func_00224020(s8 *a0, s8 *a1) {
     return 0;
 }
 
-static void mcFinishJob(void) {
+static void mcNextJob(void) {
     D_011F3300->job = 0;
     D_011F3300->job_num = (D_011F3300->job_num + 1) % 16;
 }
 
 static void mcBreakJob(void) {
-    mcFinishJob();
+    mcNextJob();
     D_011F3300->job_num = D_011F3300->job_end;
     D_011F3300->dirnum = -1;
     D_011F3310.flag |= 2;
 }
 
-static void func_00224140(void) {
-    mcFinishJob();
+static void mcBreakJob2(void) {
+    mcNextJob();
     D_011F3300->job_num = D_011F3300->job_end;
     D_011F3300->dirnum = -1;
     D_011F3310.flag |= 0x2000;
 }
 
-void func_002241B0() {
+void mcPortError() {
     signed char slot = D_011F3300->job_port;
     int i;
 
-    mcFinishJob();
+    mcNextJob();
     D_011F3300->dirnum = -1;
     for (i = 0; i < 99; i++) {
         D_011F3300->dirstatus[slot][i] = 0;
@@ -72,18 +72,18 @@ void func_002241B0() {
     }
     D_011F3300->filemax[slot] = 0;
     D_011F3300->x2B4DD[slot] = -1;
-    mcCancelCheckJobs(slot);
+    mcSetGetInfo(slot);
     D_011F3300->portstatus[slot] = 1;
     if (D_011F3300->menu_port == slot) {
         D_011F3310.flag |= 0x2002;
     }
 }
 
-void func_00224320(void) {
+void mcClearPort(void) {
     signed char slot = D_011F3300->job_port;
     int i;
 
-    mcFinishJob();
+    mcNextJob();
     D_011F3300->dirnum = -1;
     for (i = 0; i < 99; i++) {
         D_011F3300->dirstatus[slot][i] = 0;
@@ -91,31 +91,31 @@ void func_00224320(void) {
     }
     D_011F3300->filemax[slot] = 0;
     D_011F3300->x2B4DD[slot] = -1;
-    mcCancelCheckJobs(slot);
+    mcSetGetInfo(slot);
 }
 
 typedef struct { char p0[0x11]; u8 f11; u16 h12; } McEnt;
 typedef struct { char p0[0x14]; McEnt e[15]; char p140[0x10]; u8 x150; char p151[0x87]; u64 x1D8; char p1E0[0x2B0]; u64 x490; char p498[4]; u8 x49C; } McHead;
 extern McHead *D_011F32D0; extern s8 D_003C8838[], D_00377778[];
-void func_0022E0E0(void); void mcRequestCheckAll(void); s32 sceMcSync(s32, s32, s32 *); s32 sceMcGetInfo(s32, s32, s32 *, s32 *, s32 *); void mcClearSlotInfo(signed char); void sceMcGetEntSpace(s32, s32, s8 *); s32 sceMcFormat(s32, s32);
-void func_00227150(void); void func_00228730(void); void func_002295C0(void); void func_0022F940(void); void func_0022A940(void); void mcJobSaveIconSys(void); void mcJobSaveIcon(void); void mcJobSaveData(void); void mcJobLoadData(void); void mcJobSaveSystemData(void); void mcJobSaveExtraData(void); void mcJobLoadExtraData(void); void mcJobDeleteData(void); void mcJobDeleteDir(void); void mcCloseFile(void);
-s32 sprintf(s8 *, s8 *, ...); void mcJoinSlotNumber(s8); void mcMakeSlotPath(s8); void mcJobError(void); s32 func_00230700(void); void *func_002984B8(void *, void *, s32);
+void mcCodec(void); void mcAutoInfo(void); s32 sceMcSync(s32, s32, s32 *); s32 sceMcGetInfo(s32, s32, s32 *, s32 *, s32 *); void mcPortAbnormal(signed char); void sceMcGetEntSpace(s32, s32, s8 *); s32 sceMcFormat(s32, s32);
+void mcJobCheckDir(void); void mcJobSearchDir(void); void mcJobSearchDir2(void); void mcJobAutoLoad(void); void mcJobNewDir(void); void mcJobSaveIconSys(void); void mcJobSaveIcon(void); void mcJobSaveData(void); void mcJobLoadData(void); void mcJobSaveSystemData(void); void mcJobSaveExtraData(void); void mcJobLoadExtraData(void); void mcJobDeleteData(void); void mcJobDeleteDir(void); void mcCloseFile(void);
+s32 sprintf(s8 *, s8 *, ...); void mcJoinSlotNumber(s8); void mcMakeSlotPath(s8); void mcDirBroken(void); s32 mcCheckSystemData(void); void *func_002984B8(void *, void *, s32);
 static inline s32 mcQueueEmpty(void) {
     return D_011F3300->job_num V2001S(==, ==, !=) D_011F3300->job_end;
 }
 
-void func_00224760(void) {
+void mcExec(void) {
     s8 slot;
     s32 st;
 
     if (D_011F3300->cd.mode != 0) {
-        func_0022E0E0();
+        mcCodec();
     }
     if (D_011F3300->portstatus[0] == 0) {
-        mcCancelCheckJobs(0);
+        mcSetGetInfo(0);
     }
     if (D_011F3300->portstatus[1] == 0) {
-        mcCancelCheckJobs(1);
+        mcSetGetInfo(1);
     }
     if (D_011F3300->job == 0) {
         D_011F3300->job_step = 0;
@@ -146,7 +146,7 @@ void func_00224760(void) {
                 }
                 break;
             case 0:
-                mcFinishJob();
+                mcNextJob();
                 return;
             }
         }
@@ -156,7 +156,7 @@ void func_00224760(void) {
             D_011F3300->info_count++;
         }
         if (D_011F3300->info_count >= 5) {
-            mcRequestCheckAll();
+            mcAutoInfo();
         }
         return;
     }
@@ -167,13 +167,13 @@ void func_00224760(void) {
     switch (D_011F3300->job) {
     case 1:
         if (D_011F3300->result != 0) {
-            func_00224320();
+            mcClearPort();
             break;
         }
     case 2:
         if (D_011F3300->job_step == 2) {
             if (D_011F3300->result < 0) {
-                func_00224320();
+                mcClearPort();
                 break;
             }
             if (D_011F3300->result != 0) {
@@ -182,7 +182,7 @@ void func_00224760(void) {
                 D_011F3300->x2B2F0[slot][0] &= ~1;
             }
             D_011F3300->portstatus[slot] = D_011F3300->free[slot] < MC_NEED((D_011F3300->x2B2F0[slot][0] & 1)) ? 3 : 2;
-            mcFinishJob();
+            mcNextJob();
             break;
         }
         D_011F3300->info_count = 0;
@@ -201,20 +201,20 @@ void func_00224760(void) {
         st = 0;
         switch (D_011F3300->type[slot]) {
         case 1:
-            mcClearSlotInfo(slot);
+            mcPortAbnormal(slot);
             st = 6;
             break;
         case 3:
-            mcClearSlotInfo(slot);
+            mcPortAbnormal(slot);
             st = 7;
             break;
         case 0:
-            mcClearSlotInfo(slot);
+            mcPortAbnormal(slot);
             st = 5;
             break;
         case 2:
             if (D_011F3300->format[slot] == 0) {
-                mcClearSlotInfo(slot);
+                mcPortAbnormal(slot);
                 st = 4;
             } else if (D_011F3300->job == 2) {
                 st = D_011F3300->portstatus[slot];
@@ -226,25 +226,25 @@ void func_00224760(void) {
         }
         D_011F3300->portstatus[slot] = st;
         if (D_011F3300->job_step != 2) {
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     case 3:
-        func_00227150();
+        mcJobCheckDir();
         break;
     case 4:
-        func_00228730();
+        mcJobSearchDir();
         break;
     case 5:
-        func_002295C0();
+        mcJobSearchDir2();
         break;
 #ifndef VERSION_2001
     case 23:
-        func_0022F940();
+        mcJobAutoLoad();
         break;
 #endif
     case 6:
-        func_0022A940();
+        mcJobNewDir();
         break;
     case 7:
         mcJobSaveIconSys();
@@ -275,7 +275,7 @@ void func_00224760(void) {
         break;
     case 16:
         if (D_011F3300->result < 0 || (D_011F3310.flag & 2)) {
-            func_002241B0(slot);
+            mcPortError(slot);
             break;
         }
         switch (D_011F3300->job_step++) {
@@ -283,8 +283,8 @@ void func_00224760(void) {
             sceMcFormat(slot, 0);
             break;
         case 2:
-            mcCancelCheckJobs(slot);
-            mcFinishJob();
+            mcSetGetInfo(slot);
+            mcNextJob();
             break;
         }
         break;
@@ -295,37 +295,37 @@ void func_00224760(void) {
             D_011F3310.fd = D_011F3300->result;
             mcCloseFile();
         }
-        mcFinishJob();
+        mcNextJob();
         break;
     default:
-        mcFinishJob();
+        mcNextJob();
         break;
     }
 }
 
-void mcSetFileName(s8, s8); void mcOpenRead(s8 *); void mcDecodeStart(void); void mcCodecAll(void);
-void sceMcMkdir(s32, s32, s8 *); void mcMakeFilePath(s8 *); void sceMcGetDir(s32, s32, s8 *, s32, s32, McTableEntry *);
+void mcSetFileName(s8, s8); void mcOpenRO(s8 *); void mcDecodeStart(void); void mcCodecAll(void);
+void sceMcMkdir(s32, s32, s8 *); void mcSetExtraFileName(s8 *); void sceMcGetDir(s32, s32, s8 *, s32, s32, McTableEntry *);
 
 extern unsigned char MemShare_gp_data_buf; extern s8 D_00377424[], D_00377708[], D_00376F50[], *D_00377718;
-void shQzero(void *, s32); void func_0022E800(s8, s8, s8); void mcMakeSaveData(void); void mcRequestReadInfo(s8); void mcMakeDirPath(s8 *); 
+void shQzero(void *, s32); void mcMakeDirData(s8, s8, s8); void mcMakeSaveData(void); void mcCheckDir(s8); void mcSetExtraDirName(s8 *); 
 void mcSetDirName(s8);
 
 void sceMcWrite(s32, void *, s32);
 extern s8 D_00377054[], D_0138EE80[], D_0137AE80[];
-s32 mcIsIconRead(void);
+s32 mcCheckEndLoadIconData(void);
 void strcat(s8 *, s8 *);
 void sceMcDelete(s32, s32, s8 *);
-void mcOpenCreate(s8 *);
+void mcOpenWO(s8 *);
 void mcJoinDirName(s8);
-void mcOpenReadWrite(s8 *);
+void mcOpenRW(s8 *);
 void sceMcRead(s32, void *, s32);
-s32 func_0022F200(void);
+s32 mcExtDirData(void);
 void sceMcSeek(s32, s32, s32);
-void mcMakeSaveImage(void);
+void mcMakeDirData3(void);
 
 McTableEntry *mcGetDt(s8 *path);
 
-void func_00227150(void) {
+void mcJobCheckDir(void) {
     s8 port = D_011F3300->job_port;
     s32 i;
     s32 v;
@@ -349,7 +349,7 @@ void func_00227150(void) {
             }
             D_011F3300->menu_num[port] = 0;
             D_011F3300->menu_base[port] = 0;
-            mcFinishJob();
+            mcNextJob();
             break;
         }
         for (i = 0; i < 99; i++) {
@@ -361,7 +361,7 @@ void func_00227150(void) {
         break;
     case 1:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         MC_DIR_ALL();
@@ -370,7 +370,7 @@ void func_00227150(void) {
         break;
     case 2:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         if (D_011F3300->result > 0) {
@@ -401,7 +401,7 @@ void func_00227150(void) {
             D_011F3300->filemax[port] = 0;
             D_011F3300->dirnum = -1;
             D_011F3300->x2B4DD[port] = 0;
-            mcFinishJob();
+            mcNextJob();
             break;
         }
         D_011F3300->files = D_011F3300->tmp_num;
@@ -436,7 +436,7 @@ void func_00227150(void) {
             break;
         }
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         D_011F3300->tbl_files = D_011F3300->result;
@@ -449,19 +449,19 @@ void func_00227150(void) {
             if (*name == '.') {
                 continue;
             }
-            if (func_00224020(name, D_011F3300->fname)) {
+            if (cmpstr(name, D_011F3300->fname)) {
                 if (f->FileSizeByte != 0x400) {
                     chk = 0;
                     break;
                 }
                 chk |= 1;
-            } else if (func_00224020(name, D_00377718)) {
+            } else if (cmpstr(name, D_00377718)) {
                 if (f->FileSizeByte != 0x3C4) {
                     chk = 0;
                     break;
                 }
                 chk |= 2;
-            } else if (func_00224020(name, (s8 *)&D_00377054)) {
+            } else if (cmpstr(name, (s8 *)&D_00377054)) {
                 if (f->FileSizeByte != 0x13EB8 && f->FileSizeByte != 0xD198) {
                     chk = 0;
                     break;
@@ -480,12 +480,12 @@ void func_00227150(void) {
             }
         }
         if (chk != 7) {
-            mcJobError();
+            mcDirBroken();
             break;
         }
         mcSetDirName(D_011F3300->dirnum);
         mcJoinDirName(D_011F3300->dirnum);
-        mcOpenRead(D_011F3300->fname);
+        mcOpenRO(D_011F3300->fname);
         D_011F3300->job_step++;
         break;
     case 5:
@@ -493,9 +493,9 @@ void func_00227150(void) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
             if (D_011F3300->result == -4) {
-                mcJobError();
+                mcDirBroken();
             } else {
-                func_002241B0();
+                mcPortError();
             }
         } else {
             D_011F3310.fd = D_011F3300->result;
@@ -505,11 +505,11 @@ void func_00227150(void) {
         break;
     case 6:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
-            if (func_0022F200()) {
-                mcJobError();
+            if (mcExtDirData()) {
+                mcDirBroken();
             } else {
                 D_011F3300->job_step++;
             }
@@ -517,7 +517,7 @@ void func_00227150(void) {
         break;
     case 7:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         D_011F3300->dirid[port][D_011F3300->dirnum] = D_011F3300->dirdata.id;
@@ -554,7 +554,7 @@ void func_00227150(void) {
         break;
     case 8:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         if (D_011F3300->result != 0) {
@@ -618,13 +618,13 @@ void func_00227150(void) {
                 }
             }
             D_011F3300->dirnum = -1;
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }
 }
 
-void func_00228730(void) {
+void mcJobSearchDir(void) {
     s8 port = D_011F3300->job_port;
     s32 i;
     s32 chk;
@@ -652,7 +652,7 @@ void func_00228730(void) {
         break;
     case 1:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         if (D_011F3300->result > 0) {
@@ -682,7 +682,7 @@ void func_00228730(void) {
             }
             D_011F3300->filemax[port] = 0;
             D_011F3300->dirnum = -1;
-            mcFinishJob();
+            mcNextJob();
             break;
         }
         D_011F3300->files = D_011F3300->tmp_num;
@@ -703,7 +703,7 @@ void func_00228730(void) {
         }
         mcSetDirName(D_011F3300->dirnum);
         mcJoinDirName(D_011F3300->dirnum);
-        mcOpenRead(D_011F3300->fname);
+        mcOpenRO(D_011F3300->fname);
         D_011F3300->job_step++;
         break;
     case 3:
@@ -711,9 +711,9 @@ void func_00228730(void) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
             if (D_011F3300->result == -4) {
-                mcJobError();
+                mcDirBroken();
             } else {
-                func_002241B0();
+                mcPortError();
             }
         } else {
             D_011F3310.fd = D_011F3300->result;
@@ -723,11 +723,11 @@ void func_00228730(void) {
         break;
     case 4:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
-            if (func_0022F200()) {
-                mcJobError();
+            if (mcExtDirData()) {
+                mcDirBroken();
             } else {
                 D_011F3300->job_step++;
             }
@@ -735,7 +735,7 @@ void func_00228730(void) {
         break;
     case 5:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcSetDirName(D_011F3300->dirnum);
             strcat(D_011F3300->fname, (s8 *)"*");
@@ -745,7 +745,7 @@ void func_00228730(void) {
         break;
     case 6:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         D_011F3300->tbl_files = D_011F3300->result;
@@ -760,19 +760,19 @@ void func_00228730(void) {
             if (*name == '.') {
                 continue;
             }
-            if (func_00224020(name, D_011F3300->fname)) {
+            if (cmpstr(name, D_011F3300->fname)) {
                 if (f->FileSizeByte != 0x400) {
                     chk = 0;
                     break;
                 }
                 chk |= 1;
-            } else if (func_00224020(name, D_00377718)) {
+            } else if (cmpstr(name, D_00377718)) {
                 if (f->FileSizeByte != 0x3C4) {
                     chk = 0;
                     break;
                 }
                 chk |= 2;
-            } else if (func_00224020(name, (s8 *)&D_00377054)) {
+            } else if (cmpstr(name, (s8 *)&D_00377054)) {
                 if (f->FileSizeByte != 0x13EB8 && f->FileSizeByte != 0xD198) {
                     chk = 0;
                     break;
@@ -800,7 +800,7 @@ void func_00228730(void) {
             }
         }
         if (chk != 7) {
-            mcJobError();
+            mcDirBroken();
             break;
         }
         D_011F3300->dirid[port][D_011F3300->dirnum] = D_011F3300->dirdata.id;
@@ -829,13 +829,13 @@ void func_00228730(void) {
             func_002984B8(D_011F3300->fileinfo[port], D_011F3300->tmpinfo, D_011F3300->tmp_num * MC_ENTRY);
             D_011F3300->filemax[port] = D_011F3300->tmp_num;
             D_011F3300->dirnum = -1;
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }
 }
 
-void func_002295C0(void) {
+void mcJobSearchDir2(void) {
     s8 port = D_011F3300->job_port;
     s32 i;
     s32 chk;
@@ -864,7 +864,7 @@ void func_002295C0(void) {
         break;
     case 1:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         if (D_011F3300->result > 0) {
@@ -891,7 +891,7 @@ void func_002295C0(void) {
             D_011F3300->filemax[port] = 0;
             D_011F3300->dirnum = -1;
             D_011F3300->x2B4DD[port] = 0;
-            mcFinishJob();
+            mcNextJob();
             break;
         }
         D_011F3300->files = D_011F3300->tmp_num;
@@ -907,7 +907,7 @@ void func_002295C0(void) {
         }
         mcSetDirName(D_011F3300->dirnum);
         mcJoinDirName(D_011F3300->dirnum);
-        mcOpenRead(D_011F3300->fname);
+        mcOpenRO(D_011F3300->fname);
         D_011F3300->job_step++;
         break;
     case 3:
@@ -915,9 +915,9 @@ void func_002295C0(void) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
             if (D_011F3300->result == -4) {
-                mcJobError();
+                mcDirBroken();
             } else {
-                func_002241B0();
+                mcPortError();
             }
         } else {
             D_011F3310.fd = D_011F3300->result;
@@ -927,11 +927,11 @@ void func_002295C0(void) {
         break;
     case 4:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
-            if (func_0022F200()) {
-                mcJobError();
+            if (mcExtDirData()) {
+                mcDirBroken();
             } else {
                 D_011F3300->job_step++;
             }
@@ -939,7 +939,7 @@ void func_002295C0(void) {
         break;
     case 5:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcSetDirName(D_011F3300->dirnum);
             strcat(D_011F3300->fname, (s8 *)"*");
@@ -949,7 +949,7 @@ void func_002295C0(void) {
         break;
     case 6:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         D_011F3300->tbl_files = D_011F3300->result;
@@ -968,19 +968,19 @@ void func_002295C0(void) {
             if (*name == '.') {
                 continue;
             }
-            if (func_00224020(name, D_011F3300->fname)) {
+            if (cmpstr(name, D_011F3300->fname)) {
                 if (f->FileSizeByte != 0x400) {
                     chk = 0;
                     break;
                 }
                 chk |= 1;
-            } else if (func_00224020(name, D_00377718)) {
+            } else if (cmpstr(name, D_00377718)) {
                 if (f->FileSizeByte != 0x3C4) {
                     chk = 0;
                     break;
                 }
                 chk |= 2;
-            } else if (func_00224020(name, (s8 *)&D_00377054)) {
+            } else if (cmpstr(name, (s8 *)&D_00377054)) {
                 if (f->FileSizeByte != 0x13EB8 && f->FileSizeByte != 0xD198) {
                     chk = 0;
                     break;
@@ -1010,7 +1010,7 @@ void func_002295C0(void) {
             }
         }
         if (chk != 7) {
-            mcJobError();
+            mcDirBroken();
             break;
         }
         D_011F3300->dirid[port][D_011F3300->dirnum] = D_011F3300->dirdata.id;
@@ -1056,7 +1056,7 @@ void func_002295C0(void) {
             func_002984B8(D_011F3300->fileinfo[port], D_011F3300->tmpinfo, D_011F3300->tmp_num * MC_ENTRY);
             D_011F3300->filemax[port] = D_011F3300->tmp_num;
             D_011F3300->dirnum = -1;
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }
@@ -1077,21 +1077,21 @@ McTableEntry *mcGetDt(s8 *path) {
         }
     }
     for (i = 0; i < D_011F3300->tbl_files; i++) {
-        if (func_00224020((s8 *)D_011F3300->dirtbl[i].EntryName, name)) {
+        if (cmpstr((s8 *)D_011F3300->dirtbl[i].EntryName, name)) {
             return &D_011F3300->dirtbl[i];
         }
     }
     return 0;
 }
 
-void func_0022A940(void) {
+void mcJobNewDir(void) {
         switch (D_011F3300->job_step++) {
     case 0:
         sceMcGetInfo(D_011F3300->job_port, 0, 0, 0, 0);
         break;
     case 1:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3300->dirnum = D_011F3300->job_data;
             D_011F3300->fname[0] = '/';
@@ -1102,16 +1102,16 @@ void func_0022A940(void) {
         break;
     case 2:
         if (D_011F3300->result != 0 && D_011F3300->result != -4) {
-            func_002241B0();
+            mcPortError();
         } else {
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }
 }
 
 void mcJobSaveIcon(void) {
-    if (mcIsIconRead() == 0) {
+    if (mcCheckEndLoadIconData() == 0) {
         return;
     }
     switch (D_011F3300->job_step++) {
@@ -1121,22 +1121,22 @@ void mcJobSaveIcon(void) {
         if (D_011F3310.flag & 0x4000) {
             sceMcDelete(D_011F3300->job_port, 0, D_011F3300->fname);
         } else {
-            mcOpenCreate(D_011F3300->fname);
+            mcOpenWO(D_011F3300->fname);
             D_011F3300->job_step = 2;
         }
         break;
     case 1:
         if (D_011F3300->result != 0 && D_011F3300->result != -4) {
-            func_002241B0();
+            mcPortError();
         } else {
-            mcOpenCreate(D_011F3300->fname);
+            mcOpenWO(D_011F3300->fname);
         }
         break;
     case 2:
         if (D_011F3300->result < 0) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.fd = D_011F3300->result;
             if (D_011F3310.flag & 0x4000) {
@@ -1148,26 +1148,26 @@ void mcJobSaveIcon(void) {
         break;
     case 3:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
         break;
     case 4:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else if (D_011F3310.flag & 0x4000) {
             D_011F3310.flag &= ~0x4000;
             if (D_011F3310.flag & 0x8000) {
                 D_011F3310.flag |= 1;
                 D_011F3310.id = D_011F3300->dirdata.id;
-                mcFinishJob();
+                mcNextJob();
             } else {
                 D_011F3300->job = 9;
                 D_011F3300->job_step = 9;
             }
         } else {
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }
@@ -1180,22 +1180,22 @@ void mcJobSaveData(void) {
         break;
     case 1:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcSetDirName(D_011F3300->job_data / 15);
             mcJoinDirName(D_011F3300->job_data / 15);
-            mcOpenReadWrite(D_011F3300->fname);
+            mcOpenRW(D_011F3300->fname);
         }
         break;
     case 2:
         if (D_011F3300->result == -4) {
             shQzero(D_011F3300, 0x400);
-            mcOpenCreate(D_011F3300->fname);
+            mcOpenWO(D_011F3300->fname);
             D_011F3300->job_step = 4;
         } else if (D_011F3300->result < 0) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.fd = D_011F3300->result;
             sceMcRead(D_011F3310.fd, D_011F3300, 0x400);
@@ -1203,8 +1203,8 @@ void mcJobSaveData(void) {
         break;
     case 3:
         if (D_011F3300->result <= 0) {
-            func_002241B0();
-        } else if (func_0022F200()) {
+            mcPortError();
+        } else if (mcExtDirData()) {
             mcBreakJob();
             mcCloseFile();
         } else {
@@ -1215,35 +1215,35 @@ void mcJobSaveData(void) {
         if (D_011F3300->result < 0) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
-            func_002241B0();
+            mcPortError();
         } else {
             if (D_011F3310.fd == -1) {
                 D_011F3310.fd = D_011F3300->result;
             }
-            func_0022E800(D_011F3300->job_port, D_011F3300->job_data / 15, D_011F3300->job_data % 15);
+            mcMakeDirData(D_011F3300->job_port, D_011F3300->job_data / 15, D_011F3300->job_data % 15);
             sceMcWrite(D_011F3310.fd, D_011F3300, 0x400);
         }
         break;
     case 5:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
         break;
     case 6:
         if (D_011F3300->result != 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcSetFileName(D_011F3300->job_data / 15, D_011F3300->job_data % 15);
-            mcOpenCreate(D_011F3300->fname);
+            mcOpenWO(D_011F3300->fname);
         }
         break;
     case 7:
         if (D_011F3300->result < 0) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.fd = D_011F3300->result;
             mcCodecAll();
@@ -1256,14 +1256,14 @@ void mcJobSaveData(void) {
         break;
     case 8:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
         break;
     case 9:
         if (D_011F3300->result != 0) {
-            func_002241B0();
+            mcPortError();
         } else if (D_011F3310.flag & 0x4000) {
             D_011F3300->job = 7;
             D_011F3300->job_step = 0;
@@ -1275,12 +1275,12 @@ void mcJobSaveData(void) {
             D_011F3310.p7 = D_011F3300->job_data % 15;
             D_011F3310.id = D_011F3300->dirid_new;
             if (MemShare_gp_data_buf == 0xFF) {
-                mcFinishJob();
+                mcNextJob();
             } else {
                 mcMakeSaveData();
-                mcCancelCheckJobs(D_011F3300->job_port);
-                mcRequestReadInfo(D_011F3300->job_port);
-                mcFinishJob();
+                mcSetGetInfo(D_011F3300->job_port);
+                mcCheckDir(D_011F3300->job_port);
+                mcNextJob();
             }
         }
         break;
@@ -1294,15 +1294,15 @@ void mcJobLoadData(void) {
         break;
     case 1:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcSetFileName(D_011F3300->job_data / 15, D_011F3300->job_data % 15);
-            mcOpenRead(D_011F3300->fname);
+            mcOpenRO(D_011F3300->fname);
         }
         break;
     case 2:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.fd = D_011F3300->result;
             {
@@ -1313,7 +1313,7 @@ void mcJobLoadData(void) {
         break;
     case 3:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcDecodeStart();
             mcCloseFile();
@@ -1322,14 +1322,14 @@ void mcJobLoadData(void) {
     case 4:
         mcCodecAll();
         if (D_011F3300->cd.step == -2 || D_011F3300->result != 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.flag |= 1;
             D_011F3310.slot = D_011F3300->job_port;
             D_011F3310.slot2 = D_011F3300->job_data / 15;
             D_011F3310.p7 = D_011F3300->job_data % 15;
             D_011F3310.id = D_011F3300->dirid[D_011F3300->job_port][D_011F3310.slot2];
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }
@@ -1340,11 +1340,11 @@ void mcJobSaveSystemData(void) {
     case 0:
         if (D_011F3300->portstatus[D_011F3310.slot] >= 4) {
             D_011F3310.flag &= ~0x8000;
-            mcFinishJob();
+            mcNextJob();
         } else {
             mcSetDirName(D_011F3310.slot2);
             mcJoinDirName(D_011F3310.slot2);
-            mcOpenReadWrite(D_011F3300->fname);
+            mcOpenRW(D_011F3300->fname);
         }
         break;
     case 1:
@@ -1352,7 +1352,7 @@ void mcJobSaveSystemData(void) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
             D_011F3310.flag &= ~0x8000;
-            mcFinishJob();
+            mcNextJob();
         } else {
             D_011F3310.fd = D_011F3300->result;
             sceMcRead(D_011F3310.fd, D_011F3300, 0x400);
@@ -1360,8 +1360,8 @@ void mcJobSaveSystemData(void) {
         break;
     case 2:
         if (D_011F3300->result < 0) {
-            func_002241B0();
-        } else if (func_0022F200() || D_011F3300->dirdata.id != D_011F3310.id) {
+            mcPortError();
+        } else if (mcExtDirData() || D_011F3300->dirdata.id != D_011F3310.id) {
             mcCloseFile();
             mcBreakJob();
         } else {
@@ -1370,15 +1370,15 @@ void mcJobSaveSystemData(void) {
         break;
     case 3:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
-            mcMakeSaveImage();
+            mcMakeDirData3();
             sceMcWrite(D_011F3310.fd, D_011F3300, 0x400);
         }
         break;
     case 4:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
@@ -1395,7 +1395,7 @@ void mcJobSaveSystemData(void) {
             D_011F3310.flag |= 1;
             D_011F3310.id = D_011F3300->dirid_new;
         }
-        mcFinishJob();
+        mcNextJob();
         break;
     }
 }
@@ -1413,9 +1413,9 @@ void mcJobSaveExtraData(void) {
         break;
     case 1:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
-            mcMakeDirPath(D_011F3300->extra_name);
+            mcSetExtraDirName(D_011F3300->extra_name);
             strcat(D_011F3300->fname, (s8 *)"*");
             sceMcGetDir(port, 0, D_011F3300->fname, 0, 0x14, D_011F3300->dirtbl);
         }
@@ -1424,12 +1424,12 @@ void mcJobSaveExtraData(void) {
         if (D_011F3300->result >= 0) {
             dt = mcGetDt(D_00377718);
             if (dt == 0 || dt->FileSizeByte != 0x3C4) {
-                func_002241B0();
+                mcPortError();
                 break;
             }
             dt = mcGetDt(D_00377424);
             if (dt == 0 || dt->FileSizeByte != 0xD198) {
-                func_002241B0();
+                mcPortError();
                 break;
             }
             str1 = D_011F3300->fname;
@@ -1446,33 +1446,33 @@ void mcJobSaveExtraData(void) {
                 str1++;
             }
             if (mcGetDt(D_011F3300->fname) == 0) {
-                func_002241B0();
+                mcPortError();
             } else {
                 D_011F3300->job_step = 10;
             }
         } else if (D_011F3300->result != -4) {
-            func_002241B0();
+            mcPortError();
         } else if (D_011F3300->free[port] < (((D_011F3300->extra_size + 0x3FF) & ~0x3FF) / 1024) + 0x55 + ((D_011F3300->x2B2F0[port][0] & 1) ? V2001S(0, 0, 2) : V2001S(1, 1, 3))) {
-            func_00224140();
+            mcBreakJob2();
         } else {
-            mcMakeDirPath(D_011F3300->extra_name);
+            mcSetExtraDirName(D_011F3300->extra_name);
             sceMcMkdir(port, 0, D_011F3300->fname);
         }
         break;
     case 3:
         if (D_011F3300->result != 0 && D_011F3300->result != -4) {
-            func_002241B0();
+            mcPortError();
         } else {
-            mcMakeDirPath(D_011F3300->extra_name);
+            mcSetExtraDirName(D_011F3300->extra_name);
             strcat(D_011F3300->fname, D_00377718);
-            mcOpenCreate(D_011F3300->fname);
+            mcOpenWO(D_011F3300->fname);
         }
         break;
     case 4:
         if (D_011F3300->result < 0) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.fd = D_011F3300->result;
             D_00376F50[SAIGO(KR(V2001(0xEB, JP(0xE5, 0xDB)), 0xE5), 0xE5)] = 0x4F;
@@ -1482,25 +1482,25 @@ void mcJobSaveExtraData(void) {
         break;
     case 5:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
         break;
     case 6:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
-            mcMakeDirPath(D_011F3300->extra_name);
+            mcSetExtraDirName(D_011F3300->extra_name);
             strcat(D_011F3300->fname, D_00377054);
-            mcOpenCreate(D_011F3300->fname);
+            mcOpenWO(D_011F3300->fname);
         }
         break;
     case 7:
         if (D_011F3300->result < 0) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.fd = D_011F3300->result;
             sceMcWrite(D_011F3310.fd, D_0137AE80, 0x13EB8);
@@ -1508,26 +1508,26 @@ void mcJobSaveExtraData(void) {
         break;
     case 8:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
         break;
     case 9:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         D_011F3300->job_step++;
     case 10:
-        mcMakeFilePath(D_011F3300->extra_name);
-        mcOpenCreate(D_011F3300->fname);
+        mcSetExtraFileName(D_011F3300->extra_name);
+        mcOpenWO(D_011F3300->fname);
         break;
     case 11:
         if (D_011F3300->result < 0) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.fd = D_011F3300->result;
             sceMcWrite(D_011F3310.fd, (void *)D_011F3300->extra_adr, D_011F3300->extra_size);
@@ -1535,17 +1535,17 @@ void mcJobSaveExtraData(void) {
         break;
     case 12:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
         break;
     case 13:
         if (D_011F3300->result != 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.flag |= 0x1000;
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }
@@ -1554,22 +1554,22 @@ void mcJobSaveExtraData(void) {
 void mcJobLoadExtraData(void) {
     switch (D_011F3300->job_step++) {
     case 0:
-        mcMakeFilePath(D_011F3300->extra_name);
+        mcSetExtraFileName(D_011F3300->extra_name);
         sceMcGetDir(D_011F3300->job_port, 0, D_011F3300->fname, 0, 0x14, D_011F3300->dirtbl);
         break;
     case 1:
         if (D_011F3300->result != 1) {
-            func_00224140();
+            mcBreakJob2();
         } else {
             D_011F3300->extra_size = D_011F3300->dirtbl[0].FileSizeByte;
-            mcOpenRead(D_011F3300->fname);
+            mcOpenRO(D_011F3300->fname);
         }
         break;
     case 2:
         if (D_011F3300->result < 0) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
-            func_00224140();
+            mcBreakJob2();
         } else {
             D_011F3310.fd = D_011F3300->result;
             sceMcRead(D_011F3310.fd, (void *)D_011F3300->extra_adr, D_011F3300->extra_size);
@@ -1577,23 +1577,23 @@ void mcJobLoadExtraData(void) {
         break;
     case 3:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
         break;
     case 4:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.flag |= 0x1000;
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }
 }
 
-void func_0022F940(void) {
+void mcJobAutoLoad(void) {
     s8 port;
     s32 i;
     s32 found;
@@ -1623,7 +1623,7 @@ void func_0022F940(void) {
         break;
     case 1:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         if (D_011F3300->result > 0) {
@@ -1654,7 +1654,7 @@ void func_0022F940(void) {
             D_011F3300->filemax[port] = 0;
             D_011F3300->dirnum = -1;
             D_011F3300->x2B4DD[port] = 0;
-            mcFinishJob();
+            mcNextJob();
             break;
         }
         D_011F3300->files = D_011F3300->tmp_num;
@@ -1670,7 +1670,7 @@ void func_0022F940(void) {
         }
         mcMakeSlotPath(D_011F3300->dirnum);
         mcJoinSlotNumber(D_011F3300->dirnum);
-        mcOpenRead(D_011F3300->fname);
+        mcOpenRO(D_011F3300->fname);
         D_011F3300->job_step++;
         break;
     case 3:
@@ -1678,9 +1678,9 @@ void func_0022F940(void) {
             D_011F3310.fd = -1;
             D_011F3310.flag &= ~0x10000;
             if (D_011F3300->result == -4) {
-                mcJobError();
+                mcDirBroken();
             } else {
-                func_002241B0();
+                mcPortError();
             }
         } else {
             D_011F3310.fd = D_011F3300->result;
@@ -1690,11 +1690,11 @@ void func_0022F940(void) {
         break;
     case 4:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
-            if (func_00230700()) {
-                mcJobError();
+            if (mcCheckSystemData()) {
+                mcDirBroken();
             } else {
                 D_011F3300->job_step++;
             }
@@ -1702,7 +1702,7 @@ void func_0022F940(void) {
         break;
     case 5:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcMakeSlotPath(D_011F3300->dirnum);
             strcat(D_011F3300->fname, (s8 *)"*");
@@ -1712,7 +1712,7 @@ void func_0022F940(void) {
         break;
     case 6:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         D_011F3300->tbl_files = D_011F3300->result;
@@ -1726,19 +1726,19 @@ void func_0022F940(void) {
             if (name[0] == '.') {
                 continue;
             }
-            if (func_00224020(name, D_011F3300->fname)) {
+            if (cmpstr(name, D_011F3300->fname)) {
                 if (dt->FileSizeByte != 0x400) {
                     found = 0;
                     break;
                 }
                 found |= 1;
-            } else if (func_00224020(name, D_00377718)) {
+            } else if (cmpstr(name, D_00377718)) {
                 if (dt->FileSizeByte != 0x3C4) {
                     found = 0;
                     break;
                 }
                 found |= 2;
-            } else if (func_00224020(name, (s8 *)&D_00377054)) {
+            } else if (cmpstr(name, (s8 *)&D_00377054)) {
                 if (dt->FileSizeByte != 0x13EB8 && dt->FileSizeByte != 0xD198) {
                     found = 0;
                     break;
@@ -1764,7 +1764,7 @@ void func_0022F940(void) {
             }
         }
         if (found != 7) {
-            mcJobError();
+            mcDirBroken();
             break;
         }
         D_011F3300->dirid[port][D_011F3300->dirnum] = D_011F3300->dirdata.id;
@@ -1782,7 +1782,7 @@ void func_0022F940(void) {
             D_011F3300->job_step = 2;
         } else {
             D_011F3300->dirnum = -1;
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }

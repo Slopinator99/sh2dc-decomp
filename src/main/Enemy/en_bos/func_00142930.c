@@ -8,8 +8,8 @@
 
 s32 enBOSCheckDamage(EnLOCAL_DATA *);
 s32 enBOSCheckPlayerLastBullet(EnLOCAL_DATA *);
-void enBOSSetAnime(EnLOCAL_DATA *, s32);
-void enBOSCheckGrab(EnLOCAL_DATA *);
+void enBOSAnimeSet(EnLOCAL_DATA *, s32);
+void enBOSCheckNearPlayer(EnLOCAL_DATA *);
 void enKillAllInsect(EnLOCAL_DATA *);
 EnLOCAL_DATA *enemyGetFreeWork(s32);
 SubCharacter *enINSGetSubCharacter(EnLOCAL_DATA *);
@@ -23,7 +23,7 @@ s32 enBOSCanAttackPlayer(EnLOCAL_DATA *);
 s32 enBOSCheckFloor(EnLOCAL_DATA *);
 f32 enGetPlayerAngle(EnLOCAL_DATA *);
 void shSinCosV_Scale(f32 *, f32, f32);
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 f32 enCheckPlayerHitEyes(EnLOCAL_DATA *, f32 *);
 f32 enCalcDirection(f32 *, f32 *);
 f32 shAngleRegulate(f32);
@@ -54,7 +54,7 @@ void enBOSCtrlGenerate(EnLOCAL_DATA *p) {
     switch (p->slv) {
     case 0:
         if (p->anim != 8 && p->anim != 1) {
-            enBOSSetAnime(p, 1);
+            enBOSAnimeSet(p, 1);
         }
         enKillAllInsect(p);
         if ((ins = enemyGetFreeWork(0xF)) == 0) {
@@ -116,9 +116,9 @@ void enBOSCtrlGenerate(EnLOCAL_DATA *p) {
         break;
     }
     shSinCosV_Scale(w, enGetPlayerAngle(p), 550.0f);
-    vuAdd(v, enemyGetTargetPos(p), w);
+    vuAdd(v, enGetPlayerPos(p), w);
     if (enCheckPlayerHitEyes(p, v) >= 0.0f) {
-        vuSub(v, enemyGetTargetPos(p), w);
+        vuSub(v, enGetPlayerPos(p), w);
     }
     ang = shAngleRegulate(calcDirection(v, (f32 *)(ShVec4 *)&p->scp->pos) - p->path.angle);
     p->u.bos.rot_add = 0.006f * ang;
@@ -128,5 +128,5 @@ void enBOSCtrlGenerate(EnLOCAL_DATA *p) {
         p->u.bos.mode = 0;
         p->u.bos.insect_dp = 0;
     }
-    enBOSCheckGrab(p);
+    enBOSCheckNearPlayer(p);
 }

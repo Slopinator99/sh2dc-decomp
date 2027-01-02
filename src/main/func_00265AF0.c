@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* loadPoolInit: a name of ours, the original name is not known */
+/* _loadBgMem_InitLoad: the original name, found by its place between known functions and by its code */
 typedef struct {
     int id;              /* 0x00 */
     unsigned short sub;  /* 0x04 */
@@ -15,7 +15,7 @@ typedef struct {
     Unit *units2; /* 0x10 */
 } Pool;
 
-int loadPoolInit(Pool *p, int size, int count, Unit *u, Unit *u2, char *buf) {
+int _loadBgMem_InitLoad(Pool *p, int size, int count, Unit *u, Unit *u2, char *buf) {
     int i;
 
     if (p != 0) {

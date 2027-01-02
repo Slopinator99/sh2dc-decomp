@@ -12,9 +12,9 @@ s32 enGetNearCharacter(void *);
 f32 enMoveAngle(f32 *, f32);
 f32 enInitPath(f32, f32 *);
 s32 enSetPath(void *, f32 *, f32 *);
-int enONICheckDamageResult(void *);
+int enONISetDamage(void *);
 s32 enONICanSeeCharacter(void *, void *);
-s32 enONISetAnime(void *, s32);
+s32 enONIAnimeSet(void *, s32);
 void enONIGetWalkSpeed(void *);
 float enONIGetRotSpeed(void);
 void enONICtrlBerserk(EnLOCAL_DATA *arg0) {
@@ -24,7 +24,7 @@ void enONICtrlBerserk(EnLOCAL_DATA *arg0) {
     s8 *temp_v0;
 
     if (enCheckDamage(arg0) != 0) {
-        if (enONICheckDamageResult(arg0) == 0) {
+        if (enONISetDamage(arg0) == 0) {
             if (enCheckSpray(arg0) != 0) {
                 arg0->mlv = 9;
                 arg0->slv = 0;
@@ -35,7 +35,7 @@ void enONICtrlBerserk(EnLOCAL_DATA *arg0) {
     } else {
 block_4:
         if (arg0->slv == 0) {
-            enONISetAnime(arg0, 1);
+            enONIAnimeSet(arg0, 1);
             enInitPath(arg0->scp->rot.y, (f32 *)&arg0->path.angle);
             arg0->slv += 1;
         }

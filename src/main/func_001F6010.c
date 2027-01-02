@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* optionControlStep: a name of ours, the original name is not known */
+/* config_main: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 typedef struct { s32 k[24]; } S60; typedef struct {
@@ -8,7 +8,7 @@ typedef struct { s32 k[24]; } S60; typedef struct {
 #endif
  u8 xB0, xB1; s16 xB2, xB4, xB6, xB8; u8 xBA, xBB; u8 q[0x10]; u8 xCC, xCD, xCE, xCF; S60 xD0; } Opt; extern Opt D_011C17A0;
 extern S60 D_01180070; extern u8 D_01236268; extern s8 D_011C1770[], D_011C1788, D_011C1790, D_011C1798; extern u16 D_011C1E80[];
-s32 shPadGetTrigger(s32, u64); s32 shPadGetRepeat(s32, u64); s32 SeCall(s32, f32, s32); void fade_in(void); void shPadApplyAssign(void); void mcSetSystemDataValid(void); s32 fade_out(s32); s32 ScreenEffectFadeCheck(void); s32 sprintf(char *, char *, ...); u16 *dicSetStr(char *); void fontSetMes(s32, u16 *); void KeyConfigPitureStart(void); void optionDrawButton(s32, s32, s32); void fontSetColorDirect(s32, s32, s32, s32); void fontPrintStrNum(u16 *, u16, s32, s32); void fontAllCenter2On(void); void fontAllCenter2Off(void); void optionPrintNumGray(s32, u16 *, s32, s32, s32); void optionPrintNumYellow(s32, u16 *, s32, s32, s32); void print_config(s32, s32 *, s32); void optionKeyTypeB(void); void optionKeyTypeA(void); void optionKeyTypeC(void); void optionKeyTypeD(void); void optionKeyTypeE(void); void optionKeyRestore(void); s32 key_check(void); void optionKeySwapBits(s32 *, s32 *, s32); void func_001F5C70(s32, s32 *);
+s32 shPadGetTrigger(s32, u64); s32 shPadGetRepeat(s32, u64); s32 SeCall(s32, f32, s32); void fade_in(void); void shPadApplyAssign(void); void mcSetSystemDataValid(void); s32 fade_out(s32); s32 ScreenEffectFadeCheck(void); s32 sprintf(char *, char *, ...); u16 *dicSetStr(char *); void fontSetMes(s32, u16 *); void KeyConfigPitureStart(void); void optionDrawButton(s32, s32, s32); void fontSetColorDirect(s32, s32, s32, s32); void fontPrintStrNum(u16 *, u16, s32, s32); void fontAllCenter2On(void); void fontAllCenter2Off(void); void optionPrintNumGray(s32, u16 *, s32, s32, s32); void optionPrintNumYellow(s32, u16 *, s32, s32, s32); void print_config(s32, s32 *, s32); void optionKeyTypeB(void); void optionKeyTypeA(void); void optionKeyTypeC(void); void optionKeyTypeD(void); void optionKeyTypeE(void); void optionKeyRestore(void); s32 key_check(void); void key_conf(s32 *, s32 *, s32); void key_conf_check(s32, s32 *);
 #define G D_011C17A0
 #define TRIG(m) shPadGetTrigger(0, m)
 #define T10 TRIG(0x10000000000000LL)
@@ -31,7 +31,7 @@ s32 shPadGetTrigger(s32, u64); s32 shPadGetRepeat(s32, u64); s32 SeCall(s32, f32
 #define CNT for (i = 0, cnt = 0; i < 32; i++) if ((m >> i) & 1) cnt++;
 #define FIN if (P && old == m) SE(0x2713) else if (P) SE(0x2712)
 #define SAVEK D_01180070 = G.xD0; K(0x28) = K(0x24); shPadApplyAssign();
-void optionControlStep(void) { s32 i; s32 old; s32 m; s32 cnt; char buf[4]; if (G.xBA == 0) fade_in();
+void config_main(void) { s32 i; s32 old; s32 m; s32 cnt; char buf[4]; if (G.xBA == 0) fade_in();
 if (TRIG(4) && !TRIG(0x1000) && !TRIG(0x2000) && !TRIG(0x4000) && !TRIG(0x8000) && !T20 && !T10 && D_011C1788 == 0 && D_011C1790 == 0) { G.xBA = 1; G.xCD = 0; G.xBA = 1; SAVEK SE(0x2712) }
 if (G.xCC != 0 && (L || R)) { G.xCD ^= 1; SE(0x2710) }
 if (G.xCC != 0 && G.xCD == 1 && T10 && !T20) { G.xD0 = D_01180070; G.xCC = 0; G.xCD = 0; SE(0x2713) } else if (G.xCC != 0 && G.xCD == 0 && T10 && !T20) { G.xCC = 0; G.xCD = 0; G.xBA = 1; US(D_011C1790 = 0; D_011C1798 = 0;, ) SAVEK mcSetSystemDataValid(); SE(0x2712) }
@@ -58,20 +58,20 @@ if (D_011C1798 == 0xF && D_011C1788 != 0) { PR(0x5C, 0x152, 0x1A7) fontAllCenter
 fontAllCenter2Off();
 for (m = 0; m < US(16, 14); m++) { cnt = US(0x15E, 0x172); for (i = 0; i < 20; i++) { if (m == 0 && (O(0) & (1 << i))) print_config(i, &cnt, m); if (m == 1 && (O(4) & (1 << i))) print_config(i, &cnt, m); if (m == 2 && (O(8) & (1 << i))) print_config(i, &cnt, m); if (m == 3 && (O(64) & (1 << i))) print_config(i, &cnt, m); if (m == 4 && (O(28) & (1 << i))) print_config(i, &cnt, m); if (m == 5 && (O(32) & (1 << i))) print_config(i, &cnt, m); if (m == 6 && (O(36) & (1 << i))) print_config(i, &cnt, m); if (m == 7 && (O(44) & (1 << i))) print_config(i, &cnt, m); if (m == 8 && (O(56) & (1 << i))) print_config(i, &cnt, m); if (m == 9 && (O(52) & (1 << i))) print_config(i, &cnt, m); if (m == 10 && (O(48) & (1 << i))) print_config(i, &cnt, m); if (m == 11 && (O(60) & (1 << i))) print_config(i, &cnt, m); if (m == 12 && (O(68) & (1 << i))) print_config(i, &cnt, m); if (m == 13 && (O(72) & (1 << i))) print_config(i, &cnt, m); D_011C1770[i] = m; } }
 if (D_011C1788 == 0 && B4) { if (D_011C1790 != 0) SE(0x2712) switch (D_011C1790) { case 1: G.xD0 = D_01180070; break; case 2: JPS(optionKeyTypeB, optionKeyTypeA)(); break; case 3: JPS(optionKeyTypeA, optionKeyTypeB)(); break; case 4: optionKeyTypeC(); break; case 5: optionKeyTypeD(); break; case 6: optionKeyTypeE(); break; case 7: optionKeyRestore(); break; case 8: O(0x4C) ^= 1; break; case 9: O(0x50) ^= 1; break; } }
-if (D_011C1788 != 0) switch (D_011C1798) { case 0: IN1(0) CNT if (cnt > 5) SE(0x2713) else { optionKeySwapBits(&m, &O(4), 1); if (m) O(0) = m; FIN } break;
-case 1: IN1(4) CNT if (cnt > 5) SE(0x2713) else { optionKeySwapBits(&m, &O(0), 1); if (m) O(4) = m; FIN } break;
+if (D_011C1788 != 0) switch (D_011C1798) { case 0: IN1(0) CNT if (cnt > 5) SE(0x2713) else { key_conf(&m, &O(4), 1); if (m) O(0) = m; FIN } break;
+case 1: IN1(4) CNT if (cnt > 5) SE(0x2713) else { key_conf(&m, &O(0), 1); if (m) O(4) = m; FIN } break;
 case 2: IN2(8) CNT if (cnt > 5) SE(0x2713) else { O(8) = m; FIN } break;
-case 3: IN1(0x40) if (m & 0xFF003) SE(0x2713) else { func_001F5C70(3, &m); if (m) O(0x40) = m; FIN } break;
-case 4: IN1(28) if (m & 0xF00C) SE(0x2713) else { CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(4, &m); if (m) O(28) = m; FIN } } break;
-case 5: IN1(32) if (m & 0xF00C) SE(0x2713) else { CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(5, &m); if (m) O(32) = m; FIN } } break;
-case 6: IN1(36) CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(6, &m); if (m) O(36) = m; FIN } break;
-case 7: IN2(44) CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(7, &m); O(44) = m; FIN } break;
-case 8: IN2(56) CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(8, &m); O(56) = m; FIN } break;
-case 9: IN1(52) CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(9, &m); if (m) O(52) = m; FIN } break;
-case 10: IN2(48) CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(10, &m); O(48) = m; FIN } break;
-case 11: IN1(60) CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(11, &m); if (m) O(60) = m; FIN } break;
-case 12: IN2(68) CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(12, &m); O(68) = m; FIN } break;
-case 13: IN2(72) CNT if (cnt > 5) SE(0x2713) else { func_001F5C70(13, &m); O(72) = m; FIN } break;
+case 3: IN1(0x40) if (m & 0xFF003) SE(0x2713) else { key_conf_check(3, &m); if (m) O(0x40) = m; FIN } break;
+case 4: IN1(28) if (m & 0xF00C) SE(0x2713) else { CNT if (cnt > 5) SE(0x2713) else { key_conf_check(4, &m); if (m) O(28) = m; FIN } } break;
+case 5: IN1(32) if (m & 0xF00C) SE(0x2713) else { CNT if (cnt > 5) SE(0x2713) else { key_conf_check(5, &m); if (m) O(32) = m; FIN } } break;
+case 6: IN1(36) CNT if (cnt > 5) SE(0x2713) else { key_conf_check(6, &m); if (m) O(36) = m; FIN } break;
+case 7: IN2(44) CNT if (cnt > 5) SE(0x2713) else { key_conf_check(7, &m); O(44) = m; FIN } break;
+case 8: IN2(56) CNT if (cnt > 5) SE(0x2713) else { key_conf_check(8, &m); O(56) = m; FIN } break;
+case 9: IN1(52) CNT if (cnt > 5) SE(0x2713) else { key_conf_check(9, &m); if (m) O(52) = m; FIN } break;
+case 10: IN2(48) CNT if (cnt > 5) SE(0x2713) else { key_conf_check(10, &m); O(48) = m; FIN } break;
+case 11: IN1(60) CNT if (cnt > 5) SE(0x2713) else { key_conf_check(11, &m); if (m) O(60) = m; FIN } break;
+case 12: IN2(68) CNT if (cnt > 5) SE(0x2713) else { key_conf_check(12, &m); O(68) = m; FIN } break;
+case 13: IN2(72) CNT if (cnt > 5) SE(0x2713) else { key_conf_check(13, &m); O(72) = m; FIN } break;
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
 case 14: if (D_011C1788 != 0 && B4) { O(76) ^= 1; SE(0x2712) } break;
 case 15: if (D_011C1788 != 0 && B4) { O(80) ^= 1; SE(0x2712) } break;

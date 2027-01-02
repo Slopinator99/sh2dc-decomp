@@ -9,7 +9,7 @@ void FcRead();
 s32 charaDataRead();
 void fsSync();
 s32 charaDataGetJamesAnime();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void shCharacterPlayerModelToDrama();
 void CharaAdminPlayableDisplay();
 void sh2gfw_Set_FilterBlur();
@@ -39,7 +39,7 @@ s32 func_01F25AE0(void) {
         *(s32 *)0x01F279D0 = charaDataRead(&D_3D33E8, 0x200);
         fsSync(0, -1);
         *(s32 *)0x01F279D0 = charaDataGetJamesAnime(PL, *(s32 *)0x01F279D0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         shCharacterPlayerModelToDrama();
         CharaAdminPlayableDisplay(0xF);
         *(volatile s32 *)0x01144FB0 = 0;
@@ -57,7 +57,7 @@ s32 func_01F25AE0(void) {
         *(volatile u32 *)0x011377C8 |= 0x400000;
         sh2gfw_Reset_FilterCommand();
         *(s32 *)0x01F279D0 = charaDataGetJamesAnime(PL, *(s32 *)0x01F279D0);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         src = &D_01F27860;
         pq = &q;

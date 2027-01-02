@@ -3,7 +3,7 @@
 #include "version.h"
 
 typedef int u128 __attribute__((mode(TI)));
-extern s16 D_01180A74; extern s8 D_01180A87; s32 itemApproachF(f32, f32, f32, f32); f64 sin(f64); f64 cos(f64);
+extern s16 D_01180A74; extern s8 D_01180A87; s32 move_near(f32, f32, f32, f32); f64 sin(f64); f64 cos(f64);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
 /* n0_ is filler, not game code: mwcc orders the constant arguments of a call below by a byte it never initialises,
    so the order depends on what was compiled earlier in the file, which is not in this unit. Unused inline functions emit no
@@ -14,12 +14,12 @@ static inline void n0_(int a) { a++; h_(p_[14], a - 230, -1); q_[23] = q_[21] * 
 void item_position(f32 *f0, f32 *f1, s32 count, f32 *r) {
     f32 d;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
-    *r = itemApproachF(20.0f, 110.0f + D_01180A74, 1000.0f * *r, count * 1000);
+    *r = move_near(20.0f, 110.0f + D_01180A74, 1000.0f * *r, count * 1000);
 #else
     f32 s = 110.0f + D_01180A74;
     f32 t = 1000.0f * *r;
     f32 n = count * 1000;
-    *r = itemApproachF(20.0f, s, t, n);
+    *r = move_near(20.0f, s, t, n);
 #endif
     *r = *r / 1000.0f;
     d = count - *r;

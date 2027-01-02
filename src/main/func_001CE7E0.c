@@ -1,5 +1,5 @@
-/* titleGetLevelPosLeft: a name of ours, the original name is not known */
-void titleGetLevelPosLeft(short *a0, short *a1, int a2) {
+/* titleGetMenuEfctPosBattle: the original name, found by its place between known functions and by its code */
+void titleGetMenuEfctPosBattle(short *a0, short *a1, int a2) {
     switch (a2) {
     case 1:
         *a0 = -0x91;

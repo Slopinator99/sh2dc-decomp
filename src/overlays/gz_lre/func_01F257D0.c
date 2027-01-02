@@ -12,7 +12,7 @@ void CharaDataLoadDemo();
 s32 charaDataRead();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void ScreenEffectFadeStart(s32, f32);
 void shSdCall();
 s32 shSdStat();
@@ -56,7 +56,7 @@ s32 func_01F257D0(void) {
         *(s32 *)0x01F27F08 = charaDataRead(&D_3D17B0, 0x200);
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ScreenEffectFadeStart(3, 0.0f);
         shSdCall(0x3F4, 0, 0, 0);
         shSdCall(V2001(0xEABB, 0xEAB3), 0, 0, 0);
@@ -75,7 +75,7 @@ s32 func_01F257D0(void) {
         break;
     case 0xD:
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         shCharacter_Manage_Delete(0, 0x103, 0);
         PP[8] = 20071.9746f;

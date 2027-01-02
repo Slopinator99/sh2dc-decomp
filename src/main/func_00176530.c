@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* packetBeginTag: a name of ours, the original name is not known */
+/* spkStartEnvLoadImage: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
 extern s32 D_0064D808;
@@ -12,7 +12,7 @@ typedef struct {
     /* 0x02 */ s16 id;
     /* 0x04 */ s32 addr;
 } PacketTag;
-void packetBeginTag(s32 arg0) {
+void spkStartEnvLoadImage(s32 arg0) {
     PacketTag *temp_a0;
 
     temp_a0 = (void *)(D_0064D808 + ((arg0 & 0xFFFF) * 0x10));

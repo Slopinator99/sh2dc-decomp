@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* charaDrawAll: a name of ours, the original name is not known */
+/* sh2gfw_Exec_Character_Draw: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -12,8 +12,8 @@ static inline s32 r2(s32 k) { if (k >= 0x200 && k <= 0x2FF) return 1; return 0; 
 static inline s32 r3(s32 k) { if (k >= 0x400 && k <= 0x5FF) return 1; V2001(if ((u32)(k - 0x809) <= 1 || (u32)(k - 0x829) <= 1) return 1;, ) return 0; }
 static inline s32 r5(s32 k) { if (k >= 0x800 && k <= 0x808) return 1; if (k >= 0x820 && k <= 0x828) return 1; return 0; }
 void sh2gfw_Character_DrawOne(SubCharacter *, T *, s32); void sh2gfw_Draw_Character_Pre(void); void ModelDrawPost(void); void emptyStub13D5(s32, s32);
-V2001(, s32 shadowLightFindForChara(); void sh2shd_Draw_ShadowChar(); s32 DramaDemoNumber();)
-void charaDrawAll(s32 a, s32 b) {
+V2001(, s32 sh2gfw_Get_ShadowLight(); void sh2shd_Draw_ShadowChar(); s32 DramaDemoNumber();)
+void sh2gfw_Exec_Character_Draw(s32 a, s32 b) {
     s32 i;
     SubCharacter *s;
     V2001(, s32 n;)
@@ -31,7 +31,7 @@ void charaDrawAll(s32 a, s32 b) {
                         if (D_0064FE30[i].u1C) {
 #ifdef VERSION_2001
                             f32 u[4], v[4], w[4];
-                            n = shadowLightFindForChara(0, u, v, w, s);
+                            n = sh2gfw_Get_ShadowLight(0, u, v, w, s);
                             if (n >= 0 || DramaDemoNumber() == 0x12) {
                                 sh2shd_Draw_ShadowChar(s, D_0064FE30[i].u1C, (u16)s->kind, *(u16 *)(s8 *)&s->id, (s16)n, u, v, w);
                             }

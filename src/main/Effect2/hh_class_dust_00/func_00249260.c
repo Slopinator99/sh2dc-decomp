@@ -20,7 +20,7 @@ void sceVu0MulMatrix(void *, void *, void *);
 void effectGetWorldScreenMatrixA(void *);
 void effectGetCameraDir(void *);
 void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(void *, void *, void *, void *);
-s32 effectIsFlashlightOn(void);
+s32 HH_ClassWrapper_SpotLight_Enable_Check(void);
 f32 HH_ClassWrapper_SpotLight_ColorRatio_Calculator(void *, void *, void *, f32, f32);
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 void sceVu0CopyVector(void *, void *);
@@ -69,7 +69,7 @@ u32 Dust00_Object_Draw(HH_Object_Dust_00 *pThis, u8 *pElement, f32 *Current_Posi
     f32 color_scale = 0.0f;
     effectGetCameraDir(view_dir);
     HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(pos, dir, light_color, parameter);
-    if (effectIsFlashlightOn()) {
+    if (HH_ClassWrapper_SpotLight_Enable_Check()) {
         color_scale = HH_ClassWrapper_SpotLight_ColorRatio_Calculator(pos, dir, lwm[3], parameter[0], parameter[2]);
         color_scale = HH_ClassWrapper_Float_Clamp(color_scale, 0.0f, 1.0f);
     }

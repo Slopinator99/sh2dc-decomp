@@ -1,2 +1,2 @@
-/* dbSwitchStub21E290: a name of ours, the original name is not known */
-void dbSwitchStub21E290(void) {}
+/* printR_test: the original name, found by its place between known functions and by its code */
+void printR_test(void) {}

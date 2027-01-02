@@ -8,7 +8,7 @@
 typedef int u128 __attribute__((mode(TI)));
 
 
-s32 enCheckDamage(EnLOCAL_DATA *); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); f32 shRandF(void); f32 enNSEGetAttackRate(void); s32 enNSEUpdateSight(EnLOCAL_DATA *); s32 enGetMode(void); void enNSESetAnimeForce(EnLOCAL_DATA *, s32); void enNSESetAnime(EnLOCAL_DATA *, s32); void enNSEGetAttackSpeed(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); void enNSESoundAttackVoice(EnLOCAL_DATA *); void enAttackCheck(EnLOCAL_DATA *, u8); f32 enNSEGetRotSpeed(void); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enNSEAutoRecovery(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); f32 shRandF(void); f32 enNSEGetAttackProbability(void); s32 enNSECanSeePlayer(EnLOCAL_DATA *); s32 enGetMode(void); void enNSEAnimeReset(EnLOCAL_DATA *, s32); void enNSEAnimeSet(EnLOCAL_DATA *, s32); void enNSEGetAttackSpeed(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); void enNSESoundAttackVoice(EnLOCAL_DATA *); void enAttackCheck(EnLOCAL_DATA *, u8); f32 enNSEGetRotSpeed(void); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enNSEAutoRecovery(EnLOCAL_DATA *);
 static inline f32 chance(s32 n) {
     f32 k = 0.2f;
     return k + k * n;
@@ -25,14 +25,14 @@ void enNSECtrlAttack(EnLOCAL_DATA *dp) {
     }
     switch (dp->slv) {
     case 0:
-        if (shRandF() < enNSEGetAttackRate()) {
-            if (enNSEUpdateSight(dp) == 4 && (k = 0.2f, shRandF() < k + k * enGetMode())) {
-                enNSESetAnimeForce(dp, 4);
+        if (shRandF() < enNSEGetAttackProbability()) {
+            if (enNSECanSeePlayer(dp) == 4 && (k = 0.2f, shRandF() < k + k * enGetMode())) {
+                enNSEAnimeReset(dp, 4);
             } else {
-                enNSESetAnimeForce(dp, 3);
+                enNSEAnimeReset(dp, 3);
             }
         } else {
-            enNSESetAnime(dp, 2);
+            enNSEAnimeSet(dp, 2);
             dp->slv = 2;
             break;
         }
@@ -54,7 +54,7 @@ void enNSECtrlAttack(EnLOCAL_DATA *dp) {
             enMoveAngleToPlayer(dp, enNSEGetRotSpeed());
         }
         if (dp->anim_n == -1) {
-            if (enNSEUpdateSight(dp) >= 3) {
+            if (enNSECanSeePlayer(dp) >= 3) {
                 dp->slv = 0;
             } else {
                 dp->mlv = 2;
@@ -66,7 +66,7 @@ void enNSECtrlAttack(EnLOCAL_DATA *dp) {
         break;
     case 2:
         if (dp->anim_n == -1) {
-            if (enNSEUpdateSight(dp) >= 3) {
+            if (enNSECanSeePlayer(dp) >= 3) {
                 dp->slv = 0;
             } else {
                 dp->mlv = 2;

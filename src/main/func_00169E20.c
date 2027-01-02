@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
-/* enSCUGetCrawlSpeed: a name of ours, the original name is not known */
+/* enSCUGetCrawlSpeed: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"

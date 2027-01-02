@@ -2,11 +2,11 @@
 extern int dt;
 extern int D_003FF800;
 void player_flg_on();
-void playerStateClear();
+void PlayerStatusClear();
 
 void upper_wall_f(void) {
     if (dt & 2) {
         player_flg_on(&D_003FF800, 1);
-        playerStateClear();
+        PlayerStatusClear();
     }
 }

@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
-/* titleLevelToSprite: a name of ours, the original name is not known */
+/* titleGetCursorFromBattleLevel: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
-s32 titleLevelToSprite(s32 arg0) {
+s32 titleGetCursorFromBattleLevel(s32 arg0) {
     s32 r = 2;
 
     switch (arg0 & 0xFF) {

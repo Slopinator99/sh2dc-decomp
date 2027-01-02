@@ -4,8 +4,8 @@ typedef struct S {
     int w1C;
 } S;
 
-S *lightGetWork(void);
+S *LightPointer(void);
 
 void sh_Set_DrawEnvLightData(int a0, int a1) {
-    lightGetWork()->w1C = a1;
+    LightPointer()->w1C = a1;
 }

@@ -16,24 +16,24 @@ extern char D_0037703D;
 extern IconSys D_00376F50;
 void mcSetDirName(int port);             /* mcSetDirName */
 void strcat(char *d, char *s);
-void mcOpenCreate(char *path);
-void func_002241B0(void);
+void mcOpenWO(char *path);
+void mcPortError(void);
 void sceMcWrite(int fd, void *buf, int size);
 void mcCloseFile(void);
-void mcFinishJob(void);
+void mcNextJob(void);
 
 void mcJobSaveIconSys(void) {
     switch (D_011F3300->job_step++) {
     case 0:
         mcSetDirName(D_011F3300->job_dir);
         strcat((char *)D_011F3300->fname, D_00377718);
-        mcOpenCreate((char *)D_011F3300->fname);
+        mcOpenWO((char *)D_011F3300->fname);
         break;
     case 1:
         if (D_011F3300->result < 0) {
             D_011F3310.fd = -1;
             D_011F3310.status &= ~0x10000;
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.fd = D_011F3300->result;
             if (D_011F3310.status & 0x4000) {
@@ -49,19 +49,19 @@ void mcJobSaveIconSys(void) {
         break;
     case 2:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
         break;
     case 3:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else if (D_011F3310.status & 0x4000) {
             D_011F3300->job = 8;
             D_011F3300->job_step = 0;
         } else {
-            mcFinishJob();
+            mcNextJob();
         }
         break;
     }

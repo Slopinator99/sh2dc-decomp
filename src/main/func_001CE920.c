@@ -27,7 +27,7 @@ static int titleGetCursorSprite(int a0) {
 
 extern TitleColorSet D_00366B00[];
 extern s32 D_00366870[][8];
-void func_001CEA00(s32 a, s32 b) {
+void titleSetItemColor(s32 a, s32 b) {
     s32 i;
     for (i = 0; i < 4; i++) {
         if (b == 0) {
@@ -39,7 +39,7 @@ void func_001CEA00(s32 a, s32 b) {
 }
 extern s32 D_0117FD18[];
 extern s32 D_0117FD08;
-void func_001CEE40(void) {
+void titleUpdateMenuColors(void) {
     s32 n, i;
     for (n = 1; n < 10; n++) {
         if (D_0117FD18[n] != -1) {

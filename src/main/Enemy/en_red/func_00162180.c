@@ -6,7 +6,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 enGetMode(void); void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void shCharacterSetWeaponRED(SubCharacter *, s32); s32 enCalcTimer(s32); void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32); void enFlagSetMoved(EnLOCAL_DATA *); void enREDAnimeSet(EnLOCAL_DATA *, s32); s32 enCheckSleepIn(EnLOCAL_DATA *); void enSleepIn(EnLOCAL_DATA *);
+s32 enGetMode(void); void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void shCharacterSetWeaponRED(SubCharacter *, s32); s32 enCalcTimer(s32); void enSetHP(EnLOCAL_DATA *, f32, f32); void enFlagSetMoved(EnLOCAL_DATA *); void enREDAnimeSet(EnLOCAL_DATA *, s32); s32 enCheckSleepIn(EnLOCAL_DATA *); void enSleepIn(EnLOCAL_DATA *);
 void enREDInitData(EnLOCAL_DATA *dp) {
     f32 vit[5] = { 600.0f, 2400.0f, 4000.0f, 5000.0f, 7000.0f };
     f32 end[5] = { 200.0f, 700.0f, 1000.0f, 1200.0f, 1500.0f };
@@ -35,14 +35,14 @@ void enREDInitData(EnLOCAL_DATA *dp) {
     case 12:
         dp->kind2 = 4;
         dp->sslv = 0;
-        enemySetMoveTarget(dp, 1000000.0f, 1000000.0f);
+        enSetHP(dp, 1000000.0f, 1000000.0f);
         shCharacterSetWeaponRED(dp->scp, 0);
         enFlagSetMoved(dp);
         return;
     case 15:
         dp->kind2 = 4;
         dp->sslv = 1;
-        enemySetMoveTarget(dp, 1000000.0f, 1000000.0f);
+        enSetHP(dp, 1000000.0f, 1000000.0f);
         return;
     default:
         dp->mlv = 0;
@@ -55,7 +55,7 @@ void enREDInitData(EnLOCAL_DATA *dp) {
         break;
     }
     dp->kind2 = 1;
-    enemySetMoveTarget(dp, hp, ep);
+    enSetHP(dp, hp, ep);
     enREDAnimeSet(dp, 1);
     if (enCheckSleepIn(dp)) {
         enSleepIn(dp);

@@ -2,13 +2,13 @@
 #include "types.h"
 
 s32 sh2gfw_Exec_AnimeAndCollision();
-s32 charaDrawAll();
+s32 sh2gfw_Exec_Character_Draw();
 s32 sh2gfw_Exec_Character_Draw_ShadowOnly();
 s32 EFCTDoTask();
 s32 EFCTKickPacket();
 s32 drawMakeClearPacket();
 s32 sh2gfw_ShadowControl_Main();
-s32 noiseMakeTexture();
+s32 sh2gfw_test_MakeNoise();
 s32 sh2gfw_Get_NightOrDay();
 s32 Exec_PreDraw_OVfunc();
 s32 shadowIsSkipDemo();
@@ -25,7 +25,7 @@ void Draw_Character_And_Shadow(void) {
     Exec_PreDraw_OVfunc();
     if (shadowIsSkipDemo() != 0) {
         sh2gfw_Exec_AnimeAndCollision();
-        charaDrawAll(&D_00E82A20, 1);
+        sh2gfw_Exec_Character_Draw(&D_00E82A20, 1);
         drawMakeClearPacket();
         HH_Effect_Object_Texture_TransportPriority_Initialize();
         HH_Effect_Object_Texture_Send();
@@ -35,7 +35,7 @@ void Draw_Character_And_Shadow(void) {
         HH_Class_Object_Packet_Kick();
         EFCTKickPacket();
         HH_Effect_Object_Texture_Finish();
-        noiseMakeTexture();
+        sh2gfw_test_MakeNoise();
         sh2gfw_ShadowControl_Main();
         return;
     }
@@ -44,7 +44,7 @@ void Draw_Character_And_Shadow(void) {
     if (sh2gfw_Get_NightOrDay() != 0) {
         sh2gfw_ShadowControl_Main();
     }
-    charaDrawAll(&D_00E82A20, 0);
+    sh2gfw_Exec_Character_Draw(&D_00E82A20, 0);
     drawMakeClearPacket();
     HH_Effect_Object_Texture_TransportPriority_Initialize();
     HH_Effect_Object_Texture_Send();
@@ -54,5 +54,5 @@ void Draw_Character_And_Shadow(void) {
     HH_Class_Object_Packet_Kick();
     EFCTKickPacket();
     HH_Effect_Object_Texture_Finish();
-    noiseMakeTexture();
+    sh2gfw_test_MakeNoise();
 }

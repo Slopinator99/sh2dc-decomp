@@ -2,7 +2,7 @@
 /* playerShakeOffInput: a name of ours, the original name is not known */
 #include "types.h"
 
-s32 playerStickTriggered();
+s32 PlayerCheckKeyInputDash();
 s32 shPadGetTrigger(s32, u64);
 f32 shGetDT();
 extern f32 D_003FFC74;
@@ -42,16 +42,16 @@ void playerShakeOffInput(void) {
     if (shPadGetTrigger(0, 0x04000000ULL << 32) != 0) {
         var_f21 += temp_f20;
     }
-    if (playerStickTriggered(2) != 0) {
+    if (PlayerCheckKeyInputDash(2) != 0) {
         var_f21 += temp_f20;
     }
-    if (playerStickTriggered(4) != 0) {
+    if (PlayerCheckKeyInputDash(4) != 0) {
         var_f21 += temp_f20;
     }
-    if (playerStickTriggered(6) != 0) {
+    if (PlayerCheckKeyInputDash(6) != 0) {
         var_f21 += temp_f20;
     }
-    if (playerStickTriggered(8) != 0) {
+    if (PlayerCheckKeyInputDash(8) != 0) {
         var_f21 += temp_f20;
     }
     if (D_01236254 == 0) {

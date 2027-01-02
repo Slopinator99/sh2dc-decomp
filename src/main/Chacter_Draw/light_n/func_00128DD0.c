@@ -5,7 +5,7 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 type; s8 p4[0x3C]; f32 dir[4]; f32 vdir[4]; f32 col[4]; } L;
 typedef struct { s8 p0[0x790]; f32 nlm[2][4][4]; f32 vnlm[2][4][4]; f32 lcm[2][4][4]; } M;
 extern M D_00450C80; extern s32 D_00451400, D_00451404; extern f32 zero_fmatrix[4][4];
-void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]); L *lightGetWork(s32); void shadowLightAddRoom(L **, s32);
+void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]); L *LightPointer(s32); void sh2gfw_Store_ShadowParallelLight(L **, s32);
 void UpdateParallels(void) {
     L *tmp[12];
     s32 n;
@@ -26,14 +26,14 @@ void UpdateParallels(void) {
         sceVu0CopyMatrix(D_00450C80.lcm[i], zero_fmatrix);
     }
     for (i = 0; i < 12; i++) {
-        l = lightGetWork(i);
+        l = LightPointer(i);
         switch (l->type) {
         case 1:
             tmp[n++] = l;
             break;
         }
     }
-    shadowLightAddRoom(tmp, n);
+    sh2gfw_Store_ShadowParallelLight(tmp, n);
     mno = 0;
     ofs = 0;
     for (i = 0; i < n; i++) {

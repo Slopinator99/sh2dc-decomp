@@ -8,7 +8,7 @@ void evForceFlashlightOn();
 void FcRead();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 void fontClear();
 void CharaDataDeleteOne();
@@ -41,7 +41,7 @@ s32 func_01F25500(void) {
         FcRead(&D_3D16F0, b);
         CharaDataLoadDemo(&D_01F295C0, 0);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         PS[1] |= 0x8000;
         ST(0x16);
     case 0x16:
@@ -64,7 +64,7 @@ s32 func_01F25500(void) {
         shCharacterHumanDMARAnimeSetP(s, 0xD49);
         CharaAdminPlayableDisplay(0xF);
         PS[1] &= ~0x8000;
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterSetPosAfterDemo(PL, &D_01F29630, D_01F29640);
         shCharacterPlayerModelToPlayable();
         shCharacterMariaModelToPlayable();

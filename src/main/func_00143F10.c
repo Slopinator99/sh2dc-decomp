@@ -10,8 +10,8 @@ typedef int u128 __attribute__((mode(TI)));
 typedef struct En_ { s8 b0; s8 p1[0xF]; s32 x10; s8 p14[0xC]; SubCharacter *x20; s8 p24[0x78]; f32 f9C; s8 pA0[0x10]; s32 xB0; s8 pB4[0x5C]; } En;
 typedef struct { s32 x0[4], x10, x14, x18, x1C; } P8; typedef struct { f32 x0, z0, x1, z1; } Rc; typedef struct { SubCharacter *x0; s32 x4; f32 f8, fC; } Sq;
 typedef struct { En e[32]; P8 p[8]; Rc r[4]; Sq q[8]; s32 x23C0, x23C4, x23C8, x23CC; En *x23D0; s8 p23D4[0x4C]; s32 x2420, x2424, x2428, x242C; } Wk; extern Wk D_00588F10; extern s8 *D_003FF780; extern u32 D_011377FC, D_01137C60; extern u8 D_01137C86;
-void enSCUCtrlMain(En *); void enMKNCtrlMain(En *); void enTYUCtrlMain(En *); void enREDCtrlMain(En *); void enONICtrlMain(En *); void enNSECtrlMain(En *); void enIKECtrlMain(En *); void enPAPCtrlMain(En *); void enEDBCtrlMain(En *); void enARMCtrlMain222C20(En *); void enBOSCtrlMain(En *); void enNIKCtrlMain(En *); void enTY2CtrlMain16D880(En *); void enTY3CtrlMain16DE10(En *); void enINSCtrlMain(En *);
-void enemySetNoEntryColumns(void); s32 enCheckDarkOrBright(s8 *); s32 sh2gfw_Get_NightOrDay(void); s32 BgIsOut(s32); s32 enemyUpdatePlaceMode(void); void shPushRandSeed(s32); void shBattleGetResult(SubCharacter *); void enSetRadioVolume(En *); s32 shPopRandSeed(void); void enResetForbiddenArea(void); f32 shGetDT(void); void enSoundCall(s32, Vec4Xyzw *, f32);
+void enSCUCtrlMain(En *); void enMKNCtrlMain(En *); void enTYUCtrlMain(En *); void enREDCtrlMain(En *); void enONICtrlMain(En *); void enNSECtrlMain(En *); void enIKECtrlMain(En *); void enPAPCtrlMain(En *); void enEDBCtrlMain(En *); void enARMCtrlMain222C20(En *); void enBOSCtrlMain(En *); void enNIKCtrlMain(En *); void enTY2CtrlMain(En *); void enTY3CtrlMain16DE10(En *); void enINSCtrlMain(En *);
+void enRoomForbiddenArea(void); s32 enCheckDarkOrBright(s8 *); s32 sh2gfw_Get_NightOrDay(void); s32 BgIsOut(s32); s32 enemyUpdatePlaceMode(void); void shPushRandSeed(s32); void shBattleGetResult(SubCharacter *); void enSetRadioVolume(En *); s32 shPopRandSeed(void); void enResetForbiddenArea(void); f32 shGetDT(void); void enSoundCall(s32, Vec4Xyzw *, f32);
 static inline f32 dist(register Vec4Xyzw *a, register Vec4Xyzw *b) {
     register f32 r;
 
@@ -60,7 +60,7 @@ static inline s32 isC(void) {
 extern void *stage;
 #endif
 void enemyMain(void) {
-    void (*tbl[15])(En *) = {enSCUCtrlMain, enMKNCtrlMain, enTYUCtrlMain, enREDCtrlMain, enONICtrlMain, enNSECtrlMain, enIKECtrlMain, enPAPCtrlMain, enEDBCtrlMain, enARMCtrlMain222C20, enBOSCtrlMain, enNIKCtrlMain, enTY2CtrlMain16D880, enTY3CtrlMain16DE10, enINSCtrlMain};
+    void (*tbl[15])(En *) = {enSCUCtrlMain, enMKNCtrlMain, enTYUCtrlMain, enREDCtrlMain, enONICtrlMain, enNSECtrlMain, enIKECtrlMain, enPAPCtrlMain, enEDBCtrlMain, enARMCtrlMain222C20, enBOSCtrlMain, enNIKCtrlMain, enTY2CtrlMain, enTY3CtrlMain16DE10, enINSCtrlMain};
     f32 d[32];
     s32 id[32];
     s32 i;
@@ -107,7 +107,7 @@ void enemyMain(void) {
         d[k] = d[i];
         id[k] = i;
     }
-    enemySetNoEntryColumns();
+    enRoomForbiddenArea();
     r = D_00588F10.r;
     D_00588F10.x23CC &= ~1;
     for (i = 0; i < D_00588F10.x23C4; i++, r++) {

@@ -2,7 +2,7 @@
 #include "version.h"
 extern unsigned char D_0123626C;
 void color1();
-void fontSetColorTable();
+void fontSetColor();
 
 void resultSetTextColor(void) {
 #ifndef VERSION_2001
@@ -11,6 +11,6 @@ void resultSetTextColor(void) {
     } else
 #endif
 {
-        fontSetColorTable(4);
+        fontSetColor(4);
     }
 }

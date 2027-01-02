@@ -9,7 +9,7 @@ typedef int u128 __attribute__((mode(TI)));
 
 
 typedef struct { f32 x0, x4; } Hs; extern Hs D_0058B300;
-s32 enCheckDamage(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); f32 enGetPlayerDistance(EnLOCAL_DATA *); void enMKNAnimeReset(EnLOCAL_DATA *, s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); void shSinCosV_Scale(f32 *, f32, f32); f32 shGetDT(void); s32 enCheckFloor(f32 *); s32 enGetStage(void); void enSoundCall3D(s32, f32 *, f32); void enMKNAnimeSet(EnLOCAL_DATA *, s32); void enFlagSetRotFloor(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enFlagResetRotFloor(EnLOCAL_DATA *); void enFlagSetMoved(EnLOCAL_DATA *); void enAddHP(EnLOCAL_DATA *, f32); void enFlagSetNoDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); f32 enGetPlayerDistance(EnLOCAL_DATA *); void enMKNAnimeReset(EnLOCAL_DATA *, s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); f32 *enGetPlayerPos(EnLOCAL_DATA *); void shSinCosV_Scale(f32 *, f32, f32); f32 shGetDT(void); s32 enCheckFloor(f32 *); s32 enGetStage(void); void enSoundCall3D(s32, f32 *, f32); void enMKNAnimeSet(EnLOCAL_DATA *, s32); void enFlagSetRotFloor(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enFlagResetRotFloor(EnLOCAL_DATA *); void enFlagSetMoved(EnLOCAL_DATA *); void enAddHP(EnLOCAL_DATA *, f32); void enFlagSetNoDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *);
 static inline f32 sq(register f32 x) {
     asm { sqrt.s x, x }
     return x;
@@ -61,14 +61,14 @@ void enMKNCtrlWaitJump(EnLOCAL_DATA *dp) {
         }
         break;
     case 1:
-        ppos = enemyGetTargetPos(dp);
+        ppos = enGetPlayerPos(dp);
         { SubCharacter *c = dp->scp; f32 v = 2000.0f; f32 *q = dp->vec; shSinCosV_Scale(q, c->rot.y, v); }
         d = dp->u.mkn.fall;
         dp->u.mkn.fall += 9800.0f * shGetDT();
         if (d < 0.0f) {
             dp->anim_s = 0;
             if (dp->u.mkn.fall >= 0.0f) {
-                d = enemyGetTargetPos(dp)[1] - dp->scp->pos.y;
+                d = enGetPlayerPos(dp)[1] - dp->scp->pos.y;
                 d = sq(0.25f + 2.0f * (30.0f * (30.0f * d)) / 9800.0f) - 1.0f;
                 dp->anim_s = ftoi(30720.0f / d);
             }

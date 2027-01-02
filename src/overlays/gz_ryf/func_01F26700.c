@@ -3,8 +3,8 @@
 #include "version.h"
 #include "vector_types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -50,7 +50,7 @@ s32 func_01F26700(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         FcRead(&D_3D2D30, gameGetReadBuffer());
         s = (FcGetFileSize(&D_3D2D30) + 0x7FF) & ~0x7FF;
         { s32 b = gameGetReadBuffer(); D_11444C0 = b + s; }
@@ -127,7 +127,7 @@ s32 func_01F26700(void) {
         ST(0xD);
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }

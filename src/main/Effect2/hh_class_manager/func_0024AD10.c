@@ -28,7 +28,7 @@ typedef struct {
     int queue;     /* 0x30 */
 } Mgr;
 
-int func_0024B0E0(int *q, Elem *e);
+int HHManager_QueueObject_deQueue(int *q, Elem *e);
 Object_Instance *Instance_Search_from_InstanceHandle(Mgr *m, u32 h);
 int FreeInstance_Stack_FreeCheck(int *a0);
 int FreeDataBlock_Stack_FreeCheck(char *a0);
@@ -43,7 +43,7 @@ int ImpactManager(Mgr *m) {
     int a;
     int b;
 
-    while (func_0024B0E0(&m->queue, &e)) {
+    while (HHManager_QueueObject_deQueue(&m->queue, &e)) {
         if (m->assoc[e.Class_Descriptor].Suppress != 0) {
             continue;
         }

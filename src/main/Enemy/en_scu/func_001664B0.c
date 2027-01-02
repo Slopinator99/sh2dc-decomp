@@ -19,19 +19,19 @@ static inline s32 ftoi(register f32 x) {
 }
 
 s32 enCheckDamage();
-void enSCUSetAnime(EnLOCAL_DATA *, s32);
+void enSCUAnimeSet(EnLOCAL_DATA *, s32);
 void enInitPath(f32 *, f32);
 s32 enGetMode(void);
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 void enSetCommunication(s32, s32, f32 *, s32, f32);
 void enSetPath(EnLOCAL_DATA *, f32 *, void *);
 f32 enGetPlayerDirection(EnLOCAL_DATA *);
 f32 enSCUGetRotSpeed(void);
 void enMoveAngle(f32 *, f32);
 f32 enCalcSpeedRate(f32 *, f32, f32 *);
-f32 enSCUGetMoveSpeed(EnLOCAL_DATA *);
+f32 enSCUGetWalkSpeed(EnLOCAL_DATA *);
 void enSCUAutoRecovery(EnLOCAL_DATA *);
-s32 enSCUUpdateSight(EnLOCAL_DATA *);
+s32 enSCUCanSeePlayer(EnLOCAL_DATA *);
 s32 enCommunicateTribe(s32, f32 *);
 void enSCUSoundLife(EnLOCAL_DATA *);
 
@@ -45,24 +45,24 @@ void enSCUCtrlChase(EnLOCAL_DATA *dp) {
         return;
     }
     if (dp->slv == 0) {
-        enSCUSetAnime(dp, 1);
+        enSCUAnimeSet(dp, 1);
         enInitPath(&dp->path.angle, dp->scp->rot.y);
         if (enGetMode() > 0) {
-            enSetCommunication(1, 1, enemyGetTargetPos(dp), 0x78, 4000.0f);
+            enSetCommunication(1, 1, enGetPlayerPos(dp), 0x78, 4000.0f);
         }
         dp->slv++;
     }
     if (dp->scp->en_first_status != 6) {
-        enSetPath(dp, enemyGetTargetPos(dp), (void *)&dp->scp->pos.x);
+        enSetPath(dp, enGetPlayerPos(dp), (void *)&dp->scp->pos.x);
     } else {
         dp->path.markangle = enGetPlayerDirection(dp);
     }
     enMoveAngle(&dp->path.angle, enSCUGetRotSpeed());
     dp->scp->rot.y = dp->path.angle;
-    target = enemyGetTargetPos(dp);
-    dp->anim_s = ftoi(4096.0f * enSCUGetMoveSpeed(dp) * enCalcSpeedRate(&dp->scp->pos.x, dp->scp->rot.y, target));
+    target = enGetPlayerPos(dp);
+    dp->anim_s = ftoi(4096.0f * enSCUGetWalkSpeed(dp) * enCalcSpeedRate(&dp->scp->pos.x, dp->scp->rot.y, target));
     enSCUAutoRecovery(dp);
-    see = enSCUUpdateSight(dp);
+    see = enSCUCanSeePlayer(dp);
     if (see == 3 && dp->anim_loop) {
         dp->mlv = 7;
         dp->slv = 0;

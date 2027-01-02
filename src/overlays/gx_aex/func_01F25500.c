@@ -7,7 +7,7 @@
 void FcRead();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void ScreenEffectFadeStart(s32, f32);
 void evForceFlashlightOn();
 void EvSubMovieReady();
@@ -34,7 +34,7 @@ s32 func_01F25500(void) {
         FcRead(&D_3D1408, b);
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ScreenEffectFadeStart(3, 0.0f);
         evForceFlashlightOn();
         ST(0x28);
@@ -66,7 +66,7 @@ s32 func_01F25500(void) {
     case 0xD:
         shCharacter_Manage_Delete(0, 0x103, 0);
         shCharacter_Manage_Delete(0, 0x108, 0);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

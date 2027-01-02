@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
-/* cameraUpdateDeadTimers: a name of ours, the original name is not known */
+/* vcSetAllNpcDeadTimer: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "sub_character.h"
 
 SubCharacter *shCameraGetNearTarget(s32, s32);
 f32 shGetDT(void);
-void cameraUpdateDeadTimers(void)
+void vcSetAllNpcDeadTimer(void)
 {
   SubCharacter *e;
   s32 i;

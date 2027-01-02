@@ -9,7 +9,7 @@ void LoadBgEventDispose();
 void CharaDataBackInit();
 s32 CharaWorkCreate();
 void shCharacterHumanDMARAnimeSetP();
-void shSdBgmRequest();
+void SeBgmCall();
 extern s32 D_01F2DE70;
 extern s32 D_01F2DF10;
 
@@ -28,7 +28,7 @@ s32 func_01F26470(void) {
     pq->v = 0;
     shCharacterHumanDMARAnimeSetP(CharaWorkCreate(0x106, 0, &D_01F2DF10, pq, 0), 0xD4D);
     *(volatile s32 *)0x010F6B90 = 1;
-    shSdBgmRequest(0xD);
+    SeBgmCall(0xD);
     *(volatile u32 *)0x011377F0 |= 0x80;
     return 1;
 }

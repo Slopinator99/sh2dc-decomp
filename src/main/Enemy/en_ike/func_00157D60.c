@@ -5,7 +5,7 @@
 
 s32 enGetMode();
 s32 enCheckNoDamageHuman();
-s32 enemyGetTargetPos();
+s32 enGetPlayerPos();
 f32 enGetPlayerDistance();
 f32 enGetPlayerDirection();
 f32 enCalcAngleDifference(f32, f32);
@@ -22,7 +22,7 @@ s32 enIKECanSeePlayer2(EnLOCAL_DATA *arg0) {
     if (!(temp_f0 <= 2500.0f)) {
         return 0;
     }
-    if (!(enCheckPath(arg0, enemyGetTargetPos(arg0), (s8 *)((s8 *)arg0->scp + 0x20)) <= 0.0f) V2001(, && !(temp_f0 <= 500.0f)) && (temp_f0 < 1000.0f) && (enGetMode() >= 2) && (enCheckNoDamageHuman(arg0) == 0) && (enIKECheckOther2(arg0) == 0) && (enCalcAngleDifference(arg0->scp->rot.y, enGetPlayerDirection()) < 0.17453292f)) {
+    if (!(enCheckPath(arg0, enGetPlayerPos(arg0), (s8 *)((s8 *)arg0->scp + 0x20)) <= 0.0f) V2001(, && !(temp_f0 <= 500.0f)) && (temp_f0 < 1000.0f) && (enGetMode() >= 2) && (enCheckNoDamageHuman(arg0) == 0) && (enIKECheckOther2(arg0) == 0) && (enCalcAngleDifference(arg0->scp->rot.y, enGetPlayerDirection()) < 0.17453292f)) {
         return 3;
     }
     return 1;

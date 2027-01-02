@@ -4,7 +4,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-typedef struct { f32 cur, tgt, a, b; } Pt4; void enMoveAngle(f32 *, f32); f32 shGetDT(void); void enBOSSetAnime(EnLOCAL_DATA *, s32); f32 enBOSGetMoveSpeed(EnLOCAL_DATA *); void shSinCosV_Scale(f32 *, f32, f32); f32 enGetPlayerDirection(EnLOCAL_DATA *); f32 shSway1f(f32, f32); void enMoveExec(EnLOCAL_DATA *);
+typedef struct { f32 cur, tgt, a, b; } Pt4; void enMoveAngle(f32 *, f32); f32 shGetDT(void); void enBOSAnimeSet(EnLOCAL_DATA *, s32); f32 enBOSGetMoveSpeed(EnLOCAL_DATA *); void shSinCosV_Scale(f32 *, f32, f32); f32 enGetPlayerDirection(EnLOCAL_DATA *); f32 shSway1f(f32, f32); void enMoveExec(EnLOCAL_DATA *);
 void enBOSMoveExec(EnLOCAL_DATA *dp) {
     f32 d;
     Pt4 tpath;
@@ -28,7 +28,7 @@ void enBOSMoveExec(EnLOCAL_DATA *dp) {
             }
             mode = 1;
             if (dp->anim_n == -1) {
-                enBOSSetAnime(dp, mode);
+                enBOSAnimeSet(dp, mode);
             }
         } else {
             add = enBOSGetMoveSpeed(dp);

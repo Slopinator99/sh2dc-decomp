@@ -1,4 +1,4 @@
-/* enSCUSetAnimeForce: a name of ours, the original name is not known */
+/* enSCUAnimeReset: the original name, found by its place between known functions and by its code */
 #include "version.h"
 #include "enemy_work.h"
 #include "sh2_types.h"
@@ -7,7 +7,7 @@ extern EnANIME_DATA D_002D3E50[];
 void enAnimeSet(EnLOCAL_DATA *, int, int);
 void enSCUSetMoveCount(EnLOCAL_DATA *);
 
-void enSCUSetAnimeForce(EnLOCAL_DATA *dp, int anim) {
+void enSCUAnimeReset(EnLOCAL_DATA *dp, int anim) {
 #if !defined(VERSION_2001) || defined(VERSION_PAL)
     if (anim < 0) {
         return;

@@ -77,7 +77,7 @@ f32 DramaDemoFade(void);
 s32 DramaDemoNumber(void);
 void fontClear(void);
 void fontMessageNum(s32 *, u16);
-void drawSetLightPos(s32, f32 *, f32 *, f32, f32);
+void sh2gfw_Set_DemoPointLight(s32, f32 *, f32 *, f32, f32);
 void charaDramaAnimeExec(SubCharacter *);
 void *func_002984B8(void *, void *, u32);
 s32 fptosi(f32);
@@ -293,7 +293,7 @@ s32 DdsPlay(Demo *o) {
             }
             x = MIX(light[i].x40);
             y = MIX(light[i].x44);
-            drawSetLightPos(n, a, color, x, y);
+            sh2gfw_Set_DemoPointLight(n, a, color, x, y);
         }
         i++;
     }

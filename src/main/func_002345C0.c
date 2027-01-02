@@ -8,7 +8,7 @@ extern char D_PAL_003B96C8[];
 extern char D_003C8B48[];
 int sprintf(char *buf, const char *fmt, ...); /* sprintf */
 unsigned short *dicSetStr(char *s);            /* dicSetStr */
-void fontSetColorTable(int a);
+void fontSetColor(int a);
 void fontSetMes(int a, unsigned short *s);       /* fontSetMes */
 void mcPrintMessage(int x, int y, short z);
 
@@ -23,7 +23,7 @@ void mcPrintFreeSize(signed char slot) {
     if (n < 0) {
         n = 0;
     }
-    fontSetColorTable(0);
+    fontSetColor(0);
     sprintf(buf, V2001S("%s%d", "%s%d", D_PAL_003B96C8), D_01236266 ? "\\h" : D_003C8B48, n);
     fontSetMes(0, dicSetStr(buf));
     mcPrintMessage(0x48, 0x100, V2001S((D_01236266 ? 8 : 0) + 0x1B8, (D_01236266 ? 8 : 0) + 0x1B8, 0x1B8));

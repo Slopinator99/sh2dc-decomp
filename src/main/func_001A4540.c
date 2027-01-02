@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* cameraMakeMatrix: a name of ours, the original name is not known */
+/* vcMakeCamMatAndCamAngByBaseAngAndOfsAng: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -12,7 +12,7 @@ f32 shGetDT(void);
 extern f32 D_010F6DC0;
 extern int D_010F6E10;
 typedef struct { f32 x0; f32 x4; } Arg2;
-void cameraMakeMatrix(s8 *arg0, void *arg1, Arg2 *arg2, f32 *arg3, s8 *arg4) {
+void vcMakeCamMatAndCamAngByBaseAngAndOfsAng(s8 *arg0, void *arg1, Arg2 *arg2, f32 *arg3, s8 *arg4) {
     float sp60[16] __attribute__((aligned(16)));
     float spA0[16] __attribute__((aligned(16)));
     s8 *temp_v0;

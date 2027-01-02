@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 s32 enCheckDamage();
-void enIKESetAnime(EnLOCAL_DATA *, s32);
+void enIKEAnimeSet(EnLOCAL_DATA *, s32);
 void enInitPath(EnPATH_DATA *, f32);
 void enSetTimer(EnLOCAL_DATA *, s32);
 f32 enGetPlayerDirection(EnLOCAL_DATA *);
@@ -30,7 +30,7 @@ void enIKECtrlKick(EnLOCAL_DATA *dp) {
         return;
     }
     if (dp->slv == 0) {
-        enIKESetAnime(dp, 1);
+        enIKEAnimeSet(dp, 1);
         sc = dp->scp;
         enInitPath((EnPATH_DATA *)((s8 *)dp + 0x24), sc->rot.y);
         enSetTimer(dp, 0xB4);

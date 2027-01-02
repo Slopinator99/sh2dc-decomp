@@ -4,8 +4,8 @@
 #include "sh2_types.h"
 #include "vector_types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -36,7 +36,7 @@ extern volatile s32 D_10F6B90;
 extern s32 D_127AA80, D_3D2E80, D_01F26490, D_01F26460;
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 f32 shGetDT();
 void shQzero(PicDraw_Data *, s32);
@@ -58,7 +58,7 @@ s32 func_01F25500(void) {
         FcRead(&D_3D2E80, (s32 *)&D_127AA80);
         CharaDataLoadDemo(&D_01F26490, 0);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         D_10F6B90 = 0;
         D_1137700.i = 0;
         ST(0x16);
@@ -100,7 +100,7 @@ s32 func_01F25500(void) {
         shCharacter_Manage_Delete(0, 0x108, 0);
         shCharacter_Manage_Delete(0, 0x104, 0);
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         return 1;

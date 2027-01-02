@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
-/* dispSetDefEnv: a name of ours, the original name is not known */
+/* shGsSetDefTBuffDispEnv: the original name, found by its place between known functions and by its code */
 #include "types.h"
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u64 pmode, smode2; union { u64 d; struct { u32 lo; u32 dbx : 11; u32 dby : 11; u32 pad : 10; } b; } dispfb; s64 display; u64 bgcolor; } Dv;
 s16 *sceGsGetGParam(void); void wrapPrintf(void *);
-void dispSetDefEnv(Dv *p, s16 psm, s16 w, s16 h, s16 dx, s16 dy) {
+void shGsSetDefTBuffDispEnv(Dv *p, s16 psm, s16 w, s16 h, s16 dx, s16 dy) {
     if (w % 64) {
         wrapPrintf("sceGsSetDefDispEnv:The value of w is incorrect\n");
         return;

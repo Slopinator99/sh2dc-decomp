@@ -1,11 +1,11 @@
 /* CFLAGS: -O1,p */
-/* playerIsRunButton: a name of ours, the original name is not known */
+/* PlayerCheckKeyInputHold: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
 s32 shPadGetTrigger(s32, u64);
 extern u8 cursor_adr;
 
-s32 playerIsRunButton(s32 arg0, s32 arg1) {
+s32 PlayerCheckKeyInputHold(s32 arg0, s32 arg1) {
     s32 var_s0;
 
     var_s0 = arg0;

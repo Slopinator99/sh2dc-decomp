@@ -11,10 +11,10 @@ s32 enCheckSpray();
 s32 enCheckDeath();
 s32 enSetHitBack();
 void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32);
-s32 enemyCountKill();
+s32 enKillCountUp();
 s32 enIKECheckNearPlayer();
 s32 enIKEGetDamageMotion();
-s32 enIKESetAnime();
+s32 enIKEAnimeSet();
 
 void enIKECtrlDamage(EnLOCAL_DATA *dp) {
     SubCharacter *sc;
@@ -57,7 +57,7 @@ void enIKECtrlDamage(EnLOCAL_DATA *dp) {
             dp->slv = 0;
             return;
         }
-        enIKESetAnime(dp, enIKEGetDamageMotion(dp));
+        enIKEAnimeSet(dp, enIKEGetDamageMotion(dp));
         enSetHitBack(dp);
         dp->hb_s *= 0.5f;
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
@@ -88,7 +88,7 @@ void enIKECtrlDamage(EnLOCAL_DATA *dp) {
 #endif
         enSetNewSize(dp, a, b, c, d);
         if (enCheckDeath(dp) != 0) {
-            enemyCountKill(dp);
+            enKillCountUp(dp);
             dp->mlv = 0xA;
             dp->slv = 0;
         } else {

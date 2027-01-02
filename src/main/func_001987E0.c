@@ -1,4 +1,4 @@
-/* shSdTransferToSpu: a name of ours, the original name is not known */
+/* SeCallInit: the original name, found by its place between known functions and by its code */
 #include "version.h"
 
 extern int D_010F1680;
@@ -10,7 +10,7 @@ void shSdCall(int, int, int, int);
 int shSdStat(void);
 void SeForceWait(void);
 
-void shSdTransferToSpu(int sector, int arg1, char *path) {
+void SeCallInit(int sector, int arg1, char *path) {
     if (dbFlag(1) == 0) {
         verbose(2, "sh_sound.c:" V2001("185", "184") "> ==========1\n");
         verbose(2, "sh_sound.c:" V2001("187", "186") "> sector: %d\n", sector);

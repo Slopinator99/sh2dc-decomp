@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* playerLowerTired: a name of ours, the original name is not known */
+/* lower_tired: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 
@@ -15,7 +15,7 @@ extern s32 D_003FFC94;
 extern s32 D_003FFC98;
 extern s32 D_011C18B8;
 
-void playerLowerTired(s32 arg0) {
+void lower_tired(s32 arg0) {
     u16 *temp_s0;
 
     D_003FFC94 -= D_011C18B8;

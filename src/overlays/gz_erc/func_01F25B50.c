@@ -7,7 +7,7 @@ void FcRead();
 void CharaDataLoadDemo();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void ScreenEffectFadeStart(s32, f32);
 s32 DramaDemoMain();
 void CharaDataDeleteOne();
@@ -28,7 +28,7 @@ s32 func_01F25B50(void) {
         CharaDataLoadDemo(&D_01F279D0, 0);
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ScreenEffectFadeStart(3, 0.0f);
         ScreenEffectFadeStart(4, 3.5f);
         ST(0x16);

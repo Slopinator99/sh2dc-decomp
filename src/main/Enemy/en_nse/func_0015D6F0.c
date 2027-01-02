@@ -8,13 +8,13 @@
 typedef int u128 __attribute__((mode(TI)));
 
 
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enEDBCheckDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(EnLOCAL_DATA *); s32 enCheckPlayerCondition(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagSetCritical(EnLOCAL_DATA *); void enFlagResetCritical(EnLOCAL_DATA *); s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
-void enEDBSetAnime(EnLOCAL_DATA *, s32); void enEDBSetAnimeForce(EnLOCAL_DATA *, s32); s32 enEDBGetNearMeat(EnLOCAL_DATA *); s32 enEDBCheckArriveCorner(EnLOCAL_DATA *); s32 enEDBCheckMark(EnLOCAL_DATA *, s32); void enEDBSetMark(EnLOCAL_DATA *, s32); s32 enEDBCheckAttackStart(EnLOCAL_DATA *, f32); void enEDBGetSpeed(EnLOCAL_DATA *); void enEDBGetHoldSpeed(EnLOCAL_DATA *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(EnLOCAL_DATA *); void enEDBAddAfford(EnLOCAL_DATA *); f32 enCheckPath(EnLOCAL_DATA *, f32 *, f32 *); void enEDBAutoRecovery(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enEDBSetDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enGetPlayerPos(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(EnLOCAL_DATA *); s32 enCheckPlayerCondition(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagSetCritical(EnLOCAL_DATA *); void enFlagResetCritical(EnLOCAL_DATA *); s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
+void enEDBAnimeSet(EnLOCAL_DATA *, s32); void enEDBAnimeReset(EnLOCAL_DATA *, s32); s32 enEDBGetNearMeat(EnLOCAL_DATA *); s32 enEDBCheckArriveCorner(EnLOCAL_DATA *); s32 enEDBCheckMark(EnLOCAL_DATA *, s32); void enEDBSetMark(EnLOCAL_DATA *, s32); s32 enEDBCanSeePlayer(EnLOCAL_DATA *, f32); void enEDBGetSpeed(EnLOCAL_DATA *); void enEDBGetHoldSpeed(EnLOCAL_DATA *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(EnLOCAL_DATA *); void enEDBAddAfford(EnLOCAL_DATA *); f32 enCheckPath(EnLOCAL_DATA *, f32 *, f32 *); void enEDBAutoRecovery(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(EnLOCAL_DATA *);
 #define ST(a, s) dp->mlv = a; dp->slv = s;
-void enFlagSetRotFloor(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); void enFlagSetLieDown(EnLOCAL_DATA *); s32 enCheckDeath(EnLOCAL_DATA *); void enSetBlur(); void enFlagResetMoved(EnLOCAL_DATA *); s32 enCheckAimedByHuman(EnLOCAL_DATA *); s32 enCheckInstantDeath(EnLOCAL_DATA *); void enemyCountKill(EnLOCAL_DATA *); void enAnimePause(EnLOCAL_DATA *); void enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckFinishedByHuman(EnLOCAL_DATA *); void enFlagResetRotFloor(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagSetNoDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *); void enAddHP(EnLOCAL_DATA *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
+void enFlagSetRotFloor(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); void enFlagSetLieDown(EnLOCAL_DATA *); s32 enCheckDeath(EnLOCAL_DATA *); void enSetBlur(); void enFlagResetMoved(EnLOCAL_DATA *); s32 enCheckAimedByHuman(EnLOCAL_DATA *); s32 enCheckInstantDeath(EnLOCAL_DATA *); void enKillCountUp(EnLOCAL_DATA *); void enAnimePause(EnLOCAL_DATA *); void enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckFinishedByHuman(EnLOCAL_DATA *); void enFlagResetRotFloor(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagSetNoDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *); void enAddHP(EnLOCAL_DATA *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
-void enNSESetDc(EnLOCAL_DATA *); void enNSESetDownTime(EnLOCAL_DATA *); void enNSESetAnimeForce(EnLOCAL_DATA *, s32); void enNSESetAnime(EnLOCAL_DATA *, s32);
-#define DIE enemyCountKill(dp); ST(7, 0)
+void enNSESetDc(EnLOCAL_DATA *); void enNSESetDownTime(EnLOCAL_DATA *); void enNSEAnimeReset(EnLOCAL_DATA *, s32); void enNSEAnimeSet(EnLOCAL_DATA *, s32);
+#define DIE enKillCountUp(dp); ST(7, 0)
 #define UP enAddHP(dp, 50.0f); enFlagResetRotFloor(dp); enFlagResetLieDown(dp); enFlagSetNoDamage(dp);
 #define FALL enFlagResetMoved(dp); if (!enCheckAimedByHuman(dp) || enCheckInstantDeath(dp)) { DIE break; } enNSESetDc(dp); dp->slv = 4; break;
 static inline f32 itof(register s32 v) {
@@ -61,7 +61,7 @@ void enNSECtrlDown(EnLOCAL_DATA *dp) {
         }
         if (enReduceTimer(dp) <= 0 && !enCheckFinishedByHuman(dp)) {
             if (enGetMode() == 0) {
-                enNSESetAnimeForce(dp, dp->lie + 0x1A);
+                enNSEAnimeReset(dp, dp->lie + 0x1A);
                 XF(0x16C) = 0.0f;
                 XF(0x164) = 0.0f;
                 DIE
@@ -71,7 +71,7 @@ void enNSECtrlDown(EnLOCAL_DATA *dp) {
                 dp->sound_wait += enCalcTimer(600);
                 break;
             }
-            enNSESetAnime(dp, dp->lie + 0x16);
+            enNSEAnimeSet(dp, dp->lie + 0x16);
             UP
             { f32 a = 150.0f; f32 b = 800.0f; f32 c = 750.0f; enSetNewSize(dp, a, b, c, 750.0f); }
             dp->flag &= ~0x400;
@@ -85,7 +85,7 @@ void enNSECtrlDown(EnLOCAL_DATA *dp) {
                     enAddHP(dp, 10.0f);
                 }
             } else if (300.0f * shRandF() < 200.0f + XF(0x16C)) {
-                enNSESetAnime(dp, dp->lie + 0x18);
+                enNSEAnimeSet(dp, dp->lie + 0x18);
             } else {
                 enAddHP(dp, 10.0f);
             }
@@ -127,7 +127,7 @@ void enNSECtrlDown(EnLOCAL_DATA *dp) {
                 dp->slv = 5;
                 break;
             }
-            enNSESetAnime(dp, dp->lie + 0x16);
+            enNSEAnimeSet(dp, dp->lie + 0x16);
             UP
             { f32 c = 750.0f; f32 d = 750.0f; f32 a = 150.0f; f32 b = 800.0f; enSetNewSize(dp, a, b, c, d); }
             dp->flag &= ~0x400;
@@ -169,7 +169,7 @@ void enNSECtrlDown(EnLOCAL_DATA *dp) {
             break;
         }
         if (!enCheckFinishedByHuman(dp)) {
-            enNSESetAnime(dp, dp->lie + 0x16);
+            enNSEAnimeSet(dp, dp->lie + 0x16);
             UP
             { f32 a = 150.0f; f32 b = 800.0f; f32 c = 750.0f; enSetNewSize(dp, a, b, c, 750.0f); }
             dp->flag &= ~0x400;

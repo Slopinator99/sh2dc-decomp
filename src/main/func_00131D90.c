@@ -1,4 +1,4 @@
-/* shadowLightAddRoom: a name of ours, the original name is not known */
+/* sh2gfw_Store_ShadowParallelLight: the original name, found by its place between known functions and by its code */
 
 typedef struct {
     int x0[7];
@@ -20,7 +20,7 @@ extern int D_004C1070; /* number of lights */
 extern ShadowLight D_004C1078[];
 extern ShadowLightOn D_004C107C[]; /* D_004C1078 + 4 */
 
-void shadowLightAddRoom(RoomLight *src, int num) {
+void sh2gfw_Store_ShadowParallelLight(RoomLight *src, int num) {
     int i = D_004C1070++;
 
     if (i > 0) {

@@ -2,8 +2,8 @@
 #include "types.h"
 #include "version.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -39,7 +39,7 @@ s32 EvSubQuestion();
 s32 fontGetStatus();
 void CharaDataLoadCancel();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void evForceFlashlightOn();
 s32 DramaDemoMain();
 void DSR_Entry0(s32 *, s32, f64);
@@ -60,8 +60,8 @@ s32 func_01F27390(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         FcRead(&D_3D12F8, (s32 *)&D_127AA80);
         CharaDataLoadDemo(&D_01F2B0F0, 1);
         ST(0xA);
@@ -83,7 +83,7 @@ s32 func_01F27390(void) {
         CharaDataLoadDemo(&D_01F2B0F0, 0);
         CharaAdminPlayableDisplay(0);
         PO->x4 |= 0x8000;
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         evForceFlashlightOn();
         D_11377F0 |= 0x10000000;
         ST(0x16);
@@ -125,13 +125,13 @@ s32 func_01F27390(void) {
         CharaAdminPlayableDisplay(0xF);
         PO->x4 &= ~0x8000;
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         D_11377B8 |= 0x8000;
         D_11377F0 &= ~0x10000000;
         ST(0xD);
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

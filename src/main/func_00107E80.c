@@ -1,4 +1,4 @@
-/* playerStickTriggered: a name of ours, the original name is not known */
+/* PlayerCheckKeyInputDash: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
 extern s8 D_003FFAB8;
@@ -6,7 +6,7 @@ extern s8 D_003FFAB9;
 extern s8 D_003FFAD8;
 extern s8 D_003FFAD9;
 
-s32 playerStickTriggered(s32 arg0) {
+s32 PlayerCheckKeyInputDash(s32 arg0) {
     s32 var_v0;
     s32 var_v0_2;
     s32 var_v0_3;

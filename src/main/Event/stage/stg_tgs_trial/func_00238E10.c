@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 playerSetEventFlag4000();
+s32 SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern s32 D_003FF780;
 extern s32 D_01137708;
@@ -21,7 +21,7 @@ s32 EvProgLouiseTakecare(void) {
             ev_s_step = 0;
             asm { nop }
         }
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         break;
     case 11:
         if (evMessageStep(3, D_01137720) != 0) {
@@ -42,7 +42,7 @@ s32 EvProgLouiseTakecare(void) {
         }
         break;
     case 13:
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         return 1;
     }
     return 0;

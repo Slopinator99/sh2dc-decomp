@@ -4,7 +4,7 @@
 #include "version.h"
 
 s32 vwGetViewPosition();
-s32 shadowDrawStencilMain();
+s32 sh2shd_renew_shadow_man();
 s32 shadowCountPackets();
 s32 shadowSelectModels();
 s32 shadowDrawModels();
@@ -135,6 +135,6 @@ block_14:
         }
         jms_added_flag = 0;
     }
-    shadowDrawStencilMain(arg0, sp5C, sp58);
+    sh2shd_renew_shadow_man(arg0, sp5C, sp58);
     return D_01136854;
 }

@@ -1,8 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -35,7 +35,7 @@ extern volatile s32 D_11376F0;
 extern s32 D_01F2860C, D_01F28608, D_01F28604, D_01F28600, D_01F28798, D_01F28790, D_01F285FC, D_01F285F8, D_01F285F4, D_01F285F0;
 void func_01F25C70();
 void func_01F26830();
-void evMoveCursor();
+void EvSubPictureCursor();
 
 s32 func_01F259B0(void) {
     s32 temp_v1;
@@ -44,8 +44,8 @@ s32 func_01F259B0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         for (i = 0; i < 3; i++) {
             D_1F287D0[i] = 0;
         }
@@ -81,7 +81,7 @@ s32 func_01F259B0(void) {
     case 8:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        evMoveCursor(0);
+        EvSubPictureCursor(0);
         func_01F25C70();
         evDrawCursorFade();
         func_01F26830();
@@ -102,7 +102,7 @@ s32 func_01F259B0(void) {
         ST(0xD);
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }

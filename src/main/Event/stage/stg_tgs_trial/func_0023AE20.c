@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
 /* EvProgElevatorButton (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int playerSetEventFlag4000();
-int playerRequestEventAnime();
+int SCNowPlayableEventSwitch();
+int PlayerEventAnimeSet();
 int EvSubFileLoadAndFadeOut();
 int EvSubPictureStart();
 int EvSubPictureDisplayOnly();
-int evMoveCursor();
+int EvSubPictureCursor();
 int evDrawCursorFade();
 int EvProgElevatorButtonCheck(void);
 int EvProgElevatorButtonLight();
@@ -26,8 +26,8 @@ extern char D_003D2790[];
 int EvProgElevatorButton(void) {
     switch (D_01137720) {
     case 0:
-        playerSetEventFlag4000(D_003FF780, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
+        PlayerEventAnimeSet(0x65);
         D_01137700 = 0.0f;
         D_011376E8 = 0.0f;
         D_011376F0 = 0.0f;
@@ -43,7 +43,7 @@ int EvProgElevatorButton(void) {
     case 8:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        evMoveCursor(0);
+        EvSubPictureCursor(0);
         evDrawCursorFade();
         EvProgElevatorButtonCheck();
         if (((D_011377B0 >> 23) & 1) || ((D_011377B0 >> 22) & 1) || ((D_011377B0 >> 21) & 1)) {
@@ -74,7 +74,7 @@ int EvProgElevatorButton(void) {
                 ev_s_step = 0;
                 D_01137700 = 0.0f;
                 SeCall(0x4A43, 0, 1.0f);
-                playerRequestEventAnime(0x65);
+                PlayerEventAnimeSet(0x65);
             }
         }
         break;
@@ -88,7 +88,7 @@ int EvProgElevatorButton(void) {
         }
         break;
     case 13:
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         D_011377B0 &= ~0x80000;
         D_011377B0 &= ~0x40000;
         return 1;

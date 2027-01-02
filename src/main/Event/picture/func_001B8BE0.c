@@ -5,8 +5,8 @@
 
 void spkOpenDGiftag(u64, s32, s32, s32);
 void spkCloseGiftag(u64);
-void packetBeginTag(s32);
-void packetAddImageTransfer(void *, s16, s16, s16, s32, s32, s16, s16);
+void spkStartEnvLoadImage(s32);
+void spkSetEnvLoadImage(void *, s16, s16, s16, s32, s32, s16, s16);
 void spkEndEnvLoadImage(void);
 s32 sh2gfw_Get_BaseTBP0for2D(void);
 extern u64 *D_0064D810;
@@ -32,7 +32,7 @@ void PictureLoadImage(sh2gfw_AREA_HEAD *data, s32 y, s32 tbp, s32 cbp) {
     if (cbp == -1) {
         cbp = 0x3640;
     }
-    packetBeginTag((u16)(y + 0x10));
+    spkStartEnvLoadImage((u16)(y + 0x10));
     for (i = 0; rem != 0; i++) {
         if (rem > 0x10000) {
             n = 0x10000;
@@ -40,11 +40,11 @@ void PictureLoadImage(sh2gfw_AREA_HEAD *data, s32 y, s32 tbp, s32 cbp) {
             n = rem;
         }
         rem -= n;
-        packetAddImageTransfer(tex + tex[0xD] + (i << 18) + 0x30, tbp + (i << 10), w >> 6, tex[0x18], 0, 0, w, n / w);
+        spkSetEnvLoadImage(tex + tex[0xD] + (i << 18) + 0x30, tbp + (i << 10), w >> 6, tex[0x18], 0, 0, w, n / w);
     }
     if (tex[0x19] != 0) {
         cw = clut[0xE];
-        packetAddImageTransfer(clut + *(s32 *)(clut + 8) + 0x30, cbp, cw >> 6, 0, 0, 0, cw, clut[0xF]);
+        spkSetEnvLoadImage(clut + *(s32 *)(clut + 8) + 0x30, cbp, cw >> 6, 0, 0, 0, cw, clut[0xF]);
     }
     spkEndEnvLoadImage();
     spkOpenDGiftag(0x1000000000008000ULL, 0xE, ((0x100 - y) & 0xFFFF) - 0x10000, (y + 0x10) & 0xFFFF);

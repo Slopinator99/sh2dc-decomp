@@ -11,7 +11,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern FloatInt D_1137700;
 extern volatile u32 D_11377C0;
@@ -22,7 +22,7 @@ extern s32 D_01F26AD0;
 extern f32 D_01F26AF0;
 extern s32 D_01F26AA0;
 extern s32 D_01F26AB0;
-void playerRequestEventAnime();
+void PlayerEventAnimeSet();
 void CharaAdminPlayableDisplay();
 void shCharacter_Manage_Delete();
 void DramaDemoFade(void);
@@ -43,9 +43,9 @@ s32 func_01F25C90(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
 #if !defined(VERSION_2001) || defined(VERSION_PAL) || defined(VERSION_JP)
-        playerRequestEventAnime(0x65);
+        PlayerEventAnimeSet(0x65);
 #endif
         CharaAdminPlayableDisplay(0);
         shCharacter_Manage_Delete(0, 0x208, 8);
@@ -71,7 +71,7 @@ s32 func_01F25C90(void) {
         }
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
         D_11377C0 |= 0x100000;

@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enSCUCheckAmbushBox: a name of ours, the original name is not known */
+/* enSCUCheckAmbush: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -11,13 +11,13 @@ extern Box *D_002D4320[];
 extern s32 D_002D4340[];
 s32 enGetPlace(void);
 s32 enGetMode(void);
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 /* What the code shows of this data; names of the fields are ours. */
 typedef struct {
     s8 p00[0xE0];
     /* 0xE0 */ Box *ambush;
 } EnScuLocal;
-s32 enSCUCheckAmbushBox(EnLOCAL_DATA *dp) {
+s32 enSCUCheckAmbush(EnLOCAL_DATA *dp) {
     Box *b = D_002D4320[enGetPlace()];
     s32 n = D_002D4340[enGetPlace()];
     f32 *p;
@@ -31,7 +31,7 @@ s32 enSCUCheckAmbushBox(EnLOCAL_DATA *dp) {
     if (!(((s8 *)dp)[4] & 4) || enGetMode() < 3 || n == 0 || b == NULL) {
         return 0;
     }
-    p = enemyGetTargetPos(dp);
+    p = enGetPlayerPos(dp);
     x = p[0];
     z = p[2];
     for (i = 0; i < n; i++, b++) {

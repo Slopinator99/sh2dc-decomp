@@ -4,12 +4,12 @@
 
 int enCheckDamage();
 int enBOSCheckDamage(EnLOCAL_DATA *);
-void enBOSSetAnime(EnLOCAL_DATA *, int);
+void enBOSAnimeSet(EnLOCAL_DATA *, int);
 void enAttackStart(EnLOCAL_DATA *);
 void enFlagSetCritical(EnLOCAL_DATA *);
 void enAttackCheck(EnLOCAL_DATA *, int);
 void enFlagResetCritical(EnLOCAL_DATA *);
-void enBOSCheckGrab(EnLOCAL_DATA *);
+void enBOSCheckNearPlayer(EnLOCAL_DATA *);
 
 void enBOSCtrlAttack2(EnLOCAL_DATA *a0) {
     if (enCheckDamage() != 0) {
@@ -36,7 +36,7 @@ void enBOSCtrlAttack2(EnLOCAL_DATA *a0) {
 #endif
     switch (a0->slv) {
     case 0:
-        enBOSSetAnime(a0, 7);
+        enBOSAnimeSet(a0, 7);
         enAttackStart(a0);
         enFlagSetCritical(a0);
         a0->slv++;
@@ -48,5 +48,5 @@ void enBOSCtrlAttack2(EnLOCAL_DATA *a0) {
             enFlagResetCritical(a0);
         }
     }
-    enBOSCheckGrab(a0);
+    enBOSCheckNearPlayer(a0);
 }

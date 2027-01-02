@@ -5,7 +5,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { u32 cur, top; s32 a[6]; } K;
 extern s32 D_00453800, D_00453808;
-s32 ktVif1PkBufNext(void); void MakeData1(void); void sceVif1PkInit(K *, s32); s32 sh2gfw_get_Charaid(void); void modelSendFogParams(K *, s32); s32 sh2gfw_get_TBChangeVU1num(void); s32 sh2gfw_get_ModelChangeTB(s32); s32 Model3WorkEquipmentFlag(void *, s32); void DrawPart1(Part *, K *);
+s32 ktVif1PkBufNext(void); void MakeData1(void); void sceVif1PkInit(K *, s32); s32 sh2gfw_get_Charaid(void); void InitEnv1(K *, s32); s32 sh2gfw_get_TBChangeVU1num(void); s32 sh2gfw_get_ModelChangeTB(s32); s32 Model3WorkEquipmentFlag(void *, s32); void DrawPart1(Part *, K *);
 void sceVif1PkEnd(K *, s32); void sceVif1PkAddCode(K *, s32); s32 sh2gfw_get_ModelIndexTB(s32); void sh2gfw_Thr_Chracter_d1d2SyncKick(u32, s32); void TiniEnv(K *); void sceVif1PkTerminate(K *); s32 d1cSend(s32); void sh2gfw_set_CharaD1CID(s32);
 void DrawParts1(sh_Model *model, void *work) {
     u32 pb;
@@ -25,7 +25,7 @@ void DrawParts1(sh_Model *model, void *work) {
     MakeData1();
     sceVif1PkInit(pk, (pb & 0xFFFFFFF) | 0x20000000);
     top = packet.top;
-    modelSendFogParams(pk, sh2gfw_get_Charaid());
+    InitEnv1(pk, sh2gfw_get_Charaid());
     for (i = 0; i < sh2gfw_get_TBChangeVU1num(); i++) {
         st = sh2gfw_get_ModelChangeTB(i);
         en = sh2gfw_get_ModelChangeTB(i + 1);

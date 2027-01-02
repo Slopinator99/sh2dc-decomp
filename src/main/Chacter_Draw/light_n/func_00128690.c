@@ -3,7 +3,7 @@
 #include "types.h"
 #include "sh2_types.h"
 
-char * lightGetWork();
+char * LightPointer();
 void sh_Kari_LightSetSpot(s32 n, f32 *, f32 *, f32 *, f32 *);
 void LightSetPos(int n, float* pos);
 void LightSetDir(int n, float* dir);
@@ -26,7 +26,7 @@ void sh_Kari_LightSetSpot(s32 n, f32 *pos, f32 *dir, f32 *color, f32 *sv) {
     SpotParam *temp_s1;
 
     temp_s1 = (SpotParam *)sv;
-    temp_v0 = (Light *)((signed char *)(lightGetWork(n)));
+    temp_v0 = (Light *)((signed char *)(LightPointer(n)));
     memset(temp_v0, 0, 0xA0);
     temp_v0->kind = 3;
     LightSetPos(n, pos);

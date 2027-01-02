@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enemySetMoveTarget: a name of ours, the original name is not known */
+/* enSetHP: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
@@ -11,7 +11,7 @@ s32 shRandI();
 f32 shSway1f(f32, f32);
 
 /* What the code shows of this data; names of the fields are ours. */
-void enemySetMoveTarget(EnLOCAL_DATA *arg0, f32 fparg0, f32 fparg1) {
+void enSetHP(EnLOCAL_DATA *arg0, f32 fparg0, f32 fparg1) {
     f32 var_f20;
     f32 var_f21;
     f32 var_f22;

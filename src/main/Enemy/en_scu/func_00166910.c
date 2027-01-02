@@ -8,10 +8,10 @@
 
 typedef struct { f32 x0; f32 x4; f32 x8; f32 xC; f32 x10; f32 x14; f32 x18; } Area;
 s32 enCheckDamage(EnLOCAL_DATA *);
-void enSCUSetAnime(EnLOCAL_DATA *, s32);
-void enSCUSetAnimeForce(EnLOCAL_DATA *, s32);
-void enSCUGetMoveSpeed(EnLOCAL_DATA *);
-s32 enSCUUpdateSight(EnLOCAL_DATA *);
+void enSCUAnimeSet(EnLOCAL_DATA *, s32);
+void enSCUAnimeReset(EnLOCAL_DATA *, s32);
+void enSCUGetWalkSpeed(EnLOCAL_DATA *);
+s32 enSCUCanSeePlayer(EnLOCAL_DATA *);
 void enInitPath(f32 *, f32);
 s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
 f32 enCalcAngleDifference(f32, f32);
@@ -19,7 +19,7 @@ f32 enSCUGetRotSpeed(void);
 void enMoveAngle(f32 *, f32);
 f32 shAngleRegulate(f32);
 f32 enGetPlayerDirection(EnLOCAL_DATA *);
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 void enAddHP(EnLOCAL_DATA *, f32);
 void enSCUAutoRecovery(EnLOCAL_DATA *);
 
@@ -40,7 +40,7 @@ void enSCUCtrlAmbush(EnLOCAL_DATA *p) {
     }
     switch (p->slv) {
     case 0:
-        enSCUSetAnime(p, 1);
+        enSCUAnimeSet(p, 1);
         enInitPath(&p->path.angle, p->scp->rot.y);
         p->slv++;
         break;
@@ -70,13 +70,13 @@ void enSCUCtrlAmbush(EnLOCAL_DATA *p) {
         } else {
             p->scp->rot.y = shAngleRegulate(3.1415927f + d);
         }
-        enSCUGetMoveSpeed(p);
+        enSCUGetWalkSpeed(p);
         if (p->slv == 2) {
             p->anim_s = -p->anim_s;
         }
         d = vuDistXZ(v, &p->scp->pos.x);
         if (d < 50.0f) {
-            enSCUSetAnime(p, 2);
+            enSCUAnimeSet(p, 2);
             vuCopyXYZN(&p->scp->pos.x, v);
             enInitPath(&p->path.angle, p->scp->rot.y);
             p->slv = 3;
@@ -89,7 +89,7 @@ void enSCUCtrlAmbush(EnLOCAL_DATA *p) {
         p->path.markangle = shAngleRegulate(w->x18 + 0.5f * shAngleRegulate(enGetPlayerDirection(p) - w->x18));
         enMoveAngle(&p->path.angle, enSCUGetRotSpeed());
         p->scp->rot.y = p->path.angle;
-        vuScale(v, enemyGetTargetPos(p), 0.02f);
+        vuScale(v, enGetPlayerPos(p), 0.02f);
         x = fpToInt(v[0]);
         z = fpToInt(v[2]);
         if (x < w->x0 || z < w->x4 || x > w->x8 || z > w->xC) {
@@ -98,14 +98,14 @@ void enSCUCtrlAmbush(EnLOCAL_DATA *p) {
             return;
         }
         if (p->anim_n == -1) {
-            enSCUSetAnimeForce(p, 2);
+            enSCUAnimeReset(p, 2);
             enAddHP(p, 10.0f);
             p->anim_loop++;
         }
         break;
     }
     enSCUAutoRecovery(p);
-    n = enSCUUpdateSight(p);
+    n = enSCUCanSeePlayer(p);
     if (n == 3 && p->anim_loop != 0) {
         p->mlv = 7;
         p->slv = 0;

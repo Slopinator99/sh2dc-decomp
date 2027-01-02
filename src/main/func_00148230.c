@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enemyDeadStep: a name of ours, the original name is not known */
+/* enDyingExec: the original name, found by its place between known functions and by its code */
 /* DATA: 0x2D2F10 */
 #include "types.h"
 #include "sub_character.h"
@@ -9,7 +9,7 @@ typedef int u128 __attribute__((mode(TI)));
 
 
 void enemySetBloodPool(EnLOCAL_DATA *); void enFlagSetDead(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagResetMoved(EnLOCAL_DATA *); void fogEraseObj(s64); s32 enGetMode(void); f32 shRandF(void); s32 BgIsOut(s32); void effectDetachInstance(s32); void effectSetMovingBloodPool(f32 *, SubCharacter *, s32 *); extern EnLOCAL_DATA D_00588F10[];
-void enemyDeadStep(EnLOCAL_DATA *dp) {
+void enDyingExec(EnLOCAL_DATA *dp) {
     f32 r;
     switch (dp->slv) {
     case 0:

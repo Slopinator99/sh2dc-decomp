@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
-/* bgCharaGetFreeSlot: a name of ours, the original name is not known */
-/* func_00285680 with its static helpers (it keeps a1 and a3 live across the calls). */
+/* getfilelist: the original name, found by its place between known functions and by its code */
+/* LoadBgEventFileLoad with its static helpers (it keeps a1 and a3 live across the calls). */
 #include "types.h"
 
 typedef struct { s32 a; s8 pad[12]; } E;
 extern E D_0123509C[]; extern s8 D_012246C0[]; extern s32 D_01234730[];
 #pragma opt_common_subs on
-static s8 *bgCharaGetFreeSlot(void) {
+static s8 *getfilelist(void) {
     s32 i;
 
     for (i = 0; i < 0x64; i++) {
@@ -25,7 +25,7 @@ typedef struct {
 extern s32 D_012348D0[]; /* the `end` field of the first entry */
 extern s8 *D_0122C6C8;
 
-static Ent *func_00285470(void) {
+static Ent *getfreesect(void) {
     s32 i;
 
     for (i = 0; i < 0x64; i++) {
@@ -36,13 +36,13 @@ static Ent *func_00285470(void) {
     return 0;
 }
 
-static Ent *func_002854E0(s8 *p) {
+static Ent *getsect(s8 *p) {
     s32 i;
 
     for (i = 0; i < 0x400; i++) {
         s32 off = i << 13;
         if (D_0122C6C8 + off == p) {
-            Ent *e = func_00285470();
+            Ent *e = getfreesect();
             e->start = off;
             return e;
         }
@@ -50,13 +50,13 @@ static Ent *func_002854E0(s8 *p) {
     return 0;
 }
 
-static Ent *func_00285550(s8 *p, s32 size) {
-    Ent *e = func_002854E0(p);
+static Ent *setsect(s8 *p, s32 size) {
+    Ent *e = getsect(p);
     e->end = e->start + ((size + 0x1FFF) / 0x2000) * 0x2000;
     return e;
 }
 
-static void func_002855A0(Ent *e) {
+static void addsectlist(Ent *e) {
     s32 i;
     s32 *p;
 
@@ -67,15 +67,15 @@ static void func_002855A0(Ent *e) {
     p[1] = 0;
 }
 s32 FcGetFileSize(void);
-void func_00285680(s32 a, s8 *b) {
+void LoadBgEventFileLoad(s32 a, s8 *b) {
     Ent *e;
     s32 r;
 
     r = FcGetFileSize();
-    e = func_00285550(b, r);
+    e = setsect(b, r);
     e->on = 1;
-    e->blk = (s32 *)bgCharaGetFreeSlot();
+    e->blk = (s32 *)getfilelist();
     e->blk[0] = a;
     e->blk[2] = r;
-    func_002855A0(e);
+    addsectlist(e);
 }

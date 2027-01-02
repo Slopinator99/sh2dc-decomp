@@ -7,7 +7,7 @@ void enInitPath(void *p, float a);
 void enINSSetTimer(EnLOCAL_DATA *e);
 int enCalcTimer(int n);
 void enSoundCall3D(int id, float *pos, float vol);
-float *enemyGetTargetPos(EnLOCAL_DATA *e);
+float *enGetPlayerPos(EnLOCAL_DATA *e);
 float shGetDT(void);
 int shGetDF(void);
 float enINSGetAttackRate(void);
@@ -42,7 +42,7 @@ void enINSCtrlApproach(EnLOCAL_DATA *e) {
             enSoundCall3D(0x49B2, p, v);
         }
     }
-    src = enemyGetTargetPos(e);
+    src = enGetPlayerPos(e);
     dst = tmp;
     asm {
         ASM_NOREORDER

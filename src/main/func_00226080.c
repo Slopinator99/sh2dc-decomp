@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* mcLoadLatestStep: a name of ours, the original name is not known */
+/* mcStartCheck2: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "mc_2001.h"
@@ -7,22 +7,22 @@
 
 extern MC_WORK2 *D_011F3300;
 typedef struct { s32 flag; s8 p4, slot, slot2, p7; s32 id; s32 fd; } Mj; extern Mj D_011F3310;
-void mcCancelCheckJobs(s8); void mcWorkInit(void); void func_00224760(void); void mcRequestLoadSystem(s8); void mcLoadData2(s8, s16); void mcClearGameData(void); void mcSetSystemData(Playing_Info *, s8 *); s32 mcAutoLoadStep(void); void *func_002984B8(void *, void *, s32);
+void mcSetGetInfo(s8); void mcInit(void); void mcExec(void); void mcSearchDir2(s8); void mcLoadData2(s8, s16); void mcClearGameData(void); void mcSetSystemData(Playing_Info *, s8 *); s32 mcAutoLoadStep(void); void *func_002984B8(void *, void *, s32);
 extern s32 D_011F3330; extern u8 D_012361E0[], D_012361E4, MemShare_gp_data_buf, D_01236256[];
 
-s32 mcLoadLatestStep(void) {
+s32 mcStartCheck2(void) {
     s32 i;
     s32 n;
 
     if (!(D_011F3310.flag & 4)) {
-        mcWorkInit();
+        mcInit();
         D_011F3310.flag |= 4;
     }
-    func_00224760();
+    mcExec();
     switch (D_011F3300->menu_step) {
     case 0:
         for (i = 0; i < 2; i++) {
-            mcCancelCheckJobs(i);
+            mcSetGetInfo(i);
             D_011F3300->portstatus[i] = 1;
             for (n = 0; n < 99; n++) {
                 D_011F3300->dirstatus[i][n] = 1;
@@ -67,11 +67,11 @@ s32 mcLoadLatestStep(void) {
             break;
         }
         if ((a == 2 || a == 3) && !(D_011F3300->menu_info & 1)) {
-            mcRequestLoadSystem(0);
+            mcSearchDir2(0);
             D_011F3300->menu_step = 2;
         }
         if ((b == 2 || b == 3) && !(D_011F3300->menu_info & 2)) {
-            mcRequestLoadSystem(1);
+            mcSearchDir2(1);
             D_011F3300->menu_step = 2;
         }
         break;

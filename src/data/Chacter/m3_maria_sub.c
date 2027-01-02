@@ -3,11 +3,11 @@
 #include "version.h"
 #include "anime_info.h"
 
-void func_0020B420();
-void func_0020B490();
-void func_0020B500();
-void func_0020B560();
-void func_0020B5A0();
+void mar_main_recover();
+void mar_main_boredom();
+void mariaMainState6();
+void mariaMainState7();
+void mar_sub_stand();
 void mar_main_alert();
 void mar_main_close_to();
 void mar_main_discover();
@@ -27,11 +27,11 @@ Si4 D_00374290 = { { { 0.0f, -1, -1 }, { 0.0f, -1, -1 }, { 0.0f, -1, -1 }, { 0.0
 
 void *D_003742D0[8] = {
     (void *)mar_main_stand, (void *)mar_main_close_to, (void *)mar_main_alert, (void *)mar_main_discover,
-    (void *)func_0020B420, (void *)func_0020B490, (void *)func_0020B500, (void *)func_0020B560,
+    (void *)mar_main_recover, (void *)mar_main_boredom, (void *)mariaMainState6, (void *)mariaMainState7,
 };
 
 void *D_003742F0[10] = {
-    (void *)func_0020B5A0, (void *)mar_sub_relax, (void *)mar_sub_relax_off, (void *)mar_sub_afraid,
+    (void *)mar_sub_stand, (void *)mar_sub_relax, (void *)mar_sub_relax_off, (void *)mar_sub_afraid,
     (void *)mar_sub_tired, (void *)mar_sub_onestep, (void *)mar_sub_walk, (void *)mar_sub_run, (void *)mar_sub_damage,
     0,
 };

@@ -6,8 +6,8 @@ extern void wrapPrintf();
 extern char *MemShareGetBgCharaWorkAddr();
 extern void init_clean();
 extern void initwork();
-extern void loadPoolInit();
-extern void loadPoolInitC();
+extern void _loadBgMem_InitLoad();
+extern void _loadBgMem_InitCache();
 extern void BgCharaManInit();
 extern char D_003A7F90[];
 extern char D_003A7FA8[];
@@ -33,8 +33,8 @@ void LoadBgCharaInit(void) {
     init_clean();
     initwork();
     /* the assignment inside the argument list is what makes the size load before the address, as in the original */
-    loadPoolInit(D_003A7F90, size = 0x8000, 16, D_003A7FA8, D_003A80A8, buf);
-    loadPoolInitC(D_003A81A8, 0x8000, 8, D_003A81C0, buf2);
+    _loadBgMem_InitLoad(D_003A7F90, size = 0x8000, 16, D_003A7FA8, D_003A80A8, buf);
+    _loadBgMem_InitCache(D_003A81A8, 0x8000, 8, D_003A81C0, buf2);
     D_003A8240 = D_003A824C;
     D_003A8244 = D_003A8260;
     D_003A8248 = 0;

@@ -1,8 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -38,7 +38,7 @@ s32 func_01F25A10(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         if (D_11377C8 & 1) {
             ST(2);
         } else {
@@ -103,7 +103,7 @@ s32 func_01F25A10(void) {
         break;
     case 0xD:
         ScreenEffectFadeStart(4, 0.0f);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

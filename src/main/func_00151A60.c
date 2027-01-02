@@ -1,19 +1,19 @@
 /* CFLAGS: -O1,p */
-/* enEDBCheckAttackStart: a name of ours, the original name is not known */
+/* enEDBCanSeePlayer: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
 
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, f32 *);
 V2001(f32 enCalcDirection(f32 *);, f32 enCalcDirection(f32 *, f32 *);)
 f32 enCalcAngleDifference(f32, f32);
 s32 enEDBIsOnScreen(EnLOCAL_DATA *);
 
 #pragma peephole off
-s32 enEDBCheckAttackStart(EnLOCAL_DATA *arg0, f32 ang0) {
+s32 enEDBCanSeePlayer(EnLOCAL_DATA *arg0, f32 ang0) {
     f32 a;
     EnLOCAL_DATA *e;
     register f32 *p;
@@ -24,7 +24,7 @@ s32 enEDBCheckAttackStart(EnLOCAL_DATA *arg0, f32 ang0) {
 
     e = arg0;
     ang = ang0;
-    p = enemyGetTargetPos(arg0);
+    p = enGetPlayerPos(arg0);
     t = &e->scp->pos.x;
     d = enemyCheckSightLine(e, p, t);
     if (d >= 0.0f) {

@@ -2,7 +2,7 @@
 #include "types.h"
 
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 void CharaDataDeleteOne();
 void vcReturnPreAutoCamWork();
@@ -17,7 +17,7 @@ s32 func_01F28020(void) {
     switch (temp_v1) {
     case 0:
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(*(volatile s32 *)0x3FF780, 1);
+        SCNowDemoEventSwitch(*(volatile s32 *)0x3FF780, 1);
         D_01F2B274 = *(s32 *)0x01F2B3A0;
         *(volatile s32 *)0x01137720 = 0x16;
         *(volatile s32 *)0x01137718 = 0;
@@ -32,7 +32,7 @@ s32 func_01F28020(void) {
         (*(s32 * volatile *)0x3FF780)[1] |= 0x10;
         vcReturnPreAutoCamWork(1);
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(*(volatile s32 *)0x3FF780, 0);
+        SCNowDemoEventSwitch(*(volatile s32 *)0x3FF780, 0);
         shCharacterPlayerModelToPlayable();
         return 1;
     }

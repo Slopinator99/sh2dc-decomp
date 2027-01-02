@@ -2460,7 +2460,7 @@ void enTY2CtrlDead();
 void enWaitRegenerate();
 void fsSubCmdHdError();
 void func_0016D960();
-void func_0016D9C0();
+void enTY2CtrlWall();
 void func_0016DF00();
 void func_0016DF60();
 void func_0016E000();
@@ -2719,7 +2719,7 @@ s16 EnTYUAnime[4] = { 5201, 0, 5202, 1 };
 /* ---- lies between the data of Enemy/en_tyu and Multi_thr/filesys/filepath ---- */
 
 typedef struct { void (*f[4])(s8 *); } Tbl;
-Tbl D_002D4650 = { { (void *)func_0016D960, (void *)func_0016D9C0, (void *)enTY2CtrlCeiling, (void *)enTY2CtrlDead } };
+Tbl D_002D4650 = { { (void *)func_0016D960, (void *)enTY2CtrlWall, (void *)enTY2CtrlCeiling, (void *)enTY2CtrlDead } };
 
 typedef struct { void (*f[3])(s8 *); } Tbl_002D4660;
 Tbl_002D4660 D_002D4660 = { { (void *)func_0016DF00, (void *)func_0016DF60, (void *)func_0016E000 } };
@@ -8691,9 +8691,9 @@ s16 D_003CC5E8[128] = {
 /* Types of these: from the code that uses them. */
 void func_001CB0F0();
 void titleFadeIn();
-void func_001CBDD0();
+void titleMainSelect();
 void func_001CC420();
-void func_001CC760();
+void titleBattleSelect();
 void titleRiddleSelect();
 void titleFadeOutNewGame();
 void titleFadeOut();
@@ -8778,7 +8778,7 @@ s8 hdopen_lastpath[256] = { 0 };
 
 #ifndef VERSION_2001
 void *D_00366FE0[] = {
-    func_001CB0F0, titleFadeIn, func_001CBDD0, func_001CC420, func_001CC760, titleRiddleSelect,
+    func_001CB0F0, titleFadeIn, titleMainSelect, func_001CC420, titleBattleSelect, titleRiddleSelect,
     titleFadeOutNewGame, titleFadeOut, titleExit, 0, 0, 0
 };
 #endif

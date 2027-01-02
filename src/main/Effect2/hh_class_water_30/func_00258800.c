@@ -33,7 +33,7 @@ typedef struct {
     /* 0xBD0 */ s8 *xBD0;
     /* 0xBD4 */ s32 xBD4;
 } Water30Head;
-s32 func_00258830(Water30Head *arg0) {
+s32 Water30_Object_Initialize(Water30Head *arg0) {
     Vec4XyzwA a;
     Vec4XyzwA b;
 
@@ -57,7 +57,7 @@ void sceVu0Normalize();
 extern f32 D_0039C830;
 
 /* CurrentPosition_AreaIndex_Calculator */
-void func_002588C0(void *pThis, f32 *Current_Position, s32 *x, s32 *z) {
+void Water30_CurrentPosition_AreaIndex_Calculator(void *pThis, f32 *Current_Position, s32 *x, s32 *z) {
     f32 local[4];
 
     sceVu0SubVector(local, (u8 *)pThis + 0x10, Current_Position);
@@ -66,7 +66,7 @@ void func_002588C0(void *pThis, f32 *Current_Position, s32 *x, s32 *z) {
 }
 
 /* Specular_Calculator */
-static f32 func_00258960(f32 *view_dir, f32 *dir, f32 *n0) {
+static f32 Water30_Specular_Calculator(f32 *view_dir, f32 *dir, f32 *n0) {
     f32 refl[4];
     f32 tmp[4];
     f32 d;
@@ -93,7 +93,7 @@ static f32 func_00258960(f32 *view_dir, f32 *dir, f32 *n0) {
 }
 
 /* SpecularRGBA_Calculator */
-static void func_00258A90(int *out, float *base, float *spec, float ratio) {
+static void Water30_SpecularRGBA_Calculator(int *out, float *base, float *spec, float ratio) {
     vuSpecularAdd(out, base, spec, ratio);
 }
 
@@ -130,7 +130,7 @@ extern f32 D_0039C880[4];   /* SpecularRgba */
 extern f32 D_0039C890;      /* amb_alpha */
 extern f32 D_0039C898;      /* light_alpha */
 
-u32 func_00258AD0(void *pThis, f32 *pGrid_Y_Value, f32 *WorldLocation, u32 Grid_X_Max, u32 Grid_Z_Max) {
+u32 Water30_Object_Draw(void *pThis, f32 *pGrid_Y_Value, f32 *WorldLocation, u32 Grid_X_Max, u32 Grid_Z_Max) {
     u32 result = 0;
     u32 prim_type;
     u32 Clip_Mask;
@@ -222,7 +222,7 @@ u32 func_00258AD0(void *pThis, f32 *pGrid_Y_Value, f32 *WorldLocation, u32 Grid_
             vec0[3] = 1.0f;
             vec1[3] = 1.0f;
             sceVu0OuterProduct(n0, vec0, vec1);
-            specular_ratio = func_00258960(view_dir, dir, n0);
+            specular_ratio = Water30_Specular_Calculator(view_dir, dir, n0);
             if (z_index == 0) {
                 f32 color_scale;
                 HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(xyzf, stq0, lsm, clip_mat, Grid_Vertex0, Clip_Mask);
@@ -230,7 +230,7 @@ u32 func_00258AD0(void *pThis, f32 *pGrid_Y_Value, f32 *WorldLocation, u32 Grid_
                     sceVu0ScaleVectorXYZ(Rgba, Light_Color, color_scale);
                     sceVu0AddVector(Rgba, Rgba, Ambient_Color);
                     sceVu0ClampVector(Rgba, Rgba, 0.0f, 255.0f);
-                        func_00258A90(rgba, Rgba, D_0039C880, specular_ratio);
+                        Water30_SpecularRGBA_Calculator(rgba, Rgba, D_0039C880, specular_ratio);
                 *(u128 *)pPk->pCurrent = *(u128 *)stq0;
                 pPk->pCurrent += 4;
                 *(u128 *)pPk->pCurrent = *(u128 *)rgba;
@@ -247,7 +247,7 @@ u32 func_00258AD0(void *pThis, f32 *pGrid_Y_Value, f32 *WorldLocation, u32 Grid_
                     sceVu0ScaleVectorXYZ(Rgba, Light_Color, color_scale);
                     sceVu0AddVector(Rgba, Rgba, Ambient_Color);
                     sceVu0ClampVector(Rgba, Rgba, 0.0f, 255.0f);
-                        func_00258A90(rgba, Rgba, D_0039C880, specular_ratio);
+                        Water30_SpecularRGBA_Calculator(rgba, Rgba, D_0039C880, specular_ratio);
             }
             if (x_index == 0) {
                 pPk_Current = pPk->pCurrent;

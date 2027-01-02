@@ -2,8 +2,8 @@
 #include "version.h"
 #pragma fast_fptosi on
 /* EvProgDoctorMemo1st (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int playerSetEventFlag4000();
-int playerRequestEventAnime();
+int SCNowPlayableEventSwitch();
+int PlayerEventAnimeSet();
 int EvSubFileLoadAndFadeOut();
 int EvSubPictureStart();
 int EvSubPictureDisplayOnly();
@@ -50,8 +50,8 @@ int EvProgDoctorMemo1st(void) {
 
     switch (D_01137720) {
     case 0:
-        playerSetEventFlag4000(D_003FF780, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
+        PlayerEventAnimeSet(0x65);
         if (evMessageStep(0) != 0) {
             if (D_01137710 != 0) {
                 D_01137708 = 0;
@@ -147,7 +147,7 @@ int EvProgDoctorMemo1st(void) {
         }
         break;
     case 13:
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         return 1;
     }
     return 0;

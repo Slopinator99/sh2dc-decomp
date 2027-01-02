@@ -17,7 +17,7 @@ void CharaDataLoadExecJames(CharaData_EntryList *r);             /* CharaDataLoa
 void CharaDataLoadExecWeapon(CharaData_EntryList *r);             /* CharaDataLoadExecWeapon */
 void CharaDataLoadExecStandard(CharaData_EntryList *r, int *start, int *end, int mode);    /* CharaDataLoadExecStandard */
 void sh2gfw_Delete_Model_from_CharaID(int id);                 /* sh2gfw_Delete_Model_from_CharaID */
-void func_00285680(int file, char *addr);
+void LoadBgEventFileLoad(int file, char *addr);
 void shQzero(void *p, int n);         /* shQzero */
 void sh2gfw_LoadInit_CharaModelData(ModelParam *p);          /* sh2gfw_LoadInit_CharaModelData */
 void sh2gfw_LoadMemorySet_CharaModelData(ModelParam *p, char **a, char **b, char **c, char **d);
@@ -66,16 +66,16 @@ void CharaDataLoadExec(CharaData_EntryList *req, int n, int mode) {
         }
         for (i = 0; i < n; i++) {
             if (req[i].model.load != 0 && (int)req[i].model.file != 0) {
-                func_00285680((int)req[i].model.file, (char *)req[i].model.adress);
+                LoadBgEventFileLoad((int)req[i].model.file, (char *)req[i].model.adress);
             }
             if (req[i].animation.load != 0 && (int)req[i].animation.file != 0) {
-                func_00285680((int)req[i].animation.file, (char *)req[i].animation.adress);
+                LoadBgEventFileLoad((int)req[i].animation.file, (char *)req[i].animation.adress);
             }
             if (req[i].cluster.load != 0 && (int)req[i].cluster.file != 0) {
-                func_00285680((int)req[i].cluster.file, (char *)req[i].cluster.adress);
+                LoadBgEventFileLoad((int)req[i].cluster.file, (char *)req[i].cluster.adress);
             }
             if (req[i].shadow.load != 0 && (int)req[i].shadow.file != 0) {
-                func_00285680((int)req[i].shadow.file, (char *)req[i].shadow.adress);
+                LoadBgEventFileLoad((int)req[i].shadow.file, (char *)req[i].shadow.adress);
             }
         }
         return;

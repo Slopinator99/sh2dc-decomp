@@ -18,7 +18,7 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code in C: functions](progress/us-c-functions-5c0e7896.svg)
 ![Code in C: bytes](progress/us-c-code-ff392536.svg)
 ![Data in source: bytes](progress/us-data-557b6b7a.svg)
-![Original names: main](progress/us-names-a380f793.svg)
+![Original names: main](progress/us-names-e60698d1.svg)
 ![Code matched: functions](progress/us-2001-matched-functions-31d6bef6.svg)
 ![Code matched: bytes](progress/us-2001-matched-code-e599b291.svg)
 ![Code in C: functions](progress/us-2001-c-functions-65e26be3.svg)
@@ -32,7 +32,7 @@ Share of each version's bytes (code and data) that comes from real C:
 ![Code in C: functions](progress/pal-c-functions-35c50639.svg)
 ![Code in C: bytes](progress/pal-c-code-83f24d2f.svg)
 ![Data in source: bytes](progress/pal-data-b60bcefb.svg)
-![Original names: main](progress/pal-names-a380f793.svg)
+![Original names: main](progress/pal-names-e60698d1.svg)
 
 ## Matched code in detail
 
@@ -44,7 +44,7 @@ Share of each version's bytes (code and data) that comes from real C:
 | PAL Director's Cut (SLES_511.56) | 60 overlays | 719 / 719 (100.0%) | 320,336 / 320,336 (100.0%) |
 
 All versions are built from the same source. All code is proven. Of the data (tables, text, variables) only the part in source is proven (`tools/check_data.py`); the rest still comes from the original files.
-4141 of the 5448 main functions have an original name (beta debug symbols, or the public name of a library function); those mapped by position are likely, not certain. 1229 have a name of ours, which only says what the code seems to do.
+4422 of the 5448 main functions have an original name (beta debug symbols, or the public name of a library function); those mapped by position are likely, not certain. 1025 have a name of ours, which only says what the code seems to do.
 The rest of this page is about the USA version (NTSC-U).
 
 Main executable (SLUS_202.28): **5448 / 5448 functions (100.0%)**, 0x1bbb00 / 0x1bbb00 bytes of code (100.0%).

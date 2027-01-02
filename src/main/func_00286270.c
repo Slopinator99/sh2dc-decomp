@@ -1,8 +1,8 @@
-/* bgCharaSetSlotPointer: a name of ours, the original name is not known */
+/* chkslot: the original name, found by its place between known functions and by its code */
 
 extern void *D_003A8274, *D_003A8284;
 
-int bgCharaSetSlotPointer(void **slot, void *adr) {
+int chkslot(void **slot, void *adr) {
     if (adr != 0) {
         if (adr == D_003A8274) {
             slot[0] = adr;

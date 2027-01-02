@@ -5,13 +5,13 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern TitleMenuRow D_00366B24[]; extern s32 D_0117FD08, D_0117FD10, D_0117FD28, D_0117FCF8; extern f32 D_00366D34, D_0117FD0C, D_0117FD14; extern u8 D_01236255, D_01236254;
-extern DbWatchPoint db_watch_point; void titleDrawTitle(void); void titleDrawLevelMenu(s32); f32 shGetDT(void); s32 titleMenuInput(void); void shSdCall(s32, s32, s32, s32); s16 titleGetCursorSprite(s32); u8 titleGetRiddleLevelFromCursor(s32); s32 titleLevelToSprite(u8); void titleBacktoMainMenuFromLevelMenu(void); f32 shCosF(f32); void SeCall(f32, s32, s32);
+extern DbWatchPoint db_watch_point; void titleDrawTitle(void); void titleDrawLevelMenu(s32); f32 shGetDT(void); s32 titleCheckPad(void); void shSdCall(s32, s32, s32, s32); s16 titleGetCursorSprite(s32); u8 titleGetRiddleLevelFromCursor(s32); s32 titleGetCursorFromBattleLevel(u8); void titleBacktoMainMenuFromLevelMenu(void); f32 shCosF(f32); void SeCall(f32, s32, s32);
 static inline f32 gt(void) { return D_0117FD0C; }
 void titleRiddleSelect(void) {
     titleDrawTitle();
     titleDrawLevelMenu(1);
     D_0117FD0C -= shGetDT();
-    switch (titleMenuInput()) {
+    switch (titleCheckPad()) {
     case 0:
         break;
     case 1:
@@ -37,7 +37,7 @@ void titleRiddleSelect(void) {
         D_00366D34 = 0.0f;
         D_0117FD28 = 4;
         D_01236255 = titleGetRiddleLevelFromCursor(D_0117FD08);
-        D_0117FD08 = titleLevelToSprite(D_01236254);
+        D_0117FD08 = titleGetCursorFromBattleLevel(D_01236254);
         D_0117FD14 = 0.0f;
         D_0117FD0C = 60.0f;
         shSdCall(0x2713, 0, 0, 0);

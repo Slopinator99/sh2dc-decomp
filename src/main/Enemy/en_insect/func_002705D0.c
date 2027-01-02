@@ -6,7 +6,7 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 f32 enGetPlayerAngle(EnLOCAL_DATA *);
 void enInitPath(f32 *, f32);
 f32 enCheckHitEyes(EnLOCAL_DATA *, f32 *, f32 *);
@@ -29,9 +29,9 @@ void enINSCtrlStay(EnLOCAL_DATA *p) {
         enInitPath(&p->path.angle, p->scp->rot.y + shSway1f(-0.5235988f, 0.1f));
         p->u.ins.move_speed = 500.0f;
     }
-    if ((D_0058B33C & 1) && enCheckHitEyes_0(p, &p->scp->pos.x, enemyGetTargetPos(p)) < 0.0f) {
+    if ((D_0058B33C & 1) && enCheckHitEyes_0(p, &p->scp->pos.x, enGetPlayerPos(p)) < 0.0f) {
         shSinCosV_Scale(v, enGetPlayerAngle(p), 600.0f);
-        vuAdd(v, enemyGetTargetPos(p), v);
+        vuAdd(v, enGetPlayerPos(p), v);
         v[1] = p->scp->b_pos.y;
         enINSMove(p, v, 0.9f, 0.17453292f, 1500.0f);
     } else {

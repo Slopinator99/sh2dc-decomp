@@ -1,7 +1,7 @@
-/* enemyGetKindIndex: a name of ours, the original name is not known */
+/* enTransID: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
-s32 enemyGetKindIndex(s32 arg0) {
+s32 enTransID(s32 arg0) {
     switch (arg0) {
     case 0x200:
         return 1;

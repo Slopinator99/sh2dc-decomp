@@ -43,7 +43,7 @@ static char *Oldest_WaveElement_Search(char *a0) {
     return r;
 }
 
-static int func_0024DA80(char *a0, int *src) {
+static int Water00_WaveElement_Addition(char *a0, int *src) {
     int *dst;
     int t;
     int n;
@@ -66,7 +66,7 @@ static int func_0024DA80(char *a0, int *src) {
 /* Grid_Work_Initialize */
 extern void memset(int, int, int);
 
-void func_0024DAE0(int p0) {
+void Water00_Grid_Work_Initialize(int p0) {
     memset(p0 + 0x16C, 0, 0x4800);
 }
 
@@ -84,7 +84,7 @@ typedef struct {
     float g;
 } WaveParam;
 
-int func_0024DB10(char *obj) {
+int Water00_Object_Initialize(char *obj) {
     WaveParam w0;
     WaveParam w1;
     WaveParam w2;
@@ -99,7 +99,7 @@ int func_0024DB10(char *obj) {
     w0.e = 50.0f;
     w0.f = 9.42477798461914f;
     w0.g = 400.0f;
-    func_0024DA80(obj, &w0.type);
+    Water00_WaveElement_Addition(obj, &w0.type);
     w1.type = 1;
     w1.a = 0x26;
     w1.b = 0x26;
@@ -108,7 +108,7 @@ int func_0024DB10(char *obj) {
     w1.e = 40.0f;
     w1.f = 10.681414604187012f;
     w1.g = 500.0f;
-    func_0024DA80(obj, &w1.type);
+    Water00_WaveElement_Addition(obj, &w1.type);
     w2.type = 1;
     w2.a = 0xA;
     w2.b = 0x26;
@@ -117,7 +117,7 @@ int func_0024DB10(char *obj) {
     w2.e = 50.0f;
     w2.f = 15.707962989807129f;
     w2.g = 300.0f;
-    func_0024DA80(obj, &w2.type);
+    Water00_WaveElement_Addition(obj, &w2.type);
     return 1;
 }
 
@@ -131,7 +131,7 @@ typedef struct {
 extern float D_0039B180;
 extern float D_0039B188;
 
-int func_0024DC30(RippleObj *o) {
+int Water00_Object_Motion_00(RippleObj *o) {
     float *c = o->grid[o->cur];
     float *p = o->grid[o->cur ^ 1];
     unsigned int x;
@@ -155,7 +155,7 @@ void sceVu0ScaleVectorXYZ(f32 *, f32 *, f32);
 void sceVu0Normalize();
 
 /* Specular_Calculator */
-f32 func_0024DD40(f32 *view_dir, f32 *dir, f32 *n0) {
+f32 Water00_Specular_Calculator(f32 *view_dir, f32 *dir, f32 *n0) {
     f32 refl[4];
     f32 tmp[4];
     f32 d;
@@ -182,7 +182,7 @@ f32 func_0024DD40(f32 *view_dir, f32 *dir, f32 *n0) {
 }
 
 /* SpecularRGBA_Calculator */
-asm void func_0024DE80(s32 *a, f32 *b, f32 *c, f32 d) {
+asm void Water00_SpecularRGBA_Calculator(s32 *a, f32 *b, f32 *c, f32 d) {
     lui $v1, (0x437F0000 >> 16)
     mtc1 $v1, $f0
     lqc2 $vf30, 0x0($a1)
@@ -257,7 +257,7 @@ extern f32 D_0039B1E0[4];   /* SpecularRgba */
 extern f32 D_0039B1F0;      /* amb_alpha */
 extern f32 D_0039B1F8;      /* light_alpha */
 
-u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
+u32 Water00_Object_Draw(HH_Object_Water_00 *pThis, _anon1 *pObj) {
     u32 result = 0;
     _anon0 *pPk;
     u32 x_index;
@@ -334,7 +334,7 @@ u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
             vec0[3] = 1.0f;
             vec1[3] = 1.0f;
             sceVu0OuterProduct(n0, vec0, vec1);
-            specular_ratio = func_0024DD40(view_dir, dir, n0);
+            specular_ratio = Water00_Specular_Calculator(view_dir, dir, n0);
             if (z_index == 0) {
                 f32 color_scale;
                 HH_ClassWrapper_Transform_PerspectiveProjection_Clip_N(xyzf, stq0, lsm, clip_mat, Grid_Vertex0, 0x3F);
@@ -346,7 +346,7 @@ u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
                     sceVu0AddVector(Rgba, Rgba, Ambient_Color);
                     sceVu0ClampVector(Rgba, Rgba, 0.0f, 255.0f);
                     if (Grid_Vertex0[1] != 0.0f) {
-                        func_0024DE80(rgba, Rgba, D_0039B1E0, specular_ratio);
+                        Water00_SpecularRGBA_Calculator(rgba, Rgba, D_0039B1E0, specular_ratio);
                     } else {
                         sceVu0FTOI0Vector(rgba, Rgba);
                     }
@@ -371,7 +371,7 @@ u32 func_0024DEC0(HH_Object_Water_00 *pThis, _anon1 *pObj) {
                     sceVu0AddVector(Rgba, Rgba, Ambient_Color);
                     sceVu0ClampVector(Rgba, Rgba, 0.0f, 255.0f);
                     if (Grid_Vertex1[1] != 0.0f) {
-                        func_0024DE80(rgba, Rgba, D_0039B1E0, specular_ratio);
+                        Water00_SpecularRGBA_Calculator(rgba, Rgba, D_0039B1E0, specular_ratio);
                     } else {
                         sceVu0FTOI0Vector(rgba, Rgba);
                     }

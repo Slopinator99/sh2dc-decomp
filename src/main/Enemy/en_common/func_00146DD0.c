@@ -8,7 +8,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 s32 enCheckAimedByHuman(void *);
-f32 * enemyGetTargetPos(void *);
+f32 * enGetPlayerPos(void *);
 float enGetPlayerAngle(void *);
 f32 shSinCosV_Scale(void *, f32, f32);
 int shGetDF(void);
@@ -20,7 +20,7 @@ s32 enCheckNearPlayer(EnLOCAL_DATA *arg0, s32 *arg1, f32 *arg2, f32 fparg0) {
     f32 temp_f20;
     f32 var_f20;
 
-    if ((enCheckAimedByHuman(arg0) == 0) || (var_f20 = vuDistXZ((s8 *)&arg0->scp->pos.x, (s8 *)(enemyGetTargetPos(arg0)))) > fparg0) {
+    if ((enCheckAimedByHuman(arg0) == 0) || (var_f20 = vuDistXZ((s8 *)&arg0->scp->pos.x, (s8 *)(enGetPlayerPos(arg0)))) > fparg0) {
         *arg1 = 0;
         return 0;
     }
@@ -43,7 +43,7 @@ s32 enCheckNearPlayer(EnLOCAL_DATA *arg0, s32 *arg1, f32 *arg2, f32 fparg0) {
         var_f20 = temp_f0;
     }
     shSinCosV_Scale(sp50, enGetPlayerAngle(arg0), var_f20);
-    vuAdd(sp50, (s8 *)(enemyGetTargetPos(arg0)), sp50);
+    vuAdd(sp50, (s8 *)(enGetPlayerPos(arg0)), sp50);
     temp_f20 = vuDistXZ((s8 *)&arg0->scp->pos.x, sp50);
     if (!(temp_f20 <= (500.0f * shGetDT()))) {
         vuSub(sp50, sp50, (s8 *)&arg0->scp->pos.x);

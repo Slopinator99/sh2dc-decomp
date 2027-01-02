@@ -8,11 +8,11 @@ extern s32 D_011377EC;
 extern s8 *D_003FF780;
 s32 enReduceTimer(EnLOCAL_DATA *);
 s32 enCheckDamage(EnLOCAL_DATA *);
-void enemyCountKill(EnLOCAL_DATA *);
+void enKillCountUp(EnLOCAL_DATA *);
 void enSetFadeOut(void);
 void enSetTimer(EnLOCAL_DATA *, s32);
 void enBOSBreath(s8 *);
-void enBOSSetAnime(EnLOCAL_DATA *, s32);
+void enBOSAnimeSet(EnLOCAL_DATA *, s32);
 void enSetBlur(void);
 void enResetFilter(void);
 extern s32 D_011377FC;
@@ -32,7 +32,7 @@ void enBOSCtrlDead(s8 *dp) {
 #ifndef VERSION_2001
                 ((SubCharacter *)D_003FF780)->battle.hp = ((SubCharacter *)D_003FF780)->battle.hp_max;
 #endif
-                enemyCountKill((EnLOCAL_DATA *)dp);
+                enKillCountUp((EnLOCAL_DATA *)dp);
                 enSetFadeOut();
                 enSetTimer((EnLOCAL_DATA *)dp, 0x78);
                 ((EnLOCAL_DATA *)dp)->flag |= 8;
@@ -42,7 +42,7 @@ void enBOSCtrlDead(s8 *dp) {
         }
     } else {
         if (dp[3] == 0) {
-            enBOSSetAnime((EnLOCAL_DATA *)dp, 8);
+            enBOSAnimeSet((EnLOCAL_DATA *)dp, 8);
             enSetTimer((EnLOCAL_DATA *)dp, 0x3C);
             enSetBlur();
             ((EnLOCAL_DATA *)dp)->flag |= 8;

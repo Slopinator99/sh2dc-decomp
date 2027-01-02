@@ -18,7 +18,7 @@ void EvSubPictureDisplayOnly();
 void EvSubPictureFilter();
 void evDrawCursorFade();
 void func_01F26330(void);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 EvSubFileLoadAndFadeOut();
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck();
@@ -54,7 +54,7 @@ s32 func_01F25500(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         for (i = 0; i < 3; i++) {
             D_1F28228[i] = 1.0f;
         }
@@ -139,7 +139,7 @@ s32 func_01F25500(void) {
         ST(0xD);
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }

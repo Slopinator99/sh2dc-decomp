@@ -4,8 +4,8 @@
 #include "vector_types.h"
 /* Port of gz_ryf 01F26700. */
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -51,8 +51,8 @@ s32 func_01F27850(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x4E21);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x4E21);
         ST(0x1B);
     case 0x1B:
         if (PlayerEventAnimeSuccessFrame() == 0) {
@@ -128,7 +128,7 @@ s32 func_01F27850(void) {
         break;
     case 0xD:
         layer_adr |= 4;
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }

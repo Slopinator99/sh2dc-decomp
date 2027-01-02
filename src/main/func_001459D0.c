@@ -1,9 +1,9 @@
-/* enemyCountKill: a name of ours, the original name is not known */
+/* enKillCountUp: the original name, found by its place between known functions and by its code */
 #include "common.h"
 
 extern void GameKillEnemyCountUp(signed char);
 
-void enemyCountKill(void *p) {
+void enKillCountUp(void *p) {
     int v = S8(p, 8);
     if (v > 0) {
         GameKillEnemyCountUp(v);

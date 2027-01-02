@@ -10,10 +10,10 @@ void enPAPCtrlDamage();
 void enPAPCtrlDown();
 void enPAPCtrlLastMove();
 void enPAPCtrlRush();
-void func_00148230();
-void func_0015EDD0();
-void func_0015EE50();
-void func_0015EE70();
+void enDyingExec();
+void enPAPCtrlSleep();
+void enPAPCtrlGoPlayable();
+void enPAPCtrlEvent();
 void func_0015EE80();
 void func_0015F320();
 
@@ -27,10 +27,10 @@ EnANIME_DATA EnPAPAnime[33] = {
 };
 
 typedef struct { void * f[6]; } TB;
-TB D_002D3B60 = { { (void *)enDummyCtrl, (void *)enPAPCtrlAutomatic, (void *)func_0015EDD0, (void *)func_0015EE50, (void *)enDummyCtrl, (void *)func_0015EE70 } };
+TB D_002D3B60 = { { (void *)enDummyCtrl, (void *)enPAPCtrlAutomatic, (void *)enPAPCtrlSleep, (void *)enPAPCtrlGoPlayable, (void *)enDummyCtrl, (void *)enPAPCtrlEvent } };
 
 typedef struct { void (*f[10])(s8 *); } Tbl;
-Tbl D_002D3B80 = { { (void *)func_0015EE80, (void *)func_0015F320, (void *)enPAPCtrlChase, (void *)enPAPCtrlRush, (void *)enPAPCtrlAttack, (void *)enPAPCtrlDamage, (void *)enPAPCtrlConfuse, (void *)enPAPCtrlDown, (void *)enPAPCtrlLastMove, (void *)func_00148230 } };
+Tbl D_002D3B80 = { { (void *)func_0015EE80, (void *)func_0015F320, (void *)enPAPCtrlChase, (void *)enPAPCtrlRush, (void *)enPAPCtrlAttack, (void *)enPAPCtrlDamage, (void *)enPAPCtrlConfuse, (void *)enPAPCtrlDown, (void *)enPAPCtrlLastMove, (void *)enDyingExec } };
 
 typedef struct { s16 v[5]; } S16x5;
 S16x5 D_002D3BA8 = { { 0, 10, 30, 60, 100 } };

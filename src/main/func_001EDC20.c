@@ -22,8 +22,8 @@ void loadBgCAM_vcReset();
 extern f32 D_01101980;
 extern Stage_Data* stage;
 extern u32 D_011377B0;
-s32 playerWorkInit();
-s32 mariaRoomInit();
+s32 PlayerInitOnConnect();
+s32 MariaInitOnConnect();
 s32 rainSetTasks();
 extern f32 D_011C1460;
 extern f32 D_011C1468;
@@ -44,9 +44,9 @@ s32 roomLoadStep(void) {
     } else {
         ConnectCharaWorkAdminOut(0);
     }
-    playerWorkInit();
+    PlayerInitOnConnect();
     if ((D_011377B0 >> 0xF) & 1) {
-        mariaRoomInit();
+        MariaInitOnConnect();
     }
     d = &D_01101980;
     s = &D_011C1460;

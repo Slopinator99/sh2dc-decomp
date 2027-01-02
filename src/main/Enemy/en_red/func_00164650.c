@@ -5,9 +5,9 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, f32 *);
-s32 enemyIsLit(EnLOCAL_DATA *);
+s32 enCheckSeeLight(EnLOCAL_DATA *);
 f32 enREDGetFeelRange(void);
 s32 enemyIsOnScreen(EnLOCAL_DATA *);
 f32 enCalcDirection(f32 *, f32 *);
@@ -28,12 +28,12 @@ s32 enREDCanSeePlayer(EnLOCAL_DATA *arg0) {
     register f32 *p;
 
     e = arg0;
-    p = enemyGetTargetPos(arg0);
+    p = enGetPlayerPos(arg0);
     n = D_0058B338;
     t = &e->scp->pos.x;
     d = enemyCheckSightLine(e, p, t);
     if (d >= 0.0f) {
-        if (n > 0 && enemyIsLit(e)) {
+        if (n > 0 && enCheckSeeLight(e)) {
             return 1;
         }
         return 0;

@@ -4,7 +4,7 @@
 #include "version.h"
 #include "enemy_work.h"
 #include "sub_character.h"
-float *enemyGetTargetPos(EnLOCAL_DATA *e);
+float *enGetPlayerPos(EnLOCAL_DATA *e);
 void enINSMove(EnLOCAL_DATA *e, float *pos, float a, float b, float c);
 void SeCallPosChange(int id, float *pos, int a, float vol); /* SeCallPosChange */
 void enDeleteEnemy(EnLOCAL_DATA *e); /* enDeleteEnemy */
@@ -75,7 +75,7 @@ void enINSCtrlEscape(EnLOCAL_DATA *e) {
     register float *dst;
     register float *src;
 
-    enemyGetTargetPos(e);
+    enGetPlayerPos(e);
     if (e->slv == 0) {
         best = 0.0f;
         i = 0;

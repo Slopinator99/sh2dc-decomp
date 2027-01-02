@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* playerFindAnimeInfo: a name of ours, the original name is not known */
+/* PlayerGetStageAnime: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -9,7 +9,7 @@ typedef struct { u16 id; s8 pad[10]; } Ent;
 extern SubCharacter *D_003FF780;
 extern Ent D_002D19D0[];
 extern Ent *D_003FFCD0;
-Ent *playerFindAnimeInfo(s32 id) {
+Ent *PlayerGetStageAnime(s32 id) {
     s32 i = 0;
     s32 k;
 

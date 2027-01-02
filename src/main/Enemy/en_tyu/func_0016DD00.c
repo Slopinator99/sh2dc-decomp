@@ -6,7 +6,7 @@
 #include "sub_character.h"
 
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
-void enemySetMoveTarget(f32, f32, EnLOCAL_DATA *);
+void enSetHP(f32, f32, EnLOCAL_DATA *);
 void enFlagSetRotFloor(EnLOCAL_DATA *);
 
 #ifndef VERSION_2001
@@ -21,7 +21,7 @@ void enTY3InitData(EnLOCAL_DATA *arg0) {
     arg0->kind2 = 1;
     enSetSize(arg0, 250.0f, 150.0f, 75.0f, 100.0f);
     e->type = 1;
-    enemySetMoveTarget(8.0f, 8.0f, e);
+    enSetHP(8.0f, 8.0f, e);
     switch (e->scp->en_first_status) {
     case 1:
     case 3:

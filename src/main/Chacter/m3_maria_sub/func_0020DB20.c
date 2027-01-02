@@ -2,7 +2,7 @@
 #include "version.h"
 #include "sub_character.h"
 /* MariaCheckDamage (src/Chacter/m3_maria_sub.c, beta debug symbols) */
-void mariaCheckStuck(void);
+void MariaPushedAnyoneIsOn(void);
 void shBattleGetResult(SubCharacter *o);
 int MariaTouchJamesCheck(void);
 void mar_main_st_set(int a, void *w);
@@ -25,7 +25,7 @@ void MariaCheckDamage(SubCharacter *o) {
     register float *s;
     register float *d;
 
-    mariaCheckStuck();
+    MariaPushedAnyoneIsOn();
     D_011C1C97 = 0;
     d = &o->b_pos.x;
     s = &o->pos.x;

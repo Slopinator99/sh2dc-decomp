@@ -24,8 +24,8 @@ void EvSubPictureDisplayOnly();
 void EvSubPictureFilter();
 void evDrawCursorFade();
 void func_01F26430();
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 int SeCallPos(int sd_no, float volume, s32 *pos, int status);
 void fontMessageNum();
 s32 fontGetStatus();
@@ -65,8 +65,8 @@ s32 func_01F25B50(void) {
     }
     switch (D_1137720) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         f = D_11377EC;
         if ((f >> 5) & 1) {
             if (((f >> 11) & 1) || ((f >> 12) & 1)) {
@@ -220,7 +220,7 @@ s32 func_01F25B50(void) {
         ST(0xD);
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         ScreenEffectFadeStart(4, 0.0f);
         D_11377EC &= ~0x20;
         D_11377EC &= ~0x40;

@@ -13,7 +13,7 @@ static int dbfntlocate(unsigned char a) {
     return v;
 }
 
-static int func_001D0BF0(unsigned char a) {
+static int shPadStickDeadZone(unsigned char a) {
     int v = a;
     if (v > 0x4F) {
         if (v < 0xB0) {
@@ -23,7 +23,7 @@ static int func_001D0BF0(unsigned char a) {
     return v;
 }
 
-s32 func_001D0D30(u8 *p, s32 a, s32 b, s32 c) {
+s32 shPadStickFromButtons(u8 *p, s32 a, s32 b, s32 c) {
     s32 x, y;
     if (((1LL << a) & 0x0C30300000F0LL) == 0) {
         return 0;
@@ -38,14 +38,14 @@ s32 func_001D0D30(u8 *p, s32 a, s32 b, s32 c) {
     y = p[c];
     x = dbfntlocate(x);
     y = dbfntlocate(y);
-    p[a] = func_001D0BF0((x + 0x100 - y) / 2);
+    p[a] = shPadStickDeadZone((x + 0x100 - y) / 2);
     return 1;
 }
 
 static inline s32 gt(u8 *p, s32 i) {
     return p[i];
 }
-s32 func_001D0EF0(u8 *p, u64 mask) {
+s32 shPadGetMaxStick(u8 *p, u64 mask) {
     s32 i;
     s32 hi;
     s32 lo;
@@ -59,7 +59,7 @@ s32 func_001D0EF0(u8 *p, u64 mask) {
     while (mask) {
         if (mask & 1) {
             c = p[i];
-            c = func_001D0BF0(c);
+            c = shPadStickDeadZone(c);
             v = c - 0x80;
             if (v < 0) {
                 if (v < lo) {
@@ -72,5 +72,5 @@ s32 func_001D0EF0(u8 *p, u64 mask) {
         i++;
         mask >>= 1;
     }
-    return func_001D0BF0(hi + lo + 0x80);
+    return shPadStickDeadZone(hi + lo + 0x80);
 }

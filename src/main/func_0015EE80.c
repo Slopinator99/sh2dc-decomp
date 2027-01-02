@@ -11,9 +11,9 @@ f32 enCalcAngleDifference(f32, f32);
 f32 enInitPath(f32, f32 *);
 s32 enSetPath(void *, float *, float *);
 void enPAPMoveAngle(void *);
-s32 enPAPCheckPlayer(void *);
+s32 enPAPCanSeePlayer(void *);
 s32 enPAPCheckDamageResult(void *);
-void enPAPSetAnime(void *, s32);
+void enPAPAnimeSet(void *, s32);
 void enPAPAutoRecovery(void *);
 f32 enPAPGetWalkSpeed(void *);
 void enPAPSoundSigns(void *);
@@ -28,7 +28,7 @@ void enPAPCtrlWait15EE80(Arg0 *arg0) {
     s8 temp_v1;
 
     if ((enCheckDamage(arg0) == 0) || (enPAPCheckDamageResult(arg0) == 0)) {
-        temp_v0 = enPAPCheckPlayer(arg0);
+        temp_v0 = enPAPCanSeePlayer(arg0);
         if (temp_v0 == 2) {
             arg0->x2 = 4;
             arg0->x3 = 0;
@@ -42,7 +42,7 @@ void enPAPCtrlWait15EE80(Arg0 *arg0) {
         temp_v1 = arg0->x3;
         switch (temp_v1) {
         case 0:
-            enPAPSetAnime(arg0, 1);
+            enPAPAnimeSet(arg0, 1);
             enPAPGetWalkSpeed(arg0);
             enInitPath(arg0->x20->x34, (f32 *)((s8 *)arg0 + 0x24));
             shSinCosV_Scale(sp20, arg0->x20->x34, 1500.0f);
@@ -51,7 +51,7 @@ void enPAPCtrlWait15EE80(Arg0 *arg0) {
             break;
         case 1:
             if (shRandF() < 0.01f) {
-                enPAPSetAnime(arg0, 2);
+                enPAPAnimeSet(arg0, 2);
                 arg0->x3 = 2;
             } else {
                 if ((vuDistXZ((s8 *)arg0 + 0xC0, (s8 *)arg0->x20 + 0x20) < 750.0f) || (shRandF() < 0.01f)) {
@@ -67,13 +67,13 @@ void enPAPCtrlWait15EE80(Arg0 *arg0) {
             break;
         case 2:
             if (arg0->x14 == -1) {
-                enPAPSetAnime(arg0, 1);
+                enPAPAnimeSet(arg0, 1);
                 arg0->x3 = 1;
             }
             break;
         case 3:
             if (arg0->x14 == -1) {
-                enPAPSetAnime(arg0, 1);
+                enPAPAnimeSet(arg0, 1);
                 arg0->x3 = 1;
             }
             break;
@@ -84,13 +84,13 @@ void enPAPCtrlWait15EE80(Arg0 *arg0) {
 #else
         if (!(enCalcAngleDifference(arg0->x28, arg0->x24) <= 1.5707964f)) {
 #endif
-            enPAPSetAnime(arg0, 0x1E);
+            enPAPAnimeSet(arg0, 0x1E);
             arg0->x3 = 3;
         }
 #if !defined(VERSION_2001) || defined(VERSION_PAL) || defined(VERSION_JP)
         if ((arg0->x3 != 3) && (enCheckHuggedPlayer() != 0) && (arg0->x9C < 1000.0f) && (enCalcAngleDifference(arg0->x20->x34, enGetPlayerDirection(arg0)) < 1.0471976f)) {
             arg0->x28 = shAngleRegulate(3.1415927f + enGetPlayerDirection(arg0));
-            enPAPSetAnime(arg0, 0x1E);
+            enPAPAnimeSet(arg0, 0x1E);
             arg0->x3 = 3;
         }
 #endif

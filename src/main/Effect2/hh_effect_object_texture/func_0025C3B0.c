@@ -22,7 +22,7 @@ struct HH_Local_TextureInfomeation {
 };
 int TextureContext_DesignateEntryLevel_EntryCheck(unsigned int level, HH_Local_TextureInfomeation *info);
 char *HH_MemoryManager_AllocateMemoryBlock_Get(int a);
-char *memAlign64End(char *p, int size, int slot);
+char *HH_MemoryManager_DesignateSize_Alignment64Address_Calculator(char *p, int size, int slot);
 int FcRead(void *file, char *dst);   /* FcRead */
 int fsSync(int a, int h);            /* fsSync */
 void wrapPrintf(const char *fmt, ...);
@@ -58,7 +58,7 @@ unsigned int TextureBinary_DesignateEntryLevel_Load(unsigned int level) {
                 ctx = &D_0120CC40[info->Register_Texture_ID];
                 if (ctx->Enable == 0) {
                     buf = HH_MemoryManager_AllocateMemoryBlock_Get(2);
-                    buf = memAlign64End(buf, 0x44800, slot);
+                    buf = HH_MemoryManager_DesignateSize_Alignment64Address_Calculator(buf, 0x44800, slot);
                     h = FcRead(info->pFileID, buf);
                     if (h != -1) {
                         do {

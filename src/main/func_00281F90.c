@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* videoDecRingGet: a name of ours, the original name is not known */
+/* readBufBeginGet: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
 typedef struct 
@@ -9,7 +9,7 @@ typedef struct
   s32 count;
   s32 size;
 } Rb;
-s32 videoDecRingGet(Rb *rb, u8 **get)
+s32 readBufBeginGet(Rb *rb, u8 **get)
 {
   s32 n = rb->count;
   s32 put = rb->put;

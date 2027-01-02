@@ -6,7 +6,7 @@
 /* RODATA: 0x3C2430 */
 
 typedef int u128 __attribute__((mode(TI)));
-s32 enCheckSpray(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enGetPlayerDistance(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); f32 shGetDT(void);
+s32 enCheckSpray(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enGetPlayerPos(EnLOCAL_DATA *); f32 enGetPlayerDistance(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); f32 shGetDT(void);
 #define SPOS ((f32 *)((s32)dp->scp + 0x20))
 #define ST(a, s) dp->act = a; dp->sub = s;
 s32 enREDSetDamage(EnLOCAL_DATA *); void enREDAnimeSet(EnLOCAL_DATA *, s32); void enREDAnimeReset(EnLOCAL_DATA *, s32); s32 enREDCanSeePlayer(EnLOCAL_DATA *); void enREDGetWalkSpeed(EnLOCAL_DATA *); f32 enREDGetRotSpeed(void); void enREDSoundLife(EnLOCAL_DATA *); void enREDGetAttackSpeed(EnLOCAL_DATA *);
@@ -29,7 +29,7 @@ static inline f32 dxz(register f32 *a, register f32 *b) {
 }
 extern s32 D_011377C0; extern f32 D_002D3CA0[][4];
 void enREDCtrlBattleEnd(EnLOCAL_DATA *dp) {
-    f32 *target = enemyGetTargetPos(dp);
+    f32 *target = enGetPlayerPos(dp);
 
     if (enCheckDamage(dp)) {
         enResetDamage(dp);

@@ -18,9 +18,9 @@ extern s32 D_3D31E0, D_3D1888, D_01F276A0, D_01F27640, D_3D2B70, D_01F27580, D_0
     D_01F27670, D_01F27620, D_01F27750, D_01F27760;
 void FcRead(s32 *, u8 *);
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void CharaDataLoadDemo();
-void shSdBgmRequest();
+void SeBgmCall();
 s32 DramaDemoMain();
 int SeCallPos(int sd_no, float volume, QuadWord *pos, int status);
 void ScreenEffectFadeStart(s32, f32);
@@ -55,9 +55,9 @@ s32 func_01F256C0(void) {
         { u8 *b = D_127AA80; FcRead(&D_3D31E0, b); }
         { u8 *b = D_127EA80; FcRead(&D_3D1888, b); }
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         CharaDataLoadDemo(&D_01F276A0, 0);
-        shSdBgmRequest(0);
+        SeBgmCall(0);
         D_01F28250 = 0;
         D_01F28248 = 0;
         ST(0x17);
@@ -112,7 +112,7 @@ s32 func_01F256C0(void) {
         CharaWorkCreate(0x558, 0, &D_01F27770, &D_01F27780, 0);
         sh2gfw_SetNoise_CharaTexture(0x558);
         ScreenEffectFadeStart(4, 4.0f);
-        shSdBgmRequest(0x25);
+        SeBgmCall(0x25);
         D_11377F0 |= 0x8000;
         ST(0x16);
     case 0x16:
@@ -140,7 +140,7 @@ s32 func_01F256C0(void) {
             D_11377FC |= 0x20000;
             CharaWorkCreate(0x558, 0, &D_01F27770, &D_01F27780, 0);
             sh2gfw_SetNoise_CharaTexture(0x558);
-            shSdBgmRequest(0x25);
+            SeBgmCall(0x25);
             shSdCall(0x3F4, 0, 0, 0);
         } else if (m == 2) {
             CharaDataDeleteOne(0x104);
@@ -153,7 +153,7 @@ s32 func_01F256C0(void) {
         D_1137744 = 3;
         ScreenEffectFadeStart(5, 0.0f);
         CharaDataDeleteOne(0x103);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

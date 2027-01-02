@@ -11,12 +11,12 @@ extern void shDBG_InitFontEnv();
 extern void sh2gfw_init_shcamera();
 extern void sh2shd_init_shadow();
 extern void fontClear();
-extern void noiseMakeTexture();
+extern void sh2gfw_test_MakeNoise();
 extern void nowLoadingInit();
 extern void HH_MemoryManager_MemoryBlock_All_Allocate();
 extern void HH_Effect_Object_Texture_AlwaysTexture_Initialize();
 extern void fjInitAll();
-extern void lensFlareInit();
+extern void shLensFlareInit();
 
 void step_init_ONE(void) {
     loadBgTEX_Replace(0, 0, 0, 0);
@@ -32,10 +32,10 @@ void step_init_ONE(void) {
     sh2gfw_init_shcamera();
     sh2shd_init_shadow();
     fontClear();
-    noiseMakeTexture();
+    sh2gfw_test_MakeNoise();
     nowLoadingInit();
     HH_MemoryManager_MemoryBlock_All_Allocate();
     HH_Effect_Object_Texture_AlwaysTexture_Initialize();
     fjInitAll();
-    lensFlareInit();
+    shLensFlareInit();
 }

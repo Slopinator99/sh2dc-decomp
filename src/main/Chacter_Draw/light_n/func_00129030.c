@@ -5,7 +5,7 @@
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 type; s8 p4[0x3C]; f32 x40[4], x50[4], x60[4]; } Li;
 extern f32 D_004515C8, D_004515D0[4], D_004515E0[4][4], D_00451620[4][4], D_00451410[4][4], D_00451490[4][4], D_010F6CD0[4][4], D_002D2590[4], D_002D25A0[4], D_002D25B0[4], D_002D25C0[4], zero_fmatrix[4][4], D_002D2620[4], D_002D2630[4];
-void sceVu0CopyVector(f32 *, f32 *); void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]); Li *lightGetWork(s32); void sceVu0TransposeMatrix(f32 (*)[4], f32 (*)[4]); s32 CompareByIntensity(void *, void *); void qsort(void *, s32, s32, s32 (*)(void *, void *)); void sceVu0AddVector(f32 *, f32 *, f32 *); void sceVu0Normalize(f32 *, f32 *); f32 sceVu0InnerProduct(f32 *, f32 *); void sceVu0OuterProduct(f32 *, f32 *, f32 *);
+void sceVu0CopyVector(f32 *, f32 *); void sceVu0CopyMatrix(f32 (*)[4], f32 (*)[4]); Li *LightPointer(s32); void sceVu0TransposeMatrix(f32 (*)[4], f32 (*)[4]); s32 CompareByIntensity(void *, void *); void qsort(void *, s32, s32, s32 (*)(void *, void *)); void sceVu0AddVector(f32 *, f32 *, f32 *); void sceVu0Normalize(f32 *, f32 *); f32 sceVu0InnerProduct(f32 *, f32 *); void sceVu0OuterProduct(f32 *, f32 *, f32 *);
 static inline void mkview(FloatVec4 *m, f32 *up, f32 *dir) {
     if (dir[0] == 0.0f && dir[1] == 0.0f && dir[2] == 0.0f) {
         dir[0] = 1.0f;
@@ -38,7 +38,7 @@ void UpdateReflections(void) {
     sceVu0CopyVector(D_004515D0, D_002D2590);
     sceVu0CopyMatrix(D_004515E0, zero_fmatrix);
     for (i = 0; i < 12; i++) {
-        Li *l = lightGetWork(i);
+        Li *l = LightPointer(i);
 
         switch (l->type) {
         case 4:

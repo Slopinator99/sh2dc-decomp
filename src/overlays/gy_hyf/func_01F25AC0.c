@@ -3,8 +3,8 @@
 #include "version.h"
 #include "sub_character.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -36,7 +36,7 @@ extern volatile s32 D_01F26B80;
 extern s32 D_01F26A14, D_01F26A44;
 extern s32 D_01F26A10, D_01F26A40;
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 SubCharacter *shCharacterGetSubCharacter();
 s32 DramaDemoMain();
 void demoMainLoop();
@@ -56,7 +56,7 @@ s32 func_01F25AC0(void) {
     switch (temp_v1) {
     case 0:
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         D_01F26A44 = D_01F26A14 = D_01F26B80;
         shCharacterGetSubCharacter(0x727, 0)->status &= ~0x10;
         ST(0x16);
@@ -88,7 +88,7 @@ s32 func_01F25AC0(void) {
         CharaDataDeleteOne(0x106);
         CharaDataDeleteOne(0x405);
         CharaDataDeleteOne(0x430);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         shCharacterMariaModelToPlayable();
         CharaAdminPlayableDisplay(0xF);

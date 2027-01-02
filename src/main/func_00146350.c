@@ -10,12 +10,12 @@ typedef struct {
     f32 r[3];
     f32 a[3];
 } Tbl;
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, f32 *);
 f32 enCalcDirection(f32 *, f32 *);
 f32 enCalcAngleDifference(f32, f32);
 s32 enCheckNoDamageHuman(EnLOCAL_DATA *);
-s32 enemyIsLit(EnLOCAL_DATA *);
+s32 enCheckSeeLight(EnLOCAL_DATA *);
 void enemySightTimerAdd(EnLOCAL_DATA *);
 void enemySightTimerSub(EnLOCAL_DATA *);
 s32 enGetMode(EnLOCAL_DATA *);
@@ -31,7 +31,7 @@ s32 enemyUpdateSight(EnLOCAL_DATA *e, Tbl *t, f32 ang) {
     s32 r;
     f32 *p;
 
-    p = enemyGetTargetPos(e);
+    p = enGetPlayerPos(e);
     m = &e->scp->pos.x;
     d = enemyCheckSightLine(e, p, m);
     u = &e->scp->pos.x;
@@ -51,7 +51,7 @@ s32 enemyUpdateSight(EnLOCAL_DATA *e, Tbl *t, f32 ang) {
     }
     r = 1;
     if (d > 0.0f && d < t->range[D_0058B338] && a < t->ang) {
-        if (enemyIsLit(e)) {
+        if (enCheckSeeLight(e)) {
             enemySightTimerAdd(e);
             goto check;
         }
@@ -61,7 +61,7 @@ s32 enemyUpdateSight(EnLOCAL_DATA *e, Tbl *t, f32 ang) {
         enemySightTimerSub(e);
         return 0;
     }
-    if (enemyIsLit(e)) {
+    if (enCheckSeeLight(e)) {
         enemySightTimerAdd(e);
         goto check;
     }

@@ -12,8 +12,8 @@ extern volatile u32 D_11377D8;
 extern volatile u16 D_1137C48;
 extern u8 D_1236255;
 extern u32 D_11377B0[];
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 #define BIT(arr, n) ((arr[(n) >> 5] >> ((n) & 0x1F)) & 1)
 
@@ -25,8 +25,8 @@ s32 func_01F25710(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         if (!((D_11377D8 >> 16) & 1)) {
             ST(0x1A);
         } else {
@@ -91,7 +91,7 @@ s32 func_01F25710(void) {
         ST(0xD);
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         for (i = 0; i < 6; i++) {
             D_11377B0[(i + 0x151) >> 5] &= ~(1 << ((i + 0x151) & 0x1F));
         }

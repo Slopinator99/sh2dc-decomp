@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* playerLowerStand: a name of ours, the original name is not known */
+/* lower_stand: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "sub_character.h"
 
@@ -12,7 +12,7 @@ extern s32 D_003FFC94;
 extern s32 D_003FFC98;
 extern s32 D_011C18B8;
 
-void playerLowerStand(SubCharacter *arg0) {
+void lower_stand(SubCharacter *arg0) {
     actwithwep_flg_set(0, &D_003FF780);
     D_003FFC94 -= D_011C18B8;
     PlayerSpeedDownToStand(arg0);

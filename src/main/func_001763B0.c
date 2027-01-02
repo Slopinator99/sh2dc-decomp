@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* packetCloseGifTag: a name of ours, the original name is not known */
+/* spkCloseGiftagS: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #pragma opt_common_subs off
@@ -16,7 +16,7 @@ void spkSetOT(void);
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void packetCloseGifTag(void) {
+void spkCloseGiftagS(void) {
     u64 *t;
     u32 n;
     u64 tag;

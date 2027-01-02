@@ -1,2 +1,2 @@
-/* pssStub281A90: a name of ours, the original name is not known */
-void pssStub281A90(void) {}
+/* ErrMessage: the original name, found by its place between known functions and by its code */
+void ErrMessage(void) {}

@@ -8,10 +8,10 @@ s32 enMoveAngleToPlayer(EnLOCAL_DATA *, f32);
 s32 enInitPath(f32, void *);
 s32 enAnimeReverse();
 void * enCommunicateTribe(s32, void *);
-s32 enSCUUpdateSight();
-s32 enSCUSetAnime();
+s32 enSCUCanSeePlayer();
+s32 enSCUAnimeSet();
 s32 enSCUAutoRecovery();
-s32 enSCUGetMoveSpeed();
+s32 enSCUGetWalkSpeed();
 f32 enSCUGetRotSpeed(void);
 s32 enSCUSoundLife();
 
@@ -24,15 +24,15 @@ void enSCUCtrlBackward(EnLOCAL_DATA *arg0) {
         return;
     }
     if (arg0->slv == 0) {
-        enSCUSetAnime(arg0, 1);
-        enSCUGetMoveSpeed(arg0);
+        enSCUAnimeSet(arg0, 1);
+        enSCUGetWalkSpeed(arg0);
         enAnimeReverse(arg0);
         enInitPath(arg0->scp->rot.y, (s8 *)arg0 + 0x24);
         arg0->slv = arg0->slv + 1;
     }
     enMoveAngleToPlayer(arg0, enSCUGetRotSpeed());
     enSCUAutoRecovery(arg0);
-    temp_v0 = enSCUUpdateSight(arg0);
+    temp_v0 = enSCUCanSeePlayer(arg0);
     if ((temp_v0 == 3) && ((arg0->anim_loop >= 2) || (enGetMode() >= 3))) {
         arg0->mlv = 7;
         arg0->slv = 0;

@@ -16,8 +16,8 @@ extern f32 D_01F291D0, D_01F291D4;
 extern Vec2Xy D_01F29210[];
 extern u8 D_127AA80[];
 extern s32 D_3D1600, D_01F291E0, D_01F291B0;
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 void FcRead(s32 *, u8 *);
 void CharaDataLoadDemo();
 s32 EvSubQuestion();
@@ -25,7 +25,7 @@ s32 fontGetStatus();
 void CharaDataLoadCancel();
 s32 fsSync();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 SubCharacter *shCharacterGetSubCharacter(s32, s16);
 s32 DramaDemoMain();
 void CharaDataDeleteOne();
@@ -43,8 +43,8 @@ s32 func_01F25B10(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         { u8 *b = D_127AA80; FcRead(&D_3D1600, b); }
         CharaDataLoadDemo(&D_01F291E0, 1);
         ST(0xA);
@@ -65,7 +65,7 @@ s32 func_01F25B10(void) {
         }
         CharaDataLoadDemo(&D_01F291E0, 0);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         for (i = 0; i < 6; i++) {
             if (BIT(D_11377B0, i + 0x15D)) {
                 break;
@@ -87,7 +87,7 @@ s32 func_01F25B10(void) {
         shCharacter_Manage_Delete(0, 0x41C, 6);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         n = D_1137C48;
         for (i = 0; i < 6; i++) {
@@ -106,7 +106,7 @@ s32 func_01F25B10(void) {
         }
         ST(0xD);
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         for (i = 0; i < 6; i++) {
             D_11377B0[(i + 0x15D) >> 5] &= ~(1 << ((i + 0x15D) & 0x1F));
         }

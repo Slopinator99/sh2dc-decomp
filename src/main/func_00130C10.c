@@ -6,7 +6,7 @@ typedef struct { s8 pad[0x10]; u16 a; u16 b; } Obj;
 extern s8 D_0064FE30[];
 extern s8 D_0064FE4C[];
 s32 drawEnvIsSubScenarioStage(void);
-s32 shadowLightFindForChara(s32, s8 *, s8 *, s8 *, Obj *);
+s32 sh2gfw_Get_ShadowLight(s32, s8 *, s8 *, s8 *, Obj *);
 void sh2shd_Draw_ShadowChar(Obj *, s32, s32, s32, s16, s8 *, s8 *, s8 *);
 void shadowLightDrawChara(s32, void *, Obj *);
 void charaDrawOneShadow(s32 i, s32 a, Obj *o) {
@@ -14,7 +14,7 @@ void charaDrawOneShadow(s32 i, s32 a, Obj *o) {
     s32 r;
 
     if (drawEnvIsSubScenarioStage() == 0) {
-        r = shadowLightFindForChara(a, b0, b1, b2, o);
+        r = sh2gfw_Get_ShadowLight(a, b0, b1, b2, o);
         if (r >= 0) {
             sh2shd_Draw_ShadowChar(o, *(s32 *)(D_0064FE4C + i * 0x94), o->a, o->b, r, b0, b1, b2);
         }

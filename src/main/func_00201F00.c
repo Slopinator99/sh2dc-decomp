@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* playerCheckAttack: a name of ours, the original name is not known */
+/* PlayerCheckAttack: the original name, found by its place between known functions and by its code */
 /* RODATA: 0x3C67B0 */
 #include "types.h"
 #include "version.h"
@@ -9,7 +9,7 @@ typedef struct { u8 q0[112]; u8 x70; u8 x71; u8 q1[6]; u8 x78; u8 q2[7]; u32 x80
 #define G D_003FF780
 #define SET player_flg_on
 #define CLR player_flg_off
-void playerCheckAttack(s32 a) { _AnimeInfo *r = shCharacterAnimeGetInfo_(a, 1); Pl *p = &D_003FF780; if (G.x70 == 0x1A && ((G.x90 & 2) || r->loop)) { PlayerRequestAttack(p, 0); G.x539 = 0; } if (p->x520 && (p->x70 < 0x12 || p->x70 > 0x1D)) { PlayerRequestAttackFinish(p); SET(&p->x80, 0x20000000); } else CLR(&p->x80, 0x20000000);
+void PlayerCheckAttack(s32 a) { _AnimeInfo *r = shCharacterAnimeGetInfo_(a, 1); Pl *p = &D_003FF780; if (G.x70 == 0x1A && ((G.x90 & 2) || r->loop)) { PlayerRequestAttack(p, 0); G.x539 = 0; } if (p->x520 && (p->x70 < 0x12 || p->x70 > 0x1D)) { PlayerRequestAttackFinish(p); SET(&p->x80, 0x20000000); } else CLR(&p->x80, 0x20000000);
  if (p->x80 & 0x20000000) { if (p->x533) { p->x532 = p->x533; p->x542 = p->x532 == 7 ? p->x4D4 + V2001(0x24, 0x1E) : p->x4D4 + V2001(0x1F, 0x19); shBattleAttackHitCheckInit(a); if (p->x70 != 0x1D) { upper_st_set(0x1D, p); upper_flg_set(0x1D, p); SET(&p->x88, 0x40); lower_st_set(0x1D, p); lower_flg_set(0x1D, p); SET(&p->x8C, 0x40); } p->x533 = 0; p->x536 = -1; p->x527 = 0; } }
  else if (p->x80 & 0x10000000) { if (p->x533) { shBattleAttackHitCheckInit(a); switch (p->x52C) { case 1: V2001(case 9:, ) if (p->x52E == 0 && p->x530 != 0) { p->x532 = 0; p->x542 = V2001((u8)(G.x52C == 1 ? 3 : 0x1B), 3); } else { if (p->x536 == 1 || u_anime_flg_on(0x40)) { p->x536 = 1; p->x532 = 2; p->x542 = V2001((u8)(G.x52C == 1 ? 2 : 0x1A), 2); } else { p->x532 = 1; p->x542 = V2001((u8)(G.x52C == 1 ? 1 : 0x19), 1); } PlayerGetTarget(); if (p->x4E4) p->x527 = 1; } switch (p->x71) { case 8: case 9: case 0xB: case 0xA: break; default: SET(&p->x84, 0x4000000); break; case 0x1A: SET(&p->x84, 0x10000000); break; } break;
  case 2: if (p->x52E == 0 && p->x530 != 0) p->x542 = 5; else { p->x532 = 2; p->x542 = 4; } switch (p->x71) { case 8: case 9: case 0xB: case 0xA: CLR(&p->x84, 0x100); CLR(&p->x84, 0x200); CLR(&p->x84, 0x800); CLR(&p->x84, 0x400); SET(&p->x84, 0x4000000); break; } break;

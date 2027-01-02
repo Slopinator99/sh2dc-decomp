@@ -631,7 +631,7 @@ s8 D_011C1790;
 s8 D_011C1798;
 
 #ifndef VERSION_2001 /* the same variable as the one at 0x11C17B0 there */
-int D_011C17A0[4]; /* start of the struct Opt of func_001F6010 */
+int D_011C17A0[4]; /* start of the struct Opt of config_main */
 #endif
 
 char D_011C17B0;

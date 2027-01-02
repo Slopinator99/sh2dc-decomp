@@ -8,14 +8,14 @@
 #pragma fast_fptosi on
 s32 enCheckDamage(EnLOCAL_DATA *);
 void enMKNAnimeSet(EnLOCAL_DATA *, s32);
-f32 *enemyGetTargetPos(EnLOCAL_DATA *);
+f32 *enGetPlayerPos(EnLOCAL_DATA *);
 void enSetPath(EnLOCAL_DATA *, f32 *, void *);
 f32 enMKNGetRotSpeed(void);
 void enMoveAngle(EnPATH_DATA *, f32);
 f32 enCalcSpeedRate(s8 *, f32, f32 *);
-f32 enMKNGetMoveSpeed(EnLOCAL_DATA *);
+f32 enMKNGetWalkSpeed(EnLOCAL_DATA *);
 void enMKNAutoRecovery(EnLOCAL_DATA *);
-s32 enMKNUpdateSight(EnLOCAL_DATA *);
+s32 enMKNCanSeePlayer(EnLOCAL_DATA *);
 s32 enGetMode(void);
 void enMKNSoundLife(EnLOCAL_DATA *);
 void enMKNCtrlChase(EnLOCAL_DATA *dp) {
@@ -33,13 +33,13 @@ void enMKNCtrlChase(EnLOCAL_DATA *dp) {
         enMKNAnimeSet(dp, 1);
         b[3]++;
     }
-    enSetPath(dp, enemyGetTargetPos(dp), (s8 *)dp->scp + 0x20);
+    enSetPath(dp, enGetPlayerPos(dp), (s8 *)dp->scp + 0x20);
     enMoveAngle((EnPATH_DATA *)&dp->path.angle, enMKNGetRotSpeed());
     dp->scp->rot.y = dp->path.angle;
-    p = enemyGetTargetPos(dp);
-    dp->anim_s = 4096.0f * enMKNGetMoveSpeed(dp) * enCalcSpeedRate((s8 *)dp->scp + 0x20, dp->scp->rot.y, p);
+    p = enGetPlayerPos(dp);
+    dp->anim_s = 4096.0f * enMKNGetWalkSpeed(dp) * enCalcSpeedRate((s8 *)dp->scp + 0x20, dp->scp->rot.y, p);
     enMKNAutoRecovery(dp);
-    r = enMKNUpdateSight(dp);
+    r = enMKNCanSeePlayer(dp);
     if (r == 3 && ((u8 *)b)[0xA]) {
         b[2] = 8;
         b[3] = 0;

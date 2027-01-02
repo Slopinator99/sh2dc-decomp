@@ -25,7 +25,7 @@ void CharaDataDeleteAll();
 s32 FcGetFileSize(char *);
 void FcRead(char *, u8 *);
 void fsSync();
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 void shSdCall(s32, s32, s32, s32);
 s32 shSdStat(void);
 void EvSubPictureStart();
@@ -40,7 +40,7 @@ f32 shGetDT(void);
 void func_01F26280(void);
 void func_01F264E0(void);
 void evSetEndingFlags();
-void shSdBgmRequest();
+void SeBgmCall();
 
 /* Loads 26 files into consecutive 2 KB-aligned buffers, then the opening states. noiseInit takes the 1 the
    switch compare left in a0. */
@@ -73,7 +73,7 @@ s32 func_01F25D70(void) {
             FcRead(D_01F278D0[i], D_1F281E0[i]);
         }
         fsSync(0, -1);
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         shSdCall(0x3F4, 0, 0, 0);
         shSdCall(0xEAD4, 0, 0, 0);
         D_1137720 = D_1137720 + 1;
@@ -128,7 +128,7 @@ s32 func_01F25D70(void) {
         noiseInit(1);
         ScreenEffectFadeStart(3, 0.0f);
         evSetEndingFlags(0x20);
-        shSdBgmRequest(0x2B);
+        SeBgmCall(0x2B);
         D_1137808 |= 0x800000;
         D_1101B88 = 0xB;
         D_1101B8C = 0;

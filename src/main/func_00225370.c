@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
-/* mcRequestCheckAll: a name of ours, the original name is not known */
+/* mcAutoInfo: the original name, found by its place between known functions and by its code */
 #include "version.h"
 #include "MC/mc_types.h"
 extern MC_WORK2 *D_011F3300;
-void mcPushJob(int a, signed char id, int b);
+void mcSetJob(int a, signed char id, int b);
 
-void mcRequestCheckAll(void) {
+void mcAutoInfo(void) {
     MC_WORK2 *w;
     int i;
     int found[2];
@@ -20,9 +20,9 @@ void mcRequestCheckAll(void) {
         }
     }
     if (found[0] == 0) {
-        mcPushJob(1, 0, 0);
+        mcSetJob(1, 0, 0);
     }
     if (found[1] == 0) {
-        mcPushJob(1, 1, 0);
+        mcSetJob(1, 1, 0);
     }
 }

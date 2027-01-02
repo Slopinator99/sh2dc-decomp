@@ -21,7 +21,7 @@ extern s8 D_01236257, D_01236258; typedef struct { u8 a; s16 b, c; } Sv;  typede
 typedef struct { OPT_POS u8 xB0, xB1; s16 xB2, xB4, xB6, xB8; u8 xBA, xBB; u8 q[0x10]; u8 xCC, xCD, xCE, xCF; S60 xD0; u8 q1[0x60]; Sv x90; OPT_WIDTH u8 x9C, x9D, x9E, x9F, y0, y1, y2, y3, y4, y5, y6, y7, y8, y9, yA, yB, yC; } Opt; extern Opt D_011C17A0;
 typedef struct { s32 a; S60 s; } Src;
  extern Src D_0118006C;    extern u16 D_011C1E80[];
-s32 shPadGetTrigger(s32, u64); s32 shPadGetRepeat(s32, u64); s32 SeCall(s32, f32, s32); void fade_in(void); void look_board(void); void look_cur(void); void allow_l(s32, s32); void allow_r(s32, s32); u16 *fontGetMesAdr(u16 *, s32); void fontMeasureText(s32 *, u16 *); void DataLoadMessage(s32); void fsSync(s32, s32); void SeMasterVolumeChange(void); void mcSetSystemDataValid(void); s32 fade_out(s32); s32 ScreenEffectFadeCheck(void); void look_bgm(void); void look_se(void); s32 sprintf(char *, char *, ...); u16 *dicSetStr(char *); void fontSetMes(s32, u16 *);
+s32 shPadGetTrigger(s32, u64); s32 shPadGetRepeat(s32, u64); s32 SeCall(s32, f32, s32); void fade_in(void); void look_board(void); void look_cur(void); void allow_l(s32, s32); void allow_r(s32, s32); u16 *fontGetMesAdr(u16 *, s32); void fontGetMesWidth(s32 *, u16 *); void DataLoadMessage(s32); void fsSync(s32, s32); void SeMasterVolumeChange(void); void mcSetSystemDataValid(void); s32 fade_out(s32); s32 ScreenEffectFadeCheck(void); void look_bgm(void); void look_se(void); s32 sprintf(char *, char *, ...); u16 *dicSetStr(char *); void fontSetMes(s32, u16 *);
 #define SB(v) { u8 *p_ = &D_011C17A0.xBA; *p_ = v; }
 #define TRIG(m) shPadGetTrigger(0, m)
 #define T10 TRIG(0x10000000000000LL)
@@ -30,7 +30,7 @@ s32 shPadGetTrigger(s32, u64); s32 shPadGetRepeat(s32, u64); s32 SeCall(s32, f32
 #define R TRIG(0x1100100)
 #define SE(n) SeCall(n, 1.0f, 0);
 #define Y (D_011C17A0.xB2 * 27 - 0x8C)
-#define MS(n) fontMeasureText(&D_011C17A0.x98, fontGetMesAdr(D_011C1E80, n));
+#define MS(n) fontGetMesWidth(&D_011C17A0.x98, fontGetMesAdr(D_011C1E80, n));
 #define IDLE D_011C17A0.xB8 == 0 && D_011C17A0.xCC == 0
 #define SND if (L || R) SE(0x2710)
 #if defined(VERSION_PAL) || defined(VERSION_KR)

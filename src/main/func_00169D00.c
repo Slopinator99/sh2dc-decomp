@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p --orig-mfc1 */
-/* enSCUGetMoveSpeed: a name of ours, the original name is not known */
+/* enSCUGetWalkSpeed: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "enemy_work.h"
 #include "sub_character.h"
 #include "vector_types.h"
 extern Float5 D_002D4400; extern s32 D_0058B338; s32 enGetMode(void);
 #pragma fast_fptosi on
-f32 enSCUGetMoveSpeed(EnLOCAL_DATA *e) { Float5 t = D_002D4400; f32 v; s32 n; n = enGetMode(); v = t.v[n]; v *= 0.6f + e->scp->battle.hp_rate / 250.0f; switch (D_0058B338) { case 3: if (n < 3) v *= 0.8f; break; case 0: case 1: if (n >= 2) v *= 1.2f; break; } e->anim_s = 4096.0f * v; return v; }
+f32 enSCUGetWalkSpeed(EnLOCAL_DATA *e) { Float5 t = D_002D4400; f32 v; s32 n; n = enGetMode(); v = t.v[n]; v *= 0.6f + e->scp->battle.hp_rate / 250.0f; switch (D_0058B338) { case 3: if (n < 3) v *= 0.8f; break; case 0: case 1: if (n >= 2) v *= 1.2f; break; } e->anim_s = 4096.0f * v; return v; }

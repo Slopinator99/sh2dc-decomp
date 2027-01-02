@@ -144,7 +144,7 @@ void mar_main_alert(void) {
 
 void mar_main_discover(void) {}
 
-void func_0020B420(void) {
+void mar_main_recover(void) {
     if (mar_sub_flg_on(16) != 0) {
         mar_sub_flg_check(4);
     } else if (mar_sub_flg_on(1) != 0) {
@@ -153,7 +153,7 @@ void func_0020B420(void) {
     }
 }
 
-void func_0020B490(void) {
+void mar_main_boredom(void) {
     if (mar_sub_flg_on(2) != 0) {
         mar_sub_flg_check(1);
     } else if (mar_sub_flg_on(1) != 0) {
@@ -162,7 +162,7 @@ void func_0020B490(void) {
     }
 }
 
-void func_0020B500(void) {
+void mariaMainState6(void) {
     if (mar_sub_flg_on(0x100) != 0) {
         mar_sub_flg_check(8);
     }
@@ -172,13 +172,13 @@ void func_0020B500(void) {
     }
 }
 
-void func_0020B560(void) {
+void mariaMainState7(void) {
     if (mar_sub_flg_on(0x20) != 0) {
         mar_sub_flg_check(5);
     }
 }
 
-void func_0020B5A0(SubCharacter *p) {
+void mar_sub_stand(SubCharacter *p) {
     mar_timer_set(0, p);
     D_011C1C84 -= D_011C1D88;
     MariaSpeedDownToStand(p);

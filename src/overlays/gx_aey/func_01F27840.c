@@ -12,13 +12,13 @@ extern volatile s32 D_3FF780;
 #define PL (D_3FF780)
 #define PS ((s32 *)D_3FF780)
 #define ST(n) D_1137720 = (n); ev_s_step = 0
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 void FcRead();
 void CharaDataLoadDemo();
 s32 fsSync();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void evForceFlashlightOn();
 s32 DramaDemoMain();
 s32 shPadGetTrigger(s32, u64);
@@ -40,8 +40,8 @@ s32 func_01F27840(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         b = &D_127AA80;
         FcRead(&D_3D2E40, b);
         CharaDataLoadDemo(&D_01F2B180, 1);
@@ -53,7 +53,7 @@ s32 func_01F27840(void) {
         CharaDataLoadDemo(&D_01F2B180, 0);
         CharaAdminPlayableDisplay(0);
         PS[1] |= 0x8000;
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         evForceFlashlightOn();
         ST(0x16);
     case 0x16:
@@ -85,8 +85,8 @@ s32 func_01F27840(void) {
         CharaAdminPlayableDisplay(0xF);
         PS[1] &= ~0x8000;
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag2000(PL, 0);
-        playerSetEventFlag4000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         return 1;
     }

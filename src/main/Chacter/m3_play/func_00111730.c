@@ -5,7 +5,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_003FF7A4, D_003FF7B0[]; extern u8 D_01236268;
-void PlayerCheckInit(SubCharacter *); void shCharacterSetPosAfterDemo(SubCharacter *, f32 *, f32); void PlayerCheckSetParameterPhase2(SubCharacter *); void playerResetMoveAngle(SubCharacter *); void playerSetStageEquip(void); void PlayerCheckModelParts(void); void playerReadInput(void); void PlayerCheckDamage(SubCharacter *); void PlayerCheckSetParameterPhase1(SubCharacter *); s32 shCharacterGetSubCharacter(s32, s64); void playerStatus3D(SubCharacter *); void playerStatus2D(SubCharacter *); void PlayerCheckAnime(void); void PlayerUpdatePosition3D(SubCharacter *); void PlayerUpdatePosition2D(SubCharacter *); void SCAddPos(SubCharacter *, f32 *); void playerWeaponEffects(void); void playerSoundMain(void); void PlayerCheckDualShock(void);
+void PlayerCheckInit(SubCharacter *); void shCharacterSetPosAfterDemo(SubCharacter *, f32 *, f32); void PlayerCheckSetParameterPhase2(SubCharacter *); void playerResetMoveAngle(SubCharacter *); void playerSetStageEquip(void); void PlayerCheckModelParts(void); void PlayerCheckKeyInput(void); void PlayerCheckDamage(SubCharacter *); void PlayerCheckSetParameterPhase1(SubCharacter *); s32 shCharacterGetSubCharacter(s32, s64); void playerStatus3D(SubCharacter *); void playerStatus2D(SubCharacter *); void PlayerCheckAnime(void); void PlayerUpdatePosition3D(SubCharacter *); void PlayerUpdatePosition2D(SubCharacter *); void SCAddPos(SubCharacter *, f32 *); void playerWeaponEffects(void); void PlayerCheckSound(void); void PlayerCheckDualShock(void);
 static inline void cpv(register f32 *s, register f32 *d) {
     asm {
         .set noreorder
@@ -90,7 +90,7 @@ void PlayerFunction(SubCharacter *s) {
         if (s->status & 0x2000) {
             break;
         }
-        playerReadInput();
+        PlayerCheckKeyInput();
         PlayerCheckDamage(s);
         PlayerCheckSetParameterPhase1(s);
         if (shCharacterGetSubCharacter(0x10B, -1) && (s->status & 0x20000)) {
@@ -126,7 +126,7 @@ void PlayerFunction(SubCharacter *s) {
         SCAddPos(s, D_003FF7B0);
         PlayerCheckSetParameterPhase2(s);
         playerWeaponEffects();
-        playerSoundMain();
+        PlayerCheckSound();
         PlayerCheckDualShock();
         break;
     case 2:

@@ -7,7 +7,7 @@
 #include "sub_character.h"
 
 s32 enCheckDamage(EnLOCAL_DATA *);
-void enIKESetAnime(EnLOCAL_DATA *, s32);
+void enIKEAnimeSet(EnLOCAL_DATA *, s32);
 void enSetTimer(EnLOCAL_DATA *, s32);
 void enReduceTimer(EnLOCAL_DATA *);
 f32 shRandF(void);
@@ -52,7 +52,7 @@ void enIKECtrlMove(EnLOCAL_DATA *p) {
         return;
     }
     if (p->slv == 0) {
-        enIKESetAnime(p, 1);
+        enIKEAnimeSet(p, 1);
         enSetTimer(p, 0);
         p->slv++;
     }

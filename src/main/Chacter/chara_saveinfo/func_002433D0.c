@@ -65,7 +65,7 @@ extern float D_003FFC84;
 extern float D_011C1C7C;
 extern float D_011C1C80;
 extern SubCharacter *D_00406594;
-void playerSetEventFlag4000(SubCharacter *c, int a);
+void SCNowPlayableEventSwitch(SubCharacter *c, int a);
 
 void shCharacterSetSaveData(SaveInfo *s) {
     SubCharacter *c;
@@ -89,7 +89,7 @@ void shCharacterSetSaveData(SaveInfo *s) {
         switch (c->kind >> 8) {
         case 1:
         case 2:
-            playerSetEventFlag4000(c, 0);
+            SCNowPlayableEventSwitch(c, 0);
             s->chara[n].x04 = c->status;
             s->chara[n].x08 = c->sub_status;
             s->chara[n].x0C = c->sub_st;

@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* shadowDrawStencilMain: a name of ours, the original name is not known */
+/* sh2shd_renew_shadow_man: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -82,7 +82,7 @@ void shadow_set_micro_params(void *, void *, f32 (*)[4], s32);
 void vwGetViewPosition(f32 *);
 
 /* renews all shadow lights of a frame */
-void shadowDrawStencilMain(void *view, s32 stage, s32 area) {
+void sh2shd_renew_shadow_man(void *view, s32 stage, s32 area) {
     f32 mtx[4][4] __attribute__((aligned(16)));
     VuVec to;
     VuVec eye;

@@ -3,14 +3,14 @@
 #include "version.h"
 #include "sub_character.h"
 
-s32 *playerFindAnimeInfo();
+s32 *PlayerGetStageAnime();
 s32 upper_st_set();
 s32 upper_flg_set();
 s32 actwithwep_flg_set();
 s32 james_anim_set_all();
 s32 BoatPlayerCheckAnime();
 s32 playerAnimeStateClear();
-s32 playerStateClear();
+s32 PlayerStatusClear();
 s32 SCAnimeTypeSwitch();
 s32 charaSetNoAnimeFlag();
 s32 shQzero();
@@ -48,12 +48,12 @@ void PlayerCheckInit(SubCharacter *arg0) {
 #endif
     if (D_003FF7F1 != 0x19) {
         playerAnimeStateClear();
-        playerStateClear();
+        PlayerStatusClear();
         temp_v1 = arg0->status;
         if (temp_v1 & 0x20000) {
 #ifdef VERSION_2001
             if (temp_v1 & 4) {
-                var_s1 = playerFindAnimeInfo(20004);
+                var_s1 = PlayerGetStageAnime(20004);
             } else {
                 var_s1 = &D_003C082C;
             }

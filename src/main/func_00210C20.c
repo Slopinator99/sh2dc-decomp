@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enONICtrlChase210C20: a name of ours, the original name is not known */
+/* enONICtrlChase: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -7,21 +7,21 @@
 
 s32 enCheckDamage(void *);
 s32 enCheckSpray(void *);
-f32 * enemyGetTargetPos(void *);
+f32 * enGetPlayerPos(void *);
 f32 enGetPlayerDirection(void *);
 int enCalcTimer(int);
 f32 enMoveAngle(f32 *, f32);
 f32 enMoveAngleToPlayer(void *, f32);
 s32 enSetPath(void *, f32 *, f32 *);
-f32 enemySightLineDistance(void *, f32 *, f32 *);
+f32 enCheckPath2(void *, f32 *, f32 *);
 f32 shAngleRegulate(f32);
 f32 shSinCosV_Scale(f32 *, f32, f32);
 int shGetDF(void);
 f32 enONIVectorLength(void *);
-int enONICheckDamageResult(void *);
-s32 enONICheckPlayer(void *);
+int enONISetDamage(void *);
+s32 enONICanSeePlayer(void *);
 s32 enONIIsPlayerInArea(void *);
-s32 enONISetAnime(void *, s32);
+s32 enONIAnimeSet(void *, s32);
 void enONIGetWalkSpeed(void *);
 float enONIGetRotSpeed(void);
 
@@ -38,7 +38,7 @@ static inline f32 sign(f32 x) {
     return 0.0f;
 }
 #endif
-void enONICtrlChase210C20(Arg0 *arg0) {
+void enONICtrlChase(Arg0 *arg0) {
     VuVec sp30;
     f32 temp_f20;
     f32 temp_f21;
@@ -51,7 +51,7 @@ void enONICtrlChase210C20(Arg0 *arg0) {
     s8 temp_a0;
 
     if (enCheckDamage(arg0) != 0) {
-        if (enONICheckDamageResult(arg0) == 0) {
+        if (enONISetDamage(arg0) == 0) {
             if (enCheckSpray(arg0) != 0) {
                 arg0->x2 = 9;
                 arg0->x3 = 0;
@@ -70,7 +70,7 @@ block_4:
             arg0->x3 = 0;
             return;
         }
-        temp_v0 = enONICheckPlayer(arg0);
+        temp_v0 = enONICanSeePlayer(arg0);
         if (temp_v0 == 2) {
             if (!(vuDistXZ((s8 *)arg0->x20 + 0x20, (s8 *)(arg0->xC8->x20 + 0x20)) <= 750.0f)) {
                 arg0->x2 = 7;
@@ -106,11 +106,11 @@ block_4:
         switch (temp_a0) {
         case 0:
             if (arg0->x9C < 500.0f) {
-                enONISetAnime(arg0, 2);
+                enONIAnimeSet(arg0, 2);
                 arg0->x3 = 4;
                 return;
             }
-            enONISetAnime(arg0, 1);
+            enONIAnimeSet(arg0, 1);
             enONIGetWalkSpeed(arg0);
             arg0->xC4 = 0;
             arg0->x3 += 1;
@@ -128,8 +128,8 @@ block_4:
                 var_f23 = 2500.0f;
             }
             shSinCosV_Scale(sp30, temp_f0 - (0.6981317f * (f32) arg0->xC3), var_f23);
-            vuAdd(sp30, (s8 *)(enemyGetTargetPos(arg0)), sp30);
-            var_f23 = enemySightLineDistance(arg0, sp30, (f32 *)arg0->x20->x20);
+            vuAdd(sp30, (s8 *)(enGetPlayerPos(arg0)), sp30);
+            var_f23 = enCheckPath2(arg0, sp30, (f32 *)arg0->x20->x20);
             if (!(var_f23 < 0.0f)) {
                 var_f23 -= 250.0f;
                 if (var_f23 < 0.0f) {
@@ -164,13 +164,13 @@ block_4:
             break;
         case 2:
             shSinCosV_Scale(sp30, temp_f0, 500.0f);
-            vuAdd(sp30, (s8 *)(enemyGetTargetPos(arg0)), sp30);
+            vuAdd(sp30, (s8 *)(enGetPlayerPos(arg0)), sp30);
             if (enSetPath(arg0, sp30, (f32 *)arg0->x20->x20) != 0) {
                 arg0->xC4 = enCalcTimer(0x3C);
                 arg0->x3 = 3;
             }
             if (arg0->x9C < 500.0f) {
-                enONISetAnime(arg0, 2);
+                enONIAnimeSet(arg0, 2);
                 arg0->x3 = 4;
             }
             enMoveAngle((f32 *)&arg0->x24, enONIGetRotSpeed());
@@ -184,7 +184,7 @@ block_4:
                     return;
                 }
             } else if (arg0->x9C < 500.0f) {
-                enONISetAnime(arg0, 2);
+                enONIAnimeSet(arg0, 2);
                 arg0->x3 = 4;
                 return;
             }
@@ -192,7 +192,7 @@ block_4:
         case 4:
             enMoveAngleToPlayer(arg0, enONIGetRotSpeed());
             if (!(arg0->x9C <= 500.0f) && (arg0->xA > 1)) {
-                enONISetAnime(arg0, 1);
+                enONIAnimeSet(arg0, 1);
                 arg0->x3 = 1;
             }
             break;

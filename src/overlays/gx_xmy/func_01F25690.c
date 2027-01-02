@@ -6,7 +6,7 @@
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 void CharaAdminPlayableDisplay();
 void shCharacterPlayerModelToDrama();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 void shCharacter_Manage_Delete();
 void shCharacterPlayerModelToPlayable();
@@ -28,7 +28,7 @@ s32 func_01F25690(void) {
         D_01F27174 = *(s32 *)0x01F27290;
         CharaAdminPlayableDisplay(0);
         shCharacterPlayerModelToDrama();
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F27170) != 0) {
@@ -37,7 +37,7 @@ s32 func_01F25690(void) {
         break;
     case 0xD:
         shCharacter_Manage_Delete(0, 0x106, 0);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         src = &D_01F271A0;
         pq = &q;

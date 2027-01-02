@@ -8,7 +8,7 @@
 void shQzero(void *, s32);
 void PictureDraw(void *);
 void PictureLoadImage(void *, int, int, int);
-s32 func_001D4230(s32, s32);
+s32 ChizuConnectCheck(s32, s32);
 typedef struct { u8 u0; u8 v0; u8 u1; u8 v1; } ArrowRect;
 extern s32 D_01137CC0;
 extern s32 D_011800E0;
@@ -56,16 +56,16 @@ void ChizuConnectArrowDraw(void) {
         switch (i) {
         default:
         case 0:
-            on = func_001D4230(D_011800E0, 0);
+            on = ChizuConnectCheck(D_011800E0, 0);
             break;
         case 1:
-            on = func_001D4230(D_011800E0, 1);
+            on = ChizuConnectCheck(D_011800E0, 1);
             break;
         case 2:
-            on = func_001D4230(D_011800E0, 2);
+            on = ChizuConnectCheck(D_011800E0, 2);
             break;
         case 3:
-            on = func_001D4230(D_011800E0, 3);
+            on = ChizuConnectCheck(D_011800E0, 3);
             break;
         }
         if (on != 0) {

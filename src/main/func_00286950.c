@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
-/* rankPointsEnding: a name of ours, the original name is not known */
+/* GameCalcRankEndingKind: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 
 extern u8 D_012361E4;
 
-u32 rankPointsEnding(void) {
+u32 GameCalcRankEndingKind(void) {
     u32 var_v0;
 
     var_v0 = 0;

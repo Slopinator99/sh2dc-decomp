@@ -21,7 +21,7 @@ extern f32 D_003AC9E8;
 extern Vec3Xyz *D_003ACA48[];
 
 #pragma usefloatacc on
-/* static: func_00292440 keeps its first argument in a0 across the call, which mwcc only does for a static callee
+/* static: Piece_DropMain keeps its first argument in a0 across the call, which mwcc only does for a static callee
    defined earlier in the same file. */
 static u32 Piece_Main(Anim *a, Def *def) {
     f32 a0;
@@ -92,7 +92,7 @@ typedef struct { s32 u0; s32 p4[3]; s32 st; s32 x14; f32 t; s8 p1C[0x14]; f32 o3
 typedef struct { f32 a[4]; f32 pos[4]; f32 c[4]; s32 p30[2]; s32 idx; } Df;
 typedef struct { s32 hit; s32 p4[4]; f32 y; s32 p18[10]; } Hit;
 s32 Piece_Initialize(An *, Df *); void Piece_CalcLocation(An *, Df *, f32, f32 *); void Piece_Draw(An *, Df *, f32 *); void memset(void *, s32, s32); void sceVu0AddVector(f32 *, f32 *, f32 *); void sceVu0CopyVector(f32 *, f32 *); void clCheckHitEyesOnlyFloor(void *, s32, f32 *, f32 *);
-s32 func_00292440(void *pa, Df *d) {
+s32 Piece_DropMain(void *pa, Df *d) {
     s32 r = 1;
     An *a = pa;
     switch (a->st) {

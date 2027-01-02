@@ -17,20 +17,20 @@ extern McWork *D_011F3300;
 extern McCtl D_011F3310;
 void mcSetFileName(signed char dir, signed char file);
 void sceMcDelete(int port, int slot, char *path);
-void func_002241B0(void);
+void mcPortError(void);
 void mcSetDirName(signed char port);     /* mcSetDirName */
 void mcJoinDirName(signed char port);
-void mcOpenReadWrite(char *path);
+void mcOpenRW(char *path);
 void sceMcRead(int fd, void *buf, int size);
-int func_0022F200(void);
+int mcExtDirData(void);
 void mcBreakJob(void);
 void mcCloseFile(void);
 void sceMcSeek(int fd, int off, int whence);
-void mcFindLatest(signed char slot, signed char dir, signed char file);
+void mcMakeDirData2(signed char slot, signed char dir, signed char file);
 void sceMcWrite(int fd, void *buf, int size);
-void mcCancelCheckJobs(int slot);
-void mcRequestReadInfo(int slot);
-void mcFinishJob(void);
+void mcSetGetInfo(int slot);
+void mcCheckDir(int slot);
+void mcNextJob(void);
 
 void mcJobDeleteData(void) {
     int r;
@@ -43,16 +43,16 @@ void mcJobDeleteData(void) {
     case 1:
         r = D_011F3300->result;
         if (r != 0 && r != -4) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcSetDirName(D_011F3300->num / 15);
             mcJoinDirName(D_011F3300->num / 15);
-            mcOpenReadWrite(D_011F3300->path);
+            mcOpenRW(D_011F3300->path);
         }
         break;
     case 2:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.fd = D_011F3300->result;
             sceMcRead(D_011F3310.fd, D_011F3300, 0x400);
@@ -60,8 +60,8 @@ void mcJobDeleteData(void) {
         break;
     case 3:
         if (D_011F3300->result < 0) {
-            func_002241B0();
-        } else if (func_0022F200() != 0) {
+            mcPortError();
+        } else if (mcExtDirData() != 0) {
             mcBreakJob();
             mcCloseFile();
         } else {
@@ -70,28 +70,28 @@ void mcJobDeleteData(void) {
         break;
     case 4:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
-            mcFindLatest(D_011F3300->slot, D_011F3300->num / 15, D_011F3300->num % 15);
+            mcMakeDirData2(D_011F3300->slot, D_011F3300->num / 15, D_011F3300->num % 15);
             sceMcWrite(D_011F3310.fd, D_011F3300, 0x400);
         }
         break;
     case 5:
         if (D_011F3300->result < 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             mcCloseFile();
         }
         break;
     case 6:
         if (D_011F3300->result != 0) {
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.flag |= 1;
             D_011F3310.slot = -1;
-            mcCancelCheckJobs(D_011F3300->slot);
-            mcRequestReadInfo(D_011F3300->slot);
-            mcFinishJob();
+            mcSetGetInfo(D_011F3300->slot);
+            mcCheckDir(D_011F3300->slot);
+            mcNextJob();
         }
         break;
     }

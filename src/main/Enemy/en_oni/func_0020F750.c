@@ -16,11 +16,11 @@ void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); /* enSetSize */
 s16 enCalcTimer(s32);                   /* enCalcTimer */
 void enFlagSetMoved(EnLOCAL_DATA *);            /* enFlagSetMoved */
 void enSoundCall(s32, f32 *, f32);      /* enSoundCall */
-void enemySetTargetHuman(EnLOCAL_DATA *, s32);
-void enONISetAnime(EnLOCAL_DATA *, s32);
+void enSetBattleTarget(EnLOCAL_DATA *, s32);
+void enONIAnimeSet(EnLOCAL_DATA *, s32);
 void enFlagSetNoDamage(EnLOCAL_DATA *);            /* enFlagSetNoDamage */
 void enFlagSetDead(EnLOCAL_DATA *);            /* enFlagSetDead */
-void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32);
+void enSetHP(EnLOCAL_DATA *, f32, f32);
 s32 enCheckSleepIn(EnLOCAL_DATA *);             /* enCheckSleepIn */
 void enSleepIn(EnLOCAL_DATA *);            /* enSleepIn */
 
@@ -85,14 +85,14 @@ void enONIInitData(EnLOCAL_DATA *dp) {
         iv = c.v[enGetMode()];
         ITOF_N(iv, cf);
         warp_check = (f32)(n + 1) * cf;
-        enemySetTargetHuman(dp, 1);
+        enSetBattleTarget(dp, 1);
         break;
     }
     case 13:
     case 5:
         dp->type = 4;
         dp->flag |= 0x8400;
-        enONISetAnime(dp, 15);
+        enONIAnimeSet(dp, 15);
         enFlagSetNoDamage(dp);
         enFlagSetDead(dp);
         dp->mlv = 11;
@@ -107,7 +107,7 @@ void enONIInitData(EnLOCAL_DATA *dp) {
         enFlagSetMoved(dp);
         break;
     }
-    enemySetMoveTarget(dp, s, t);
+    enSetHP(dp, s, t);
     if (enCheckSleepIn(dp) != 0) {
         enSleepIn(dp);
     }

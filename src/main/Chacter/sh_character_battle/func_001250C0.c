@@ -8,7 +8,7 @@ typedef struct { u16 name, n; s16 x4, x6, x8; u8 uA; } Ai;
 typedef struct Sc { u16 x0, x2; s32 x4; s8 p8[8]; s16 id; s8 p12[0xE]; f32 pos[4], rx, roty; s8 p38[0x6C]; f32 xA4; s8 pA8[0x68]; f32 x110[4], x120[4]; u16 x130, x132; s8 p134[4]; f32 x138, x13C; s32 x140; s8 p144[0x1C]; struct Sc *x160; s8 p164[0xCC]; f32 x230, x234; s8 p238[0x18]; f32 x250, x254; s8 p258[0x60]; Ai *x2B8; } Sc;
 typedef struct { s32 x0, x4, x8, xC; f32 x10[4], x20[4]; u16 x30, x32; Sc *x34; } Res;
 typedef struct { s32 x0; f32 x4; s8 p8[0x1C]; } Wt; extern Wt D_003C1360[]; extern u16 D_003FFCC2; extern u8 D_003FFCAC, D_003FFC19, D_003FFAA8, D_003FFCB8; extern f32 D_004065A0;
-Res *clBattleGetResult(Sc *, Res *); void shBattleDamageRevise(f32 *, f32 *, Sc *, Res *); void sceVu0CopyVector(f32 *, f32 *); s32 PlayerChectGuardSuccess(void); void shBattleSetEffectDamage(Sc *, f32 *, f32 *, u8); void battleSetHitSe(Sc *, Res *);
+Res *clBattleGetResult(Sc *, Res *); void shBattleDamageRevise(f32 *, f32 *, Sc *, Res *); void sceVu0CopyVector(f32 *, f32 *); s32 PlayerChectGuardSuccess(void); void shBattleSetEffectDamage(Sc *, f32 *, f32 *, u8); void shBattleSetSoundDamage(Sc *, Res *);
 static inline s32 ok(Sc *p) {
     switch (p->id) {
     case 0x100: case 0x101: case 0x10E:
@@ -106,7 +106,7 @@ void shBattleGetResult(Sc *p) {
                     if (dmg > 0.0f) {
                         shBattleSetEffectDamage(p, r->x10, r->x20, r->x32);
                     }
-                    battleSetHitSe(p, r);
+                    shBattleSetSoundDamage(p, r);
                 }
             }
             break;

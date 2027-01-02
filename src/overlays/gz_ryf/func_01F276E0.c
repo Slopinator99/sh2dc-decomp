@@ -16,8 +16,8 @@ extern volatile u32 D_11377E0;
 extern f32 D_1137700;
 extern FloatInt D_01F29DA0;
 extern s32 D_3D2D80, D_3D2D28;
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 s32 EvSubFileLoadAndFadeOut();
 void ScreenEffectFadeStart(s32, f32);
@@ -41,8 +41,8 @@ s32 func_01F276E0(void) {
     case 0: {
         s32 b28;
         V2001(D_11378C0 |= 0x800, D_11378BC|= 0x400000);
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         f = D_11377E0;
         b28 = (f >> 28) & 1;
         if (b28) {
@@ -152,7 +152,7 @@ s32 func_01F276E0(void) {
         break;
     case 0xD:
         ScreenEffectFadeStart(4, 0.0f);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

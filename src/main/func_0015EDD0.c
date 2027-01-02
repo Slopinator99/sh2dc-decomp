@@ -1,14 +1,14 @@
 /* CFLAGS: -O1,p */
-/* enPAPCheckWakeUp: a name of ours, the original name is not known */
+/* enPAPCtrlSleep: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
-s32 enemyCheckWakeUp();
+s32 enCheckSleepOut();
 void enSleepOut(s8 *);
 void enSetSize(s8 *, f32, f32, f32, f32);
-void enPAPCheckWakeUp(s8 *dp) {
+void enPAPCtrlSleep(s8 *dp) {
     f32 a, b, c, d;
 
-    if (enemyCheckWakeUp() != 0) {
+    if (enCheckSleepOut() != 0) {
         enSleepOut(dp);
         d = b = 650.0f;
         a = 400.0f;

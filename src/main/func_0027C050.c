@@ -3,7 +3,7 @@
 #include "version.h"
 
 s32 playerAnimeStateClear();
-s32 playerStateClear();
+s32 PlayerStatusClear();
 s32 shSdSeStop();
 extern s32 D_003FFC14;
 extern f32 D_003FFC74;
@@ -17,7 +17,7 @@ void playerStopActions(void)
   if (D_003FFC74)
   {
     playerAnimeStateClear();
-    playerStateClear();
+    PlayerStatusClear();
   }
 #endif
 }

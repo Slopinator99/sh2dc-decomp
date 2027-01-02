@@ -1,10 +1,10 @@
 /* CFLAGS: -O2,p */
-/* loadUnitCopy: a name of ours, the original name is not known */
+/* _loadBgMem_MoveMemC2L: the original name, found by its place between known functions and by its code */
 typedef struct { int n; int pad; char *buf; } Buf;
 typedef struct { int a; unsigned short b; unsigned short idx; int c; } Key;
 void UtilMemCpy(char *, char *, int);
 
-void loadUnitCopy(Buf *arg0, Buf *arg1, void *p2, void *p3) {
+void _loadBgMem_MoveMemC2L(Buf *arg0, Buf *arg1, void *p2, void *p3) {
     Key *arg2 = p2;
     Key *arg3 = p3;
     int n = arg0->n;

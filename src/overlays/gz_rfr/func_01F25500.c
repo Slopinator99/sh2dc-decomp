@@ -6,7 +6,7 @@
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 void FcRead();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void CharaDataLoadDemo();
 s32 DramaDemoMain();
 void CharaDataDeleteOne();
@@ -32,7 +32,7 @@ s32 func_01F25500(void) {
         b = &D_127AA80;
         FcRead(&D_3D13A0, b);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         CharaDataLoadDemo(&D_01F25C00, 0);
         ST(0x16);
         break;
@@ -43,7 +43,7 @@ s32 func_01F25500(void) {
         break;
     case 0xD:
         CharaDataDeleteOne(0x103);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

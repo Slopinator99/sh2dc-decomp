@@ -6,7 +6,7 @@
 
 s32 enCheckDamage();
 void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32);
-void enIKESetAnime(EnLOCAL_DATA *, s32);
+void enIKEAnimeSet(EnLOCAL_DATA *, s32);
 void enAttackStart(EnLOCAL_DATA *);
 void enFlagSetCritical(EnLOCAL_DATA *);
 void enFlagResetCritical(EnLOCAL_DATA *);
@@ -28,7 +28,7 @@ void enIKECtrlAttack2(EnLOCAL_DATA *dp) {
     }
     switch (dp->slv) {
     case 0:
-        enIKESetAnime((EnLOCAL_DATA *)dp, 7);
+        enIKEAnimeSet((EnLOCAL_DATA *)dp, 7);
         enAttackStart(dp);
 #if defined(VERSION_2001) && !defined(VERSION_PAL)
         b = 600.0f;

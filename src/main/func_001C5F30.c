@@ -1,4 +1,4 @@
-/* fsReadFile: a name of ours, the original name is not known */
+/* fsCmdRead: the original name, found by its place between known functions and by its code */
 #include "jp_as_eu.h"
 #include "version.h"
 extern int D_003CC700;
@@ -11,7 +11,7 @@ int ___fsCmdRead(int, int, int);
 #endif
 
 
-int fsReadFile(int a0, int a1) {
+int fsCmdRead(int a0, int a1) {
     if (a0 == D_003CC700) {
         return 0;
     }

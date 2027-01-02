@@ -3,7 +3,7 @@
 #include "enemy_work.h"
 #include "sub_character.h"
 
-void *enemyGetTargetPos();
+void *enGetPlayerPos();
 
 /* What the code shows of this data; names of the fields are ours. */
 s32 enONIIsPlayerInArea(EnLOCAL_DATA *arg0) {
@@ -14,7 +14,7 @@ s32 enONIIsPlayerInArea(EnLOCAL_DATA *arg0) {
     if (arg0->sslv != 2) {
         return 0;
     }
-    temp_v0 = enemyGetTargetPos();
+    temp_v0 = enGetPlayerPos();
     temp_f1 = temp_v0->z;
     if (((temp_f1 < 19800.0f) || !(temp_f1 <= 24200.0f)) && ((temp_f1_2 = temp_v0->x, (temp_f1_2 < -21800.0f)) || !(temp_f1_2 <= -18200.0f))) {
         return 1;

@@ -8,7 +8,7 @@
 #include "enemy_work.h"
 
 EnLOCAL_DATA *enemyGetFreeWork(s32);
-void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32);
+void enSetHP(EnLOCAL_DATA *, f32, f32);
 void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32);
 s32 shRandI(void);
 void shRandV_Scale(f32 *, f32);
@@ -37,7 +37,7 @@ void enSetInsect(f32 *pos, s32 n) {
         p->scp = sub;
         sub->battle.status = 0;
         p->sslv = 0;
-        enemySetMoveTarget(p, 1.0f, 1.0f);
+        enSetHP(p, 1.0f, 1.0f);
         p->kind2 = 1;
         p->mlv = 4;
         p->slv = 0;

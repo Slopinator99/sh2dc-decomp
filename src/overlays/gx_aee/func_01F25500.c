@@ -2,8 +2,8 @@
 #include "types.h"
 #include "vector_types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -36,7 +36,7 @@ extern volatile s32 D_01F27990;
 extern volatile f32 D_1144FB0;
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 CharaWorkCreate();
 s32 shCharacterGetSubCharacter();
 void shCharacterSetWeaponRED();
@@ -68,7 +68,7 @@ s32 func_01F25500(void) {
         FcRead(&D_3D1908, (s32 *)&D_127AA80);
         CharaDataLoadDemo(&D_01F26860, 0);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         s = &D_01F26970;
         *(p30 = &q30) = *s;
         s = &D_01F26960;
@@ -109,7 +109,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x40D);
         CharaDataDeleteOne(0x40E);
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         r = charaDataRead(&D_3D1168, 0x400);
         fsSync(0, -1);

@@ -1,8 +1,8 @@
-/* shSdBgmRequest: a name of ours, the original name is not known */
+/* SeBgmCall: the original name, found by its place between known functions and by its code */
 extern char D_002E1D60[], D_002E1D64[];
 extern int D_010F6B80, D_010F6B84, D_010F6B88;
 extern unsigned char D_010F6B98[];
-void shSdBgmRequest(int a0) {
+void SeBgmCall(int a0) {
     int i;
     int k;
     unsigned char *e;

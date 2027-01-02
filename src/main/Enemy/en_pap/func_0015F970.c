@@ -17,7 +17,7 @@ static inline s32 f2i(register f32 x) {
     }
     return r;
 }
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enPAPCheckDamageResult(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enPAPSetAnime(EnLOCAL_DATA *, s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetTimer(EnLOCAL_DATA *, s32); f32 enGetPlayerDirection(EnLOCAL_DATA *); void enPAPMoveAngle(EnLOCAL_DATA *); s32 enReduceTimer(EnLOCAL_DATA *); f32 enCalcSpeedRate(f32 *, f32, f32 *); f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enPAPGetWalkSpeed(EnLOCAL_DATA *); s32 enPAPCheckPlayer(EnLOCAL_DATA *); void enFlagSetNoDamage(EnLOCAL_DATA *); s32 enCheckHuggedPlayer(void); f32 shAngleRegulate(f32); void enPAPAutoRecovery(EnLOCAL_DATA *); void enPAPSoundSigns(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enPAPCheckDamageResult(EnLOCAL_DATA *); f32 enReduceHP(EnLOCAL_DATA *); void enPAPAnimeSet(EnLOCAL_DATA *, s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetTimer(EnLOCAL_DATA *, s32); f32 enGetPlayerDirection(EnLOCAL_DATA *); void enPAPMoveAngle(EnLOCAL_DATA *); s32 enReduceTimer(EnLOCAL_DATA *); f32 enCalcSpeedRate(f32 *, f32, f32 *); f32 *enGetPlayerPos(EnLOCAL_DATA *); f32 enPAPGetWalkSpeed(EnLOCAL_DATA *); s32 enPAPCanSeePlayer(EnLOCAL_DATA *); void enFlagSetNoDamage(EnLOCAL_DATA *); s32 enCheckHuggedPlayer(void); f32 shAngleRegulate(f32); void enPAPAutoRecovery(EnLOCAL_DATA *); void enPAPSoundSigns(EnLOCAL_DATA *);
 void enPAPCtrlRush(EnLOCAL_DATA *dp) {
     f32 d;
     if (enCheckDamage(dp)) {
@@ -40,13 +40,13 @@ void enPAPCtrlRush(EnLOCAL_DATA *dp) {
         }
     }
     if (dp->slv == 0) {
-        enPAPSetAnime(dp, 1);
+        enPAPAnimeSet(dp, 1);
         { f32 fa = 200.0f; enSetNewSize(dp, fa, 650.0f, 600.0f, 650.0f); }
         enSetTimer(dp, 300);
         dp->u.pap.dc = 0;
         dp->slv++;
     } else if (dp->slv == 2 && dp->anim_n == -1) {
-        enPAPSetAnime(dp, 1);
+        enPAPAnimeSet(dp, 1);
         dp->mlv = 2;
         dp->slv = 0;
     }
@@ -66,13 +66,13 @@ void enPAPCtrlRush(EnLOCAL_DATA *dp) {
         return;
     }
     if (dp->slv != 2) {
-        d = enCalcSpeedRate(&dp->scp->pos.x, dp->scp->rot.y, enemyGetTargetPos(dp));
+        d = enCalcSpeedRate(&dp->scp->pos.x, dp->scp->rot.y, enGetPlayerPos(dp));
         {
             f32 q = 5120.0f * enPAPGetWalkSpeed(dp);
             q *= d;
             dp->anim_s = f2i(q);
         }
-        if (enPAPCheckPlayer(dp) == 2) {
+        if (enPAPCanSeePlayer(dp) == 2) {
             enFlagSetNoDamage(dp);
             dp->mlv = 4;
             dp->slv = 0;
@@ -83,7 +83,7 @@ void enPAPCtrlRush(EnLOCAL_DATA *dp) {
         dp->path.markangle = shAngleRegulate(3.1415927f + enGetPlayerDirection(dp));
         dp->mlv = 1;
         dp->slv = 0;
-        enPAPSetAnime(dp, 30);
+        enPAPAnimeSet(dp, 30);
         dp->slv = 3;
     }
 #endif

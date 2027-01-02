@@ -6,13 +6,13 @@
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 void FcRead();
 s32 FcGetFileSize();
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 EvSubQuestion();
 s32 fontGetStatus();
 s32 fsSync();
 s32 charaDataGetJamesAnime();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void shCharacterPlayerModelToDrama();
 void CharaAdminPlayableDisplay();
 s32 DramaDemoMain();
@@ -44,8 +44,8 @@ s32 func_01F274C0(void) {
         *(u8 **)0x01F2EA10 = D_127AA80 + ((n + 0x7FF) & ~0x7FF);
         b = *(u8 **)0x01F2EA10;
         FcRead(&D_3D3350, b);
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         ST(0xA);
     case 0xA:
         if (EvSubQuestion(1) == 0) {
@@ -62,7 +62,7 @@ s32 func_01F274C0(void) {
             break;
         }
         *(s32 *)0x01F2EA10 = charaDataGetJamesAnime(PL, *(s32 *)0x01F2EA10);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         shCharacterPlayerModelToDrama();
         CharaAdminPlayableDisplay(1);
         ST(0x16);
@@ -80,7 +80,7 @@ s32 func_01F274C0(void) {
         ScreenEffectFadeStart(4, 0.0f);
         charaDataGetJamesAnime(PL, *(s32 *)0x01F2EA10);
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         src = &D_01F2E490;
         pq = &q;
         *pq = *src;
@@ -90,7 +90,7 @@ s32 func_01F274C0(void) {
         *(volatile u32 *)0x011377CC |= 0x10000000;
         ST(0xD);
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

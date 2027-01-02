@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* mariaRoomInit: a name of ours, the original name is not known */
+/* MariaInitOnConnect: the original name, found by its place between known functions and by its code */
 /* Maria start position: table lookup by stage/entry, else beside James. */
 #include "sub_character.h"
 typedef struct {
@@ -24,7 +24,7 @@ float shSinF(float x);               /* shSinF */
 float shCosF(float x);               /* shCosF */
 void mariaStatusClear(void);
 
-void mariaRoomInit(void) {
+void MariaInitOnConnect(void) {
     int i = -1;
 
     D_011C1BEC = D_011C1C1C = 1.0f;

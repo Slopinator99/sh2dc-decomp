@@ -1,6 +1,6 @@
-/* sdIsEnabled: a name of ours, the original name is not known */
+/* shSdCallCheck: the original name, found by its place between known functions and by its code */
 int dbFlag();
 
-int sdIsEnabled(void) {
+int shSdCallCheck(void) {
     return !(dbFlag(1) != 0);
 }

@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enEDBExecAnime: a name of ours, the original name is not known */
+/* enEDBAnimeExec: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
@@ -21,7 +21,7 @@ static inline void GX(s32 id, Vec4XyzwA *p, f32 v) {
 static inline void GC(s32 id, Vec4XyzwA *p, f32 v) {
     enSoundCall3D(v, id, p);
 }
-void enEDBExecAnime(En *e) {
+void enEDBAnimeExec(En *e) {
     s32 old;
     s32 t;
     s32 t2;

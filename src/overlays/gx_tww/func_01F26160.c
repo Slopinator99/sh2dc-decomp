@@ -2,8 +2,8 @@
 #include "types.h"
 #include "vector_types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -38,7 +38,7 @@ extern s32 D_01F2E060, D_01F2E030, D_01F2E090, D_01F2E0C0;
 extern f32 D_01F2E0D0;
 extern s32 D_3D2B50;
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void fogSetStayPos();
 void fogResetStayPos();
 s32 DramaDemoMain();
@@ -63,7 +63,7 @@ s32 func_01F26160(void) {
     case 0:
         D_1137800 |= 0x80000;
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         D_01F2E064 = D_01F2EA28;
         D_01F2E094 = D_01F2EA20;
         q = D_01F2E0E0;
@@ -105,7 +105,7 @@ s32 func_01F26160(void) {
         CharaDataDeleteOne(0x408);
         func_221CE0(1);
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterSetPosAfterDemo(PL, &D_01F2E0C0, D_01F2E0D0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);

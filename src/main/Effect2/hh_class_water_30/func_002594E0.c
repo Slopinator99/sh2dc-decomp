@@ -47,9 +47,9 @@ f32 HH_MathWrapper_Cosf(f32);
 void sceVu0AddVector(f32 *, f32 *, f32 *);
 void sceVu0SubVector(f32 *, f32 *, f32 *);
 void Water30_ClearWaves(HH_Object_Water_30 *);
-u32 func_00258830();
-void func_002588C0(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
-u32 func_00258AD0(HH_Object_Water_30 *, f32 *, f32 *, u32, u32);
+u32 Water30_Object_Initialize();
+void Water30_CurrentPosition_AreaIndex_Calculator(ImpactQueue_Element *, WaveArea_Infomeation *, u32 *, u32 *);
+u32 Water30_Object_Draw(HH_Object_Water_30 *, f32 *, f32 *, u32, u32);
 s32 rand(void);
 f32 fmodf(f32, f32);
 
@@ -67,7 +67,7 @@ u32 HH_Class_Water_30(void *pBlock, ImpactQueue_Element *pElement) {
         if ((D_011377C0 >> 20) & 1) {
             pThis->Step = 2;
         }
-        func_00258830(pThis, pElement);
+        Water30_Object_Initialize(pThis, pElement);
         pThis->Step = 1;
 #else
         if (D_0123626C == 1) {
@@ -75,7 +75,7 @@ u32 HH_Class_Water_30(void *pBlock, ImpactQueue_Element *pElement) {
         } else if ((D_011377C0 >> 20) & 1) {
             pThis->Step = 2;
         } else {
-            func_00258830(pThis);
+            Water30_Object_Initialize(pThis);
             pThis->Step = 1;
         }
 #endif
@@ -117,7 +117,7 @@ u32 HH_Class_Water_30(void *pBlock, ImpactQueue_Element *pElement) {
                 Wave_Element wave_element;
                 u32 x;
                 u32 z;
-                func_002588C0(pElement, &D_0039C7A0[area], &x, &z);
+                Water30_CurrentPosition_AreaIndex_Calculator(pElement, &D_0039C7A0[area], &x, &z);
                 wave_element.Enable = 1;
                 wave_element.Area = area;
                 wave_element.Impact_Grid_Index[0] = x;
@@ -199,9 +199,9 @@ u32 HH_Class_Water_30(void *pBlock, ImpactQueue_Element *pElement) {
                 sceVu0AddVector(world_location, pArea_Info->World_Location, pThis->Location_Defference);
                 HH_Class_WaterCommon_WaveArea_Calculator(pArea_Info, pThis->Wave_Info, 20, i);
 #ifdef VERSION_2001
-                func_00258AD0(pThis, ((f32 **)(ofs + (u32)pThis))[0xBD0 / 4], world_location,
+                Water30_Object_Draw(pThis, ((f32 **)(ofs + (u32)pThis))[0xBD0 / 4], world_location,
 #else
-                func_00258AD0(pThis, pThis->pArea_Grid_Y_Value_Table[i], world_location,
+                Water30_Object_Draw(pThis, pThis->pArea_Grid_Y_Value_Table[i], world_location,
 #endif
                               pArea_Info->Grid_Index[0], pArea_Info->Grid_Index[1]);
             }

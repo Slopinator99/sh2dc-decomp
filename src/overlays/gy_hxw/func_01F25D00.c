@@ -15,7 +15,7 @@ extern s32 D_3D3FF8, D_3D4000, D_3D4008, D_3D4010;
 void FcRead(void *, s32);
 s32 FcGetFileSize(void *);
 void fsSync();
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 void shSdCall(s32, s32, s32, s32);
 s32 shSdStat(void);
 void EvSubPictureStart();
@@ -44,7 +44,7 @@ s32 func_01F25D00(void) {
         D_01F279B0 = D_01F279B8 + ((FcGetFileSize(&D_3D4008) + 0x7FF) & ~0x7FF);
         { s32 p = D_01F279B0; FcRead(&D_3D4010, p); }
         fsSync(0, -1);
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         D_1137700 = 0.0f;
         shSdCall(0x3F4, 0, 0, 0);
         shSdCall(0xEAD3, 0, 0, 0);
@@ -114,7 +114,7 @@ s32 func_01F25D00(void) {
         func_01F262D0();
         break;
     default:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         noiseInit();
         return 1;
     }

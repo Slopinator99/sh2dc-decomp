@@ -1,4 +1,4 @@
-/* enemySetTargetHuman: a name of ours, the original name is not known */
+/* enSetBattleTarget: the original name, found by its place between known functions and by its code */
 typedef struct B {
     char pad[0x20];
     struct C *c;
@@ -9,7 +9,7 @@ typedef struct C {
 } C;
 extern int shBattleGetTargetHuman(void *);
 
-void enemySetTargetHuman(B *p) {
+void enSetBattleTarget(B *p) {
     int r = shBattleGetTargetHuman(p->c);
     p->c->r = r;
 }

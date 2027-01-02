@@ -5,7 +5,7 @@
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
 void CharaAdminPlayableDisplay();
 void shCharacterPlayerModelToDrama();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 s32 *shCharacterGetSubCharacter();
 void ScreenEffectFadeStart(s32, f32);
@@ -24,7 +24,7 @@ s32 func_01F281B0(void) {
         D_01F29BF4 = *(s32 *)0x01F29D08;
         CharaAdminPlayableDisplay(0);
         shCharacterPlayerModelToDrama();
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ST(0x16);
     case 0x16:
         r = DramaDemoMain(&D_01F29BF0);

@@ -1,18 +1,18 @@
 /* CFLAGS: -O2,p */
-/* playerSetUpperAnime: a name of ours, the original name is not known */
+/* PlayerCheckAnimeUpper: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sh2_types.h"
 typedef struct { u8 p0[0x20]; f32 x20[4]; u8 p01[0x100]; u16 x130; u8 p1[0xE]; s32 x140; u8 p2[0xC4]; s32 x208; u8 p3[0x15]; s8 x221; u8 p4[2]; u16 *x224; } Sc;
 extern Sc *D_003FF780; extern u32 D_003FF80C, dt, D_003FFC1C; extern s32 D_002D1E50, D_003FF8C0, D_003FF900, D_003FFC94, D_003FFC98;
 extern u8 D_003FF7F1, D_003FFCAC, D_003FF7F9, D_003FFCA7, D_003FFCAB, D_003FFC51, D_003FFC53, D_003FFCB2, D_003FFC55, D_003FFC56, D_003FFCB9, D_003FFCAA, D_003FFCBA, D_003FFCBB, D_003FFCB7, D_003FF7FC, D_003FF7FA, D_003FF7FB; extern s8 D_003FFCB6; extern u16 D_003FFCAE, D_003FFCB0, D_003FFCC0;
-void james_anim_set(_AnimeInfo *, s32, s32); _AnimeInfo *playerFindAnimeInfo(s32); u16 *shCharacterAnimeGetInfo_(Sc *, s32); void player_flg_on(u32 *, u32); void player_flg_off(u32 *, u32); s32 l_anime_flg_on(s32); s32 shRandI(void);
+void james_anim_set(_AnimeInfo *, s32, s32); _AnimeInfo *PlayerGetStageAnime(s32); u16 *shCharacterAnimeGetInfo_(Sc *, s32); void player_flg_on(u32 *, u32); void player_flg_off(u32 *, u32); s32 l_anime_flg_on(s32); s32 shRandI(void);
 extern _AnimeInfo D_003BFCE0[], D_003BFE80[], D_003BFF10[], D_003BFFE0[], D_003C0020[], D_003C00F0[], D_003C0280[], D_003C0410[], D_003C04E0[], D_003C0600[], D_003C0690[];
 static inline _AnimeInfo *an_64(s32 n) { return &D_003BFCE0[n - 0x64]; }
 static inline _AnimeInfo *an_1F4(s32 n) { return &D_003C0020[n - 0x1F4]; }
 extern u32 D_003FF808; extern s32 D_002D1E48; extern u8 D_003FF7F0, D_003FF7F8, D_003FFC50, D_003FFC52, D_003FFCA8, D_003FFCB4, D_003FFC1B; extern union { f32 f; s32 i; } D_003FFC14;
 s32 u_anime_flg_on(s32); void shSdSeStop(s32); void SeCallPos(s32, f32, f32 *, s32);
-void playerSetUpperAnime(void) {
+void PlayerCheckAnimeUpper(void) {
     Sc *sc; s32 no; _AnimeInfo *anim; u16 *p; s32 pr; s32 ok;
     sc = D_003FF780; p = shCharacterAnimeGetInfo_(sc, 1);
     if (!u_anime_flg_on(2) && (D_003FF7F0 != D_002D1E48 || u_anime_flg_on(0x40))) {
@@ -60,8 +60,8 @@ void playerSetUpperAnime(void) {
     case 29: if (D_003FFCB2 == 7) no = 0x85; else if (D_003FFCAC == 8) no = 0x85; else no = 0x84; player_flg_on(&D_003FF808, 2); anim = &D_003BFCE0[no - 0x64]; james_anim_set(anim, 1, 8); break;
     case 17: switch (D_003FF7F9) { case 12: case 13: case 14: no = 0x80; break; case 16: no = 0x81; break; case 15: no = 0x82; break; } player_flg_on(&D_003FF808, 2); anim = &D_003BFCE0[no - 0x64]; james_anim_set(anim, 1, 4); break;
     case 24: anim = &D_003BFCE0[D_003FFCAA + 11]; james_anim_set(anim, 1, 4); player_flg_on(&D_003FF808, 2); break;
-    case 25: switch (D_003FFCBA) { case 0: case 1: no = D_003FFCC0; break; case 2: switch (D_003FF780->x130) { case V2001(53, 47): case V2001(54, 48): no = 0x4E3E; break; case V2001(60, 54): case V2001(61, 55): no = 0x4E47; break; case V2001(63, 57): case V2001(64, 58): if (D_003FFCBB) no = 0x4E4F; else no = 0x4E4B; break; case V2001(65, 59): case V2001(66, 60): no = 0x4E56; break; case V2001(68, 62): case V2001(69, 63): no = *shCharacterAnimeGetInfo_(D_003FF780, 2); break; } break; case 3: case 4: switch (D_003FF780->x130) { case V2001(54, 48): case V2001(53, 47): no = (s16)(D_003FFCB7 ? 0x4E3F : 0x4E40); break; case V2001(61, 55): case V2001(60, 54): no = (s16)(D_003FFCB7 ? 0x4E48 : 0x4E49); break; case V2001(64, 58): case V2001(63, 57): if (D_003FFCB7) { if (D_003FFCBB) no = 0x4E51; else no = 0x4E4D; } else { if (D_003FFCBB) no = 0x4E50; else no = 0x4E4C; } break; case V2001(66, 60): case V2001(65, 59): no = (s16)(D_003FFCB7 ? 0x4E57 : 0x4E59); break; case V2001(68, 62): case V2001(69, 63): no = (s16)(D_003FFCB7 ? 0x4E27 : 0x4E53); break; } break; } D_003FFCC0 = no; anim = playerFindAnimeInfo(no); james_anim_set(anim, 1, 2); break;
-    case 31: { s32 t; if (D_003FF7FC) { switch (D_003FF7FA) { case 0: no = 0x65; t = 4; break; case 1: no = 0x68; t = (s8)(D_003FF7FB == 2 ? 10 : 4); break; case 2: no = 0x6B; t = (s8)(D_003FF7FB == 1 ? 10 : 4); break; } if (t == 4) player_flg_on(&D_003FF808, 2); else player_flg_on(&D_003FF808, 4); anim = &D_003BFCE0[no - 0x64]; } else { no = D_003FFC1C & 0x7FFFFFFF; if (D_003FFC1C & 0x80000000) t = 2; else { player_flg_on(&D_003FF808, 2); t = 4; } if (no == 0x65) anim = &D_003BFCE0[no - 0x64]; else anim = playerFindAnimeInfo(no); } james_anim_set(anim, 1, t); } break;
+    case 25: switch (D_003FFCBA) { case 0: case 1: no = D_003FFCC0; break; case 2: switch (D_003FF780->x130) { case V2001(53, 47): case V2001(54, 48): no = 0x4E3E; break; case V2001(60, 54): case V2001(61, 55): no = 0x4E47; break; case V2001(63, 57): case V2001(64, 58): if (D_003FFCBB) no = 0x4E4F; else no = 0x4E4B; break; case V2001(65, 59): case V2001(66, 60): no = 0x4E56; break; case V2001(68, 62): case V2001(69, 63): no = *shCharacterAnimeGetInfo_(D_003FF780, 2); break; } break; case 3: case 4: switch (D_003FF780->x130) { case V2001(54, 48): case V2001(53, 47): no = (s16)(D_003FFCB7 ? 0x4E3F : 0x4E40); break; case V2001(61, 55): case V2001(60, 54): no = (s16)(D_003FFCB7 ? 0x4E48 : 0x4E49); break; case V2001(64, 58): case V2001(63, 57): if (D_003FFCB7) { if (D_003FFCBB) no = 0x4E51; else no = 0x4E4D; } else { if (D_003FFCBB) no = 0x4E50; else no = 0x4E4C; } break; case V2001(66, 60): case V2001(65, 59): no = (s16)(D_003FFCB7 ? 0x4E57 : 0x4E59); break; case V2001(68, 62): case V2001(69, 63): no = (s16)(D_003FFCB7 ? 0x4E27 : 0x4E53); break; } break; } D_003FFCC0 = no; anim = PlayerGetStageAnime(no); james_anim_set(anim, 1, 2); break;
+    case 31: { s32 t; if (D_003FF7FC) { switch (D_003FF7FA) { case 0: no = 0x65; t = 4; break; case 1: no = 0x68; t = (s8)(D_003FF7FB == 2 ? 10 : 4); break; case 2: no = 0x6B; t = (s8)(D_003FF7FB == 1 ? 10 : 4); break; } if (t == 4) player_flg_on(&D_003FF808, 2); else player_flg_on(&D_003FF808, 4); anim = &D_003BFCE0[no - 0x64]; } else { no = D_003FFC1C & 0x7FFFFFFF; if (D_003FFC1C & 0x80000000) t = 2; else { player_flg_on(&D_003FF808, 2); t = 4; } if (no == 0x65) anim = &D_003BFCE0[no - 0x64]; else anim = PlayerGetStageAnime(no); } james_anim_set(anim, 1, t); } break;
     }
     D_002D1E48 = D_003FF7F0; player_flg_off(&D_003FF808, 0x40);
     }

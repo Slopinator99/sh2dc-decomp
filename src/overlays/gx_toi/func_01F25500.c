@@ -8,7 +8,7 @@
 void FcRead();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void ScreenEffectFadeStart(s32, f32);
 void EvSubMovieReady();
 s32 EvSubMovieStart();
@@ -49,7 +49,7 @@ s32 func_01F25500(void) {
         FcRead(&D_3D13B8, b);
         CharaDataLoadDemo(&D_01F26640, 0);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ScreenEffectFadeStart(3, 0.0f);
         ST(0x28);
     case 0x28:
@@ -89,7 +89,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x123);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         src = &D_01F26680;
         pq = &c;
         *pq = *src;

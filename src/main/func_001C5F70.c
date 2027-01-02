@@ -1,4 +1,4 @@
-/* fsReadFilePart: a name of ours, the original name is not known */
+/* fsCmdReadPart: the original name, found by its place between known functions and by its code */
 #include "jp_as_eu.h"
 #include "version.h"
 typedef struct T {
@@ -16,7 +16,7 @@ int ___fsCmdRead(T *, int, int);
 #endif
 
 
-int fsReadFilePart(int a0, int a1, int a2, int a3) {
+int fsCmdReadPart(int a0, int a1, int a2, int a3) {
     T t;
 
     t.c = 0x50;

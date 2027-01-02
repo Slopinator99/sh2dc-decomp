@@ -4,7 +4,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-f32 enIKESetAnime(EnLOCAL_DATA *, s32); f32 enIKEGetMoveSpeed(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void enInitPath(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); s32 enReduceTimer(EnLOCAL_DATA *); void enIKESoundSigns(EnLOCAL_DATA *);
+f32 enIKEAnimeSet(EnLOCAL_DATA *, s32); f32 enIKEGetMoveSpeed(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void enInitPath(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); s32 enReduceTimer(EnLOCAL_DATA *); void enIKESoundSigns(EnLOCAL_DATA *);
 void enIKECtrlAppearance(EnLOCAL_DATA *dp) {
     f32 *y;
     f32 *q;
@@ -15,7 +15,7 @@ void enIKECtrlAppearance(EnLOCAL_DATA *dp) {
             dp->slv = 0;
             return;
         }
-        enIKESetAnime(dp, 1);
+        enIKEAnimeSet(dp, 1);
         dp->flag |= 8;
         dp->slv++;
     case 1:

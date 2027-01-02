@@ -10,10 +10,10 @@ void mcJoinDirName(signed char port);
 void strcat(signed char *d, void *s);     /* strcpy */
 void sceMcGetDir(signed char port, int slot, signed char *name, int mode, int max, McTableEntry *tbl); /* sceMcGetDir */
 void sceMcDelete(signed char port, int slot, signed char *path);
-void func_002241B0(void);
-void mcCancelCheckJobs(signed char slot);
-void mcRequestReadInfo(signed char slot);
-void mcFinishJob(void);
+void mcPortError(void);
+void mcSetGetInfo(signed char slot);
+void mcCheckDir(signed char slot);
+void mcNextJob(void);
 
 void mcJobDeleteDir(void) {
     int r;
@@ -33,7 +33,7 @@ void mcJobDeleteDir(void) {
             if (r == 4) {
                 D_011F3300->job_step = 4;
             } else {
-                func_002241B0();
+                mcPortError();
             }
             break;
         }
@@ -54,7 +54,7 @@ void mcJobDeleteDir(void) {
     case 3:
         r = D_011F3300->result;
         if (r < 0 && r != -4) {
-            func_002241B0();
+            mcPortError();
             break;
         }
         if (++D_011F3300->x2B502 < D_011F3300->job_data) {
@@ -70,12 +70,12 @@ void mcJobDeleteDir(void) {
         break;
     case 5:
         if (D_011F3300->result < 0 && D_011F3300->result != -4) {
-            func_002241B0();
+            mcPortError();
         } else {
             D_011F3310.status |= 1;
-            mcCancelCheckJobs(D_011F3300->job_port);
-            mcRequestReadInfo(D_011F3300->job_port);
-            mcFinishJob();
+            mcSetGetInfo(D_011F3300->job_port);
+            mcCheckDir(D_011F3300->job_port);
+            mcNextJob();
         }
         break;
     }

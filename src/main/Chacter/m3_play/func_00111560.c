@@ -1,8 +1,8 @@
 /* PlayerCheckAnime (src/Chacter/m3_play.c, beta debug symbols, align) */
-void playerSetLowerAnime(void);
-void playerSetUpperAnime(void);
+void PlayerCheckAnimeLower(void);
+void PlayerCheckAnimeUpper(void);
 
 void PlayerCheckAnime(void) {
-    playerSetLowerAnime();
-    playerSetUpperAnime();
+    PlayerCheckAnimeLower();
+    PlayerCheckAnimeUpper();
 }

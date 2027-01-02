@@ -11,7 +11,7 @@ s32 FcGetFileSize();
 void wrapPrintf();
 void fsSync();
 s32 charaDataRegister();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void CharaAdminPlayableDisplay();
 void ScreenEffectFadeStart(s32, f32);
 void shSdCall();
@@ -69,7 +69,7 @@ s32 func_01F25860(void) {
         fsSync(0, -1);
         *(s32 *)0x01F26C08 = charaDataRegister(0x208, &D_3D1338, *(s32 *)0x01F26C08, 0);
         *(s32 *)0x01F26C00 = charaDataRegister(0x200, &D_3D1340, *(s32 *)0x01F26C00, 0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         CharaAdminPlayableDisplay(2);
         *(volatile u32 *)0x011377F0 |= 0x20000;
         ScreenEffectFadeStart(3, 0.0f);
@@ -92,7 +92,7 @@ s32 func_01F25860(void) {
         break;
     case 0xD:
         CharaDataDeleteOne(0x102);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);

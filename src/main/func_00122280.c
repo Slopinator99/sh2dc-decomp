@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* battleSetHitSe: a name of ours, the original name is not known */
+/* shBattleSetSoundDamage: the original name, found by its place between known functions and by its code */
 /* RODATA: 0x3C1D80 */
 #include "types.h"
 #include "jp_as_eu.h"
@@ -8,7 +8,7 @@
 /* */
 typedef struct { u8 p[0x10]; f32 x10[4]; u8 q[0x12]; u8 x32; } B; s32 shRandI(void); void enSoundSetQueue(SubCharacter *, s32, f32, f32); void SeCallPos(s32, f32 *, s32, f32);
 #define R(n) ((shRandI() >> 10) % n)
-void battleSetHitSe(SubCharacter *a, B *b) { s32 r = 0; s32 id; f32 f; switch (b->x32) { 
+void shBattleSetSoundDamage(SubCharacter *a, B *b) { s32 r = 0; s32 id; f32 f; switch (b->x32) { 
 #ifdef VERSION_2001
 case 0x19: case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x1E: case 0x1F: case 0x20: case 0x21: case 0x22:
 #else

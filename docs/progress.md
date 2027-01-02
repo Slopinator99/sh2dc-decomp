@@ -4005,3 +4005,14 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
 - `include/GFW/filter_types.h`: the state of the screen filters (fades, blur); names of ours.
 - hh_class_water_00/0024D9A0 keeps its offsets: with the real types one instruction in `Object_Draw` moves.
 
+## Names: the last 48 functions, and 247 original names found (2027-01-02)
+
+- The 48 functions without a name have one now. With the 29 whose original name was shared by several files (the file stands in front:
+  `Water14_Object_Draw`), only `memcpy` still has a name the code cannot use.
+- New way to find names: the beta lists the functions of a file in the same order as the release. Where the functions between two known
+  ones, their arguments and their code fit the beta's list there, they got the original name: 247, marked `order` in
+  `config/ntsc-u/own_names.txt`. Most of them had a name of ours before. These names are likely, not proven.
+- Complete by this: the event loader (`getfilelist` ... `LoadBgEventFileLoad`), the cache in `loadbg_mem.c`, and the jobs of `mc.c`.
+- Left as ours where the order did not decide it, for example Maria's main states 6 and 7 (`mar_main_damaged` is one of them, or neither),
+  parts of `title.c` (the riddle menus are new in the release), `en_pap.c` and `en_oni.c`.
+- Totals: 4,422 original or library names, 1,025 of ours. Code unchanged, all seven versions match.

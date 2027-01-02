@@ -1,8 +1,8 @@
 /* CFLAGS: -O2,p */
-/* listAddTail: a name of ours, the original name is not known */
+/* _loadBgMem_ShiftUnitC: the original name, found by its place between known functions and by its code */
 
 #include "list_types.h"
-void listAddTail(ListHead *l, ListNode *n) {
+void _loadBgMem_ShiftUnitC(ListHead *l, ListNode *n) {
     register ListNode *t;
 
     if (l != 0 && n != 0) {

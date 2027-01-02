@@ -1,4 +1,4 @@
-/* enemyGetTargetPos: a name of ours, the original name is not known */
+/* enGetPlayerPos: the original name, found by its place between known functions and by its code */
 typedef struct P {
     char pad[0x160];
     char *p160;
@@ -12,7 +12,7 @@ typedef struct S {
 extern char *D_003FF780;
 extern char D_003FFA50[];
 
-char *enemyGetTargetPos(S *a0) {
+char *enGetPlayerPos(S *a0) {
     char *p = a0->p20->p160;
 
     if (p == D_003FF780) {

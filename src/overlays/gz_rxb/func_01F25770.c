@@ -10,7 +10,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern s32 D_01F28190;
 extern s32 D_01F28188;
@@ -23,7 +23,7 @@ extern s32 D_01F27EA0;
 extern s32 D_01F27EB0;
 void charaDataRegister(s32, s32 *, s32, s32);
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void shCharacter_Manage_Delete(s32, s32, s32);
 s32 DramaDemoMain(s32 *);
 void shCharacterPlayerModelToPlayable(void);
@@ -41,7 +41,7 @@ s32 func_01F25770(void) {
         D_01F27E74 = D_01F28190;
         charaDataRegister(0x209, &D_3D3250, D_01F28188, 0);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         shCharacter_Manage_Delete(0, 0x209, 0xF);
         shCharacter_Manage_Delete(0, 0x209, 0x10);
         ST(0x16);
@@ -51,7 +51,7 @@ s32 func_01F25770(void) {
         }
         break;
     case 0xD:
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         charaDataRegister(0x209, &D_3D11B8, D_01F28180, 1);

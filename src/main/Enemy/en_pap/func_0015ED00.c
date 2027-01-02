@@ -4,7 +4,7 @@
 
 typedef struct { void (*f[10])(s8 *); } Tbl;
 extern Tbl D_002D3B80;
-void enemySetTargetHuman(s8 *, s32);
+void enSetBattleTarget(s8 *, s32);
 void enPAPAnimeExec(EnLOCAL_DATA *);
 void enMoveExec(EnLOCAL_DATA *);
 s32 enCheckSleepIn(EnLOCAL_DATA *);
@@ -12,7 +12,7 @@ void enSleepIn(EnLOCAL_DATA *);
 void enPAPCtrlAutomatic(EnLOCAL_DATA *dp) {
     Tbl t = D_002D3B80;
 
-    enemySetTargetHuman((s8 *)dp, 1);
+    enSetBattleTarget((s8 *)dp, 1);
     t.f[dp->mlv]((s8 *)dp);
     enPAPAnimeExec(dp);
     enMoveExec(dp);

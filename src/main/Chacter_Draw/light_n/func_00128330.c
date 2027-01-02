@@ -1,11 +1,11 @@
 /* LightSetParallel (src/Chacter_Draw/light_n.c, beta debug symbols, exact) */
-int *lightGetWork(void);
+int *LightPointer(void);
 void memset(int *, int, int);
 void LightSetDir(int, int);
 void LightSetColor(int, int);
 
 void LightSetParallel(int a0, int a1, int a2) {
-    int *s0 = lightGetWork();
+    int *s0 = LightPointer();
 
     memset(s0, 0, 0xA0);
     *s0 = 1;

@@ -1,9 +1,9 @@
 /* shPadStickPlus: a name of ours, the original name is not known */
-int func_001D0BF0(void);
+int shPadStickDeadZone(void);
 void dbfntlocate(int);
 
 void shPadStickPlus(void) {
-    int v = (func_001D0BF0() - 0x80) * 2;
+    int v = (shPadStickDeadZone() - 0x80) * 2;
 
     if (v > 0) {
         v++;

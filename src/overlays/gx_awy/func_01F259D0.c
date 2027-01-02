@@ -1,8 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -36,7 +36,7 @@ s32 EvSubQuestion();
 s32 fontGetStatus();
 void CharaDataLoadCancel();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 void func_01F25F20();
 void CharaDataDeleteOne();
@@ -50,8 +50,8 @@ s32 func_01F259D0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         FcRead(&D_3D15A8, (s32 *)&D_127AA80);
         CharaDataLoadDemo(&D_01F278F0, 1);
         ST(0x1E);
@@ -72,7 +72,7 @@ s32 func_01F259D0(void) {
         }
         CharaDataLoadDemo(&D_01F278F0, 0);
         CharaAdminPlayableDisplay(2);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ST(0x16);
     case 0x16:
         DramaDemoMain(&D_01F278C0);
@@ -92,7 +92,7 @@ s32 func_01F259D0(void) {
         func_01F25F20(0);
         CharaDataDeleteOne(0x102);
         CharaDataDeleteOne(0x416);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         ScreenEffectFadeStart(5, 0.0f);
@@ -110,7 +110,7 @@ s32 func_01F259D0(void) {
         ST(0xD);
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

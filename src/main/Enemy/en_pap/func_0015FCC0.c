@@ -11,7 +11,7 @@ void enAttackStart(void *);
 void enAttackCheck(void *, u8);
 void enAttackCheckHug(void *, s32);
 s32 enCheckHuggedPlayer(void);
-f32 * enemyGetTargetPos(void *);
+f32 * enGetPlayerPos(void *);
 f32 enGetPlayerDirection(void *);
 float enGetPlayerAngle(void *);
 void enFlagSetCritical(void *);
@@ -20,7 +20,7 @@ void enFlagResetNoDamage(void *);
 f32 enCalcAngleDifference(f32, f32);
 f32 enMoveAngle(f32, f32 *);
 s32 enPAPCheckDamageResult(void *);
-void enPAPSetAnime(void *, s32);
+void enPAPAnimeSet(void *, s32);
 void enPAPAutoRecovery(void *);
 void enPAPSoundSigns(void *);
 f32 shSinCosV_Scale(f32, f32, void *);
@@ -63,9 +63,9 @@ block_4:
         case 0:
             temp_f20 = enGetPlayerDirection(arg0);
             if (!(enCalcAngleDifference(temp_f20, enGetPlayerAngle(arg0)) <= 1.5707964f)) {
-                enPAPSetAnime(arg0, 0x1C);
+                enPAPAnimeSet(arg0, 0x1C);
             } else {
-                enPAPSetAnime(arg0, 0x1F);
+                enPAPAnimeSet(arg0, 0x1F);
             }
             enSetNewSize(150.0f, 650.0f, 600.0f, (float *)(arg0), 650.0f);
             enFlagSetCritical(arg0);
@@ -81,7 +81,7 @@ block_4:
             if (enCheckHuggedPlayer() != 0) {
                 arg0->x10 |= 8;
                 shSinCosV_Scale(enGetPlayerDirection(arg0), 150.0f, sp30);
-                vuSub(sp30, (s8 *)(enemyGetTargetPos(arg0)), sp30);
+                vuSub(sp30, (s8 *)(enGetPlayerPos(arg0)), sp30);
                 {
                     EnCharaRot *p = arg0->x20;
 
@@ -100,7 +100,7 @@ block_4:
                     } else {
                         var_v0 = 0x20;
                     }
-                    enPAPSetAnime(arg0, var_v0 & 0xFF);
+                    enPAPAnimeSet(arg0, var_v0 & 0xFF);
                     arg0->x3 = 4;
                 } else {
                     if (arg0->x9 == 0x1C) {
@@ -108,7 +108,7 @@ block_4:
                     } else {
                         var_v0_2 = 4;
                     }
-                    enPAPSetAnime(arg0, var_v0_2 & 0xFF);
+                    enPAPAnimeSet(arg0, var_v0_2 & 0xFF);
                     enAttackStart(arg0);
                     arg0->x3 = 2;
                 }
@@ -123,7 +123,7 @@ block_4:
                 } else {
                     var_v0_3 = 0x20;
                 }
-                enPAPSetAnime(arg0, var_v0_3 & 0xFF);
+                enPAPAnimeSet(arg0, var_v0_3 & 0xFF);
                 arg0->x3 += 1;
             }
             break;

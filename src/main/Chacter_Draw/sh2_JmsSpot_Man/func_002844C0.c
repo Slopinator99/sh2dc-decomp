@@ -3,7 +3,7 @@
 
 s32 drawEnvGetFlashlightState();
 s32 sh2gfw_Get_NightOrDay();
-f32 mapGetLightFade();
+f32 sh2gfw_Get_MaxDarkScaleFactor();
 s32 sh2gfw_TrueOff_JmsSPOT();
 extern s16 D_003A7EA8;
 extern s16 D_003A7EAE;
@@ -17,6 +17,6 @@ void sh2gfw_ForceOff_JmsSPOT(void) {
         sh2gfw_TrueOff_JmsSPOT();
         D_003A7EB2 = 0;
         D_003A7EAE = 0;
-        D_003A7EE0 = mapGetLightFade();
+        D_003A7EE0 = sh2gfw_Get_MaxDarkScaleFactor();
     }
 }

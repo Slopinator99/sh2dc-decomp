@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
-/* mcJobError: a name of ours, the original name is not known */
+/* mcDirBroken: the original name, found by its place between known functions and by its code */
 #include "version.h"
 #include "mc_2001.h"
 #include "MC/mc_types.h"
 extern MC_WORK2 *D_011F3300;
-void mcRequestCheck(signed char id);
+void mcSetGetInfo2(signed char id);
 
-void mcJobError(void) {
+void mcDirBroken(void) {
     int n;
 
     D_011F3300->job_step = -1;
@@ -16,5 +16,5 @@ void mcJobError(void) {
     D_011F3300->tmpinfo[n].savecount = 1;
     D_011F3300->tmpinfo[n].dirid = D_011F3300->dirnum;
     D_011F3300->tmpinfo[n].status = 0x80;
-    mcRequestCheck(D_011F3300->port);
+    mcSetGetInfo2(D_011F3300->port);
 }

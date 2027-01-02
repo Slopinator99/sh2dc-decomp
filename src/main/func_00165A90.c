@@ -1,8 +1,8 @@
-/* enSCUCheckWakeUp: a name of ours, the original name is not known */
+/* enSCUCtrlSleep: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "enemy_work.h"
 
-s32 enemyCheckWakeUp();
+s32 enCheckSleepOut();
 s32 enSleepOut();
 s32 enFlagResetMoved();
 s32 enFlagResetLieDown();
@@ -13,8 +13,8 @@ typedef struct {
     s8 p00[0xE8];
     /* 0xE8 */ f32 wake_timer;
 } EnScuLocal;
-void enSCUCheckWakeUp(EnLOCAL_DATA *arg0) {
-    if (enemyCheckWakeUp() != 0) {
+void enSCUCtrlSleep(EnLOCAL_DATA *arg0) {
+    if (enCheckSleepOut() != 0) {
         enSleepOut(arg0);
         enFlagResetLieDown(arg0);
         ((EnScuLocal *)arg0)->wake_timer = 3.0f + (10.0f * shRandF());

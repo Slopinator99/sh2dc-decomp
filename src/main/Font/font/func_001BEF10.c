@@ -2,7 +2,7 @@
 #include "types.h"
 #include "Font/font_types.h"
 extern char D_01148FC0[]; extern s32 oddeven; extern u16 D_01169070, D_01169072, D_01169074, D_01169076; extern s32 D_01169048; extern u16 D_0116907A, D_0116907E, D_0116907C, D_01169078, D_011699F8, D_011699FA, D_01169A10, D_011699FC[], D_01169A04[]; extern s16 D_01169A0C, D_01169A0E; extern FontSize D_002E45A0[]; extern FontWidths *D_002E45A8[];
-void fontSet(u16, u16, u16); void fontSetColorTable(s32); void fontSetBlankBox(s32, s32, s32); void fontSetLine(s32, s32, s32); void fontSetYesNo(s32);
+void fontSet(u16, u16, u16); void fontSetColor(s32); void fontSetBlankBox(s32, s32, s32); void fontSetLine(s32, s32, s32); void fontSetYesNo(s32);
 #define F8(o) (*(u16 *)(D_01148FC0 + (o)))
 #define NEXT if (str_c) { u16 k = *str_c++; if (k == 0xE0) { { u16 h_; k = str_c[0]; h_ = str_c[1]; k |= (u16)(h_ << 8); } str_c += 2; } else if (k > 0xE0) { k = (k << 8) | *str_c; str_c++; } c = k; } else c = *str++;
 #define PUSH { str_stack = str; str_stack_c = str_c; str = (u16 *)(D_01148FC0 + 0x20A52 + (ck - 0x8000 - 0x7FE0) * 128); str_c = 0; }
@@ -28,7 +28,7 @@ while (c != 0xFFFF) { switch (align) { case 1: x = pos_x - lw[ln] / 2; break; ca
 if (starty != -1 && x < D_011699F8) D_011699F8 = x;
 goto test; do {
 if (ck <= 0x7FFE) { if (ck == 0) SP(x) else { if (bbx == -1) fontSet(c, x, y); if (ck >= 0xE0) ADV(x) else { x += (u16)(sx * *(c + D_002E45A8[D_01169048]->w) / def_w + 2); if (D_01169048 == 1) x++; } } }
-else { u16 k_; if (((k_ = ck & 0xFF00) == 0xFF00) != 0) { switch (ck) { case 0xFFFE: ADV(x) break; case 0xFFF8: D_01169A0E = D_01169A0C; break; case 0xFFF7: if (!(oddeven & 0x80)) { if (bbx == -1) bbx = x; else { fontSetBlankBox(bbx, x - 2, y); bbx = -1; } } break; default: if (ck <= 0xFF63) fontSetColorTable(ck - 0x8000 - 0x7F00); else if (ck >= 0xFFE0 && ck <= 0xFFE9) { if (ck == 0xFFE0) D_01169A10 = x; PUSH } break; } }
+else { u16 k_; if (((k_ = ck & 0xFF00) == 0xFF00) != 0) { switch (ck) { case 0xFFFE: ADV(x) break; case 0xFFF8: D_01169A0E = D_01169A0C; break; case 0xFFF7: if (!(oddeven & 0x80)) { if (bbx == -1) bbx = x; else { fontSetBlankBox(bbx, x - 2, y); bbx = -1; } } break; default: if (ck <= 0xFF63) fontSetColor(ck - 0x8000 - 0x7F00); else if (ck >= 0xFFE0 && ck <= 0xFFE9) { if (ck == 0xFFE0) D_01169A10 = x; PUSH } break; } }
 else if (k_ == 0xFE00) { fontSetLine(x, ck & 0xFF, y); x += (u16)((ck & 0xFF) + 2); } else if (k_ == 0xFD00) x += ck & 0xFF; else if (k_ == 0xFC00) x -= ck & 0xFF; else if (ck == 0x8000) str_c = (u8 *)str; }
 NEXT POP test: ck = c; } while (ck != 0xFFFD && ck != 0xFFFF && ck != 0xFFF9 && ck != 0xFFF6 && ck != 0xFFF5);
 if (ck == 0xFFFD || ck == 0xFFF9) { y += (u16)(s16)sy; if (ck == 0xFFF9) { if (starty != -1) { if (x > D_011699FA) D_011699FA = x; { s16 i_ = D_01169A0C++; D_01169A04[i_] = y; } } D_011699FC[D_01169A0C] = y; starty = y; } NEXT }

@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 #include "types.h"
 
-s32 shSdBgmUpdate();
+s32 SeBgmManager();
 void ScreenEffectFadeStart(s32, f32);
 s32 timeSetFrameCount();
 s32 pssInit();
@@ -9,7 +9,7 @@ s32 pssSetControlData();
 s32 pssMain();
 s32 pssGetPssAbortFlag();
 s32 pssSetMaskSwitch();
-s32 pssCheckSkipButton();
+s32 pssCheckMovieCancel();
 extern s32 D_003D2B40;
 extern s32 D_0120E360;
 extern s32 D_01221E70;
@@ -24,10 +24,10 @@ s32 MovieMain(void) {
         pssInit();
         pssSetMaskSwitch(0);
         do {
-            pssCheckSkipButton();
+            pssCheckMovieCancel();
             pssSetControlData(2, 0, 0);
             if ((s32)D_0120E360 != (s32)&D_003D2B40) {
-                shSdBgmUpdate();
+                SeBgmManager();
             }
         } while (pssMain() != 0);
         if (pssGetPssAbortFlag() == 1) {

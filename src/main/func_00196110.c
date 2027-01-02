@@ -1,6 +1,6 @@
 /* dispSetCenter: a name of ours, the original name is not known */
-void dispSetPosition(void);
+void shGs_TrimDispArea(void);
 
 void dispSetCenter(void) {
-    dispSetPosition();
+    shGs_TrimDispArea();
 }

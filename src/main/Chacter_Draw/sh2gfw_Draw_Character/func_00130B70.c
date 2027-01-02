@@ -1,7 +1,7 @@
 /* sh2gfw_Exec_AnimeAndCollision (src/Chacter_Draw/sh2gfw_Draw_Character.c, beta debug symbols, exact) */
 #include "types.h"
 
-s32 charaAnimeAll();
+s32 shCharacterExecAnimeAll();
 s32 shCharacterExecFunctionAll();
 s32 shBattleInit();
 s32 shBattleExec();
@@ -18,7 +18,7 @@ void sh2gfw_Exec_AnimeAndCollision(void) {
     enemyMain();
     clCollectCharaPosition();
     emptyStub13D5(*(volatile s32 *)0x10000000, 0xC);
-    charaAnimeAll();
+    shCharacterExecAnimeAll();
     emptyStub13D5(*(volatile s32 *)0x10000000, 0xA);
     shBattleExec();
     clBattleCheckExec();

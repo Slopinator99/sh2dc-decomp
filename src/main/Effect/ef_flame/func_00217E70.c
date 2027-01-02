@@ -38,7 +38,7 @@ typedef struct {
 } FlameObj;
 extern FloatVec4 D_011DD0A0;
 float shSinF(float x);               /* shSinF */
-float func_00218A60(int no);
+float GetBehindAngelaFlameLifeTimer(int no);
 /* EnlargeFlameSize takes (float *, float *, 5 floats) in registers; the EABI puts float and int arguments in
  * separate registers, so listing the floats first here only changes evaluation order (the pointers go last). */
 void EnlargeFlameSize(float t, float a, float b, float c, float d, float *x, float *z);
@@ -72,7 +72,7 @@ void RenewFlameSize(EffObj *o, FlameObj *f) {
         s = shSinF(3.1415927f * r);
         x = o->x;
         z = o->z;
-        EnlargeFlameSize(f->kind == 3 ? func_00218A60(f->no) : f->time, f->cyc[i].x64, f->cyc[i].x68,
+        EnlargeFlameSize(f->kind == 3 ? GetBehindAngelaFlameLifeTimer(f->no) : f->time, f->cyc[i].x64, f->cyc[i].x68,
                          f->cyc[i].x6C, f->cyc[i].x70, &x, &z);
         if (f->cyc[i].time == 0.0f) {
             SetFlameCycleData(f->kind, &f->cyc[i]);

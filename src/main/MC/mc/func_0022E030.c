@@ -2,10 +2,10 @@
 #include "version.h"
 #include "mc_2001.h"
 #include "MC/mc_types.h"
-/* mcRot (static), mcMakeDirDataSub and func_0022F200 (src/MC/mc.c, beta debug symbols): mcMakeDirDataSub keeps the
+/* mcRot (static), mcMakeDirDataSub and mcExtDirData (src/MC/mc.c, beta debug symbols): mcMakeDirDataSub keeps the
  * MC_WORK2 pointer in $a2 across mcRot, which mwcc only does when the callee is a static function defined earlier in the
- * same file. func_0022F200 is its check: it undoes the encoding and verifies the sums (it keeps $a2/$a3 across mcRot
- * too). func_00230700 is the same check for the system data at D_011F32D0. */
+ * same file. mcExtDirData is its check: it undoes the encoding and verifies the sums (it keeps $a2/$a3 across mcRot
+ * too). mcCheckSystemData is the same check for the system data at D_011F32D0. */
 
 extern MC_WORK2 *D_011F3300;
 
@@ -89,7 +89,7 @@ typedef struct {
 extern signed char D_00377720[];
 
 /* returns 1 if the directory data is corrupt */
-int func_0022F200(void) {
+int mcExtDirData(void) {
     long long *q;
     long long s;
     int i;
@@ -197,7 +197,7 @@ extern McSys *D_011F32D0;
 extern signed char D_00377740[];
 
 /* returns 1 if the system data is corrupt */
-int func_00230700(void) {
+int mcCheckSystemData(void) {
     long long *q;
     long long s;
     int i;
@@ -323,7 +323,7 @@ void shCdReadClock(void *);
 static inline int num(McAll *m, int n) {
     return m->num[n];
 }
-void func_0022E800(signed char file, signed char no, signed char slot) {
+void mcMakeDirData(signed char file, signed char no, signed char slot) {
     unsigned int mark;
     unsigned char kind;
     unsigned long long date;
@@ -461,7 +461,7 @@ static inline unsigned char codecKey(McCodecBuf *b, int i) {
 }
 /* mcCodec (src/MC/mc.c, beta debug symbols): encrypt (mode 1) or decrypt and check (mode 2) the save data, one step
  * per call */
-void func_0022E0E0(void) {
+void mcCodec(void) {
     McCodecData *cd;
     unsigned long n;
     unsigned long *pos;

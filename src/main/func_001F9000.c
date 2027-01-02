@@ -1,9 +1,9 @@
 /* CFLAGS: -O2,p */
-/* optionScreenPosStep: a name of ours, the original name is not known */
+/* position_main: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "vector_types.h"
 extern s8 D_011C17B0; extern s16 D_011C17B8; extern u8 D_011C17BA; extern f32 D_011C17BC; extern s16 D_011C17C0; extern u8 D_011C17CC, D_011C17CD; extern s16 D_011C1892, D_011C1894; extern s8 D_01236257, D_01236258; extern u64 *D_0064D810;
-s32 shPadGetTrigger(s32, u64); s32 shPadGetRepeat(s32, u64); void fade_in(void); s32 SeCall(s32, f32, s32); void mcSetSystemDataValid(void); u8 fade_out(u8); void dispSetPosition(s32, s32); void allow_u(s32, s32); void allow_d(s32, s32); void allow_l(s32, s32); void allow_r(s32, s32);
+s32 shPadGetTrigger(s32, u64); s32 shPadGetRepeat(s32, u64); void fade_in(void); s32 SeCall(s32, f32, s32); void mcSetSystemDataValid(void); u8 fade_out(u8); void shGs_TrimDispArea(s32, s32); void allow_u(s32, s32); void allow_d(s32, s32); void allow_l(s32, s32); void allow_r(s32, s32);
 s32 menuToGsX(s32); s32 menuToGsY(s32); void spkOpenDGiftag(u64, u64, s32, s32); void spkCloseGiftag(void); void spkCloseOpenDGiftag(u64, u64);
 #define PK(x) { u64 v_; DoubleBits *p_; u64 w_ = (v_ = (x)); p_ = (DoubleBits *)D_0064D810; D_0064D810 = (u64 *)(p_ + 1); p_->d = w_; }
 #define F0 0xFF00000000000000LL
@@ -24,10 +24,10 @@ static inline u64 or3(u64 a, u64 b) { return b | a; }
 #define CNT D_011C17C0
 #define SX D_01236257
 #define SY D_01236258
-void optionScreenPosStep(void) { s32 i, j, c; if (!END) fade_in(); if (PAD(4) && !PAD(NG) && !PAD(OK)) { END = 1; SE(0x2712) } if (CC && (PAD(0x2200200) || PAD(0x1100100))) { CD ^= 1; SE(0x2710) }
+void position_main(void) { s32 i, j, c; if (!END) fade_in(); if (PAD(4) && !PAD(NG) && !PAD(OK)) { END = 1; SE(0x2712) } if (CC && (PAD(0x2200200) || PAD(0x1100100))) { CD ^= 1; SE(0x2710) }
 if (CC && CD == 1 && PAD(OK) && !PAD(NG)) { SX = D_011C1892; SY = D_011C1894; CC = 0; CD = 0; SE(0x2713) } else if (CC && CD == 0 && PAD(OK) && !PAD(NG)) { CC = 0; CD = 0; END = 1; mcSetSystemDataValid(); SE(0x2712) } else if (CNT == 0 || CNT == 0xFF) { if (!END && PAD(OK) && D_011C17B8 == 0 && !CC) CNT += 0x20; } else CNT += 0x20;
 if (PAD(NG) && D_011C17B8 == 0 && !CC && SX == D_011C1892 && SY == D_011C1894) END = 1; else if (PAD(NG) && D_011C17B8 == 0 && !CC) CC = 1; else if (CC && PAD(NG)) { CC = 0; CD = 0; SE(0x2713) } if (END == 1) D_011C17B0 = fade_out(2);
-if (D_011C17B8 == 0) { if (shPadGetRepeat(0, 0x1100100) && !CC) SX++; if (shPadGetRepeat(0, 0x2200200) && !CC) SX--; if (shPadGetRepeat(0, 0x8800800) && !CC) SY++; if (shPadGetRepeat(0, 0x4400400) && !CC) SY--; if (-0x20 > SX) SX = -0x20; if (SX > 0x20) SX = 0x20; if (-0x20 > SY) SY = -0x20; if (SY > 0x20) SY = 0x20; dispSetPosition(SX, SY); }
+if (D_011C17B8 == 0) { if (shPadGetRepeat(0, 0x1100100) && !CC) SX++; if (shPadGetRepeat(0, 0x2200200) && !CC) SX--; if (shPadGetRepeat(0, 0x8800800) && !CC) SY++; if (shPadGetRepeat(0, 0x4400400) && !CC) SY--; if (-0x20 > SX) SX = -0x20; if (SX > 0x20) SX = 0x20; if (-0x20 > SY) SY = -0x20; if (SY > 0x20) SY = 0x20; shGs_TrimDispArea(SX, SY); }
 c = ((s32)D_011C17BC % 40 <= 19) ? 1 : 0; if (CNT == 0x100) CNT = 0xFF; if (CNT == 0x1FF) CNT = 0; c = CNT; c = c <= 0xFF ? c : 0x1FF - c;
 for (i = 0; i < 8; i++) for (j = 0; j < 8; j++) { GR(0xFFFF0008) COL(c) VT(i * 64 - 0x100, j * 64 - 0x100) VT(i * 64 - 0xC0, j * 64 - 0xC0) spkCloseGiftag(); }
 for (i = 0; i < 23; i++) { GR(0xFFFF0004) if (i % 10 == 1) PK(0x804040FFLL) else COL(0xFF - c) VT(i * 24 - 0x109, -0x10E) VT(i * 24 - 0x107, 0x10E) spkCloseGiftag(); }

@@ -1,8 +1,8 @@
 /* CFLAGS: -O1,p */
 #include "types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 gameGetReadBuffer();
 void FcRead();
 s32 evMessageStep();
@@ -22,8 +22,8 @@ s32 func_01F28920(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(*(volatile s32 *)0x3FF780, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(*(volatile s32 *)0x3FF780, 1);
+        PlayerEventAnimeSet(0x65);
         FcRead(D_3D2690, gameGetReadBuffer());
         *(volatile s32 *)0x01137720 = 0x1E;
         *(volatile s32 *)0x01137718 = 0;
@@ -82,7 +82,7 @@ s32 func_01F28920(void) {
         *(volatile s32 *)0x01137718 = 0;
         ScreenEffectFadeStart(4, 0.0f);
     case 0xD:
-        playerSetEventFlag4000(*(volatile s32 *)0x3FF780, 0);
+        SCNowPlayableEventSwitch(*(volatile s32 *)0x3FF780, 0);
         return 1;
     }
     return 0;

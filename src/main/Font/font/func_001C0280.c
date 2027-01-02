@@ -3,7 +3,7 @@
 #include "types.h"
 #include "Font/font_types.h"
 extern char D_01148FC0[]; extern s32 oddeven; extern u16 D_01169074, D_01169076; extern s32 D_01169048; extern u16 D_0116907E, D_0116907C, D_01169078; extern FontSize D_002E45A0[]; extern FontWidths *D_002E45A8[];
-void fontSet(u16, u16, u16); void fontSetColorTable(s32); void fontSetWide(u16, u16, u16, u16, u16);
+void fontSet(u16, u16, u16); void fontSetColor(s32); void fontSetWide(u16, u16, u16, u16, u16);
 #define K(c) (u16)((c) & 0xFF00)
 #define CTL(c) ((K(c) == 0xFF00) != 0)
 static inline u16 gg(u8 *p) { return p[0] | (u16)((s16)p[1] << 8); }
@@ -25,7 +25,7 @@ s32 fontPrintWord(u16 *str, s32 x, s32 y, s32 align, s32 align2) { s32 fn; s32 o
  while (c != 0xFFFF) { switch (align) { case 1: tx = x + 0x700 - lw[ln] / 2; break; case 2: tx = x + 0x700 - wm / 2; break; case 3: tx = x + 0x700 - lw[ln]; break; default: tx = x + 0x700; break; }
   goto test; do {
    if (ck <= 0x7FFE) { if (ck == 0) tx += (u16)(sx * 5 / def_w + 2); else { fontSet(c, tx, ty); if (ck >= 0xE0) tx += (u16)((s16)sx + 2); else tx += (u16)(sx * *(c + D_002E45A8[D_01169048]->w) / def_w + 2); } }
-   else { u16 k_; if (((k_ = ck & 0xFF00) == 0xFF00) != 0) { switch (ck) { case 0xFFFE: tx += (u16)((s16)sx + 2); break; default: if (ck <= 0xFF63) fontSetColorTable(ck - 0x8000 - 0x7F00); break; } }
+   else { u16 k_; if (((k_ = ck & 0xFF00) == 0xFF00) != 0) { switch (ck) { case 0xFFFE: tx += (u16)((s16)sx + 2); break; default: if (ck <= 0xFF63) fontSetColor(ck - 0x8000 - 0x7F00); break; } }
    else if (k_ == 0xFD00) tx += ck & 0xFF; else if (k_ == 0xFC00) tx -= ck & 0xFF; else if (ck == 0x8000) str_c = (u8 *)str; }
    NEXT test: ck = c; } while (ck != 0xFFFD && ck != 0xFFFF);
 

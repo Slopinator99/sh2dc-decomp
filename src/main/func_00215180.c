@@ -1,4 +1,4 @@
-/* rainSetPos: a name of ours, the original name is not known */
+/* efRainDropInitSpray: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "saigo_as_2001.h"
 #include "version.h"
@@ -25,7 +25,7 @@ s32 shRandI(void);
 #ifndef VERSION_2001
 #pragma peephole off
 #endif
-void rainSetPos(Obj *arg0, register f32 *src) {
+void efRainDropInitSpray(Obj *arg0, register f32 *src) {
     Obj *e;
     register f32 *c;
     register f32 *o;

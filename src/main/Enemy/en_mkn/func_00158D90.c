@@ -12,7 +12,7 @@ void enAddHP(void *, f32);
 s32 enCheckDamage(void *);
 void enSetHitBack(void *);
 void enSetNewSize(f32, float *, f32, f32, f32);
-f32 * enemyGetTargetPos(void *);
+f32 * enGetPlayerPos(void *);
 f32 enGetPlayerDistance(void *);
 float enGetPlayerAngle(void *);
 void enFlagSetMoved(void *);
@@ -84,7 +84,7 @@ void enMKNCtrlWaitFall(EnLOCAL_DATA *arg0) {
             arg0->flag |= 0x8000;
             enMKNAnimeReset(arg0, 0x1C);
             setSize(250.0f, 100.0f, (float *)arg0, 200.0f, 200.0f);
-            temp_f20 = *(f32 *)((s8 *)(enemyGetTargetPos(arg0)) + 4) - arg0->scp->pos.y;
+            temp_f20 = *(f32 *)((s8 *)(enGetPlayerPos(arg0)) + 4) - arg0->scp->pos.y;
             temp_f20 = fpSqrtV(0.25f + ((2.0f * (30.0f * (30.0f * temp_f20))) / 9800.0f)) - 1.0f;
             arg0->anim_s = fpToInt(30720.0f / temp_f20);
             arg0->u.mkn.fall = 0.0f;
@@ -93,7 +93,7 @@ void enMKNCtrlWaitFall(EnLOCAL_DATA *arg0) {
         }
         break;
     case 1:
-        temp_s0 = (void *)(enemyGetTargetPos(arg0));
+        temp_s0 = (void *)(enGetPlayerPos(arg0));
         shSinCosV_Scale(enGetPlayerAngle(arg0), 1000.0f, sp50);
         vuAdd(sp40, temp_s0, sp50);
         if (!(enCheckPlayerHitEyes(arg0, sp40) < 0.0f)) {

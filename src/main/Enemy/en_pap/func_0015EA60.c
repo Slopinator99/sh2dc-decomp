@@ -5,7 +5,7 @@
 #include "sub_character.h"
 
 typedef int u128 __attribute__((mode(TI)));
-s32 enGetMode(void); void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enemySetMoveTarget(EnLOCAL_DATA *, f32, f32); void enPAPSetAnime(EnLOCAL_DATA *, s32); void enFlagSetDead(EnLOCAL_DATA *); void enemySetShadowPool(EnLOCAL_DATA *); void enemySetTargetHuman(EnLOCAL_DATA *, s32); s32 enCheckSleepIn(EnLOCAL_DATA *); void enSleepIn(EnLOCAL_DATA *);
+s32 enGetMode(void); void enSetSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHP(EnLOCAL_DATA *, f32, f32); void enPAPAnimeSet(EnLOCAL_DATA *, s32); void enFlagSetDead(EnLOCAL_DATA *); void enemySetShadowPool(EnLOCAL_DATA *); void enSetBattleTarget(EnLOCAL_DATA *, s32); s32 enCheckSleepIn(EnLOCAL_DATA *); void enSleepIn(EnLOCAL_DATA *);
 void enPAPInitData(EnLOCAL_DATA *dp) {
     s32 mode;
     f32 vit[5] = { 500.0f, 750.0f, 1000.0f, 2000.0f, 4000.0f };
@@ -18,13 +18,13 @@ void enPAPInitData(EnLOCAL_DATA *dp) {
     case 6:
         dp->mlv = 2;
         dp->slv = 0;
-        enemySetMoveTarget(dp, vit2[mode], end2[mode]);
+        enSetHP(dp, vit2[mode], end2[mode]);
         dp->sslv = 1;
         break;
     case 13:
         dp->sslv = 1;
         dp->flag = 0x8000;
-        enPAPSetAnime(dp, 0x1A);
+        enPAPAnimeSet(dp, 0x1A);
         enSetSize(dp, 300.0f, 250.0f, 125.0f, 125.0f);
         dp->type = 4;
         enFlagSetDead(dp);
@@ -33,21 +33,21 @@ void enPAPInitData(EnLOCAL_DATA *dp) {
         dp->slv = 0;
         return;
     case 5:
-        enPAPSetAnime(dp, 0x1B);
+        enPAPAnimeSet(dp, 0x1B);
         dp->mlv = 9;
         dp->slv = 0;
         return;
     default:
         dp->mlv = 1;
         dp->slv = 0;
-        enemySetMoveTarget(dp, vit[mode], end[mode]);
+        enSetHP(dp, vit[mode], end[mode]);
         dp->sslv = 0;
         break;
     }
     enSetSize(dp, 400.0f, 650.0f, 600.0f, 650.0f);
     dp->type = 3;
-    enPAPSetAnime(dp, 2);
-    enemySetTargetHuman(dp, 1);
+    enPAPAnimeSet(dp, 2);
+    enSetBattleTarget(dp, 1);
     if (enCheckSleepIn(dp)) {
         enSleepIn(dp);
     }

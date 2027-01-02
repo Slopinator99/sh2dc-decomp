@@ -7,7 +7,7 @@
 void FcRead();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 void CharaDataDeleteOne();
 void shCharacterPlayerModelToPlayable();
@@ -33,7 +33,7 @@ s32 func_01F25500(void) {
         FcRead(&D_3D3230, b);
         CharaDataLoadDemo(&D_01F26440, 0);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ST(0x16);
     case 0x16:
         if (DramaDemoMain(&D_01F26410) != 0) {
@@ -44,7 +44,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x103);
         CharaDataDeleteOne(0x420);
         CharaAdminPlayableDisplay(0xF);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         vcReturnPreAutoCamWork(1);
         src = &D_01F26480;

@@ -3,14 +3,14 @@
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
-/* One file: shadowLightSet is static, and func_00131E30 keeps values in argument registers across the calls to it. */
+/* One file: shadowLightSet is static, and sh2gfw_Store_ShadowLight keeps values in argument registers across the calls to it. */
 
 typedef struct { s32 p; s32 a; s16 s; u8 b, c; f32 f; } Ls;
 extern struct { s32 n; Ls l[32]; } D_004C1280; extern SubCharacter *D_0064FD94; extern u8 D_0123626C; s32 drawEnvGetLightSource(s32 *);
 typedef struct { union { s16 h; s32 w; } x0; s32 x4; f32 x8; s32 xC[4]; s32 x1C; } Src;
 #ifdef VERSION_2001
 /* 2001: every sound without a known kind goes to the last case */
-void func_00131E30(Src *s) {
+void sh2gfw_Store_ShadowLight(Src *s) {
     s32 v;
     s32 r;
     s32 n;
@@ -42,7 +42,7 @@ static void shadowLightSet(s32 a, Ls *p, s32 s, f32 f, s8 c) {
     p->f = f;
     p->c = c;
 }
-void func_00131E30(Src *s) {
+void sh2gfw_Store_ShadowLight(Src *s) {
     s32 v;
     s32 r;
     s32 n;

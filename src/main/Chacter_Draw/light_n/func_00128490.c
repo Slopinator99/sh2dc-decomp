@@ -2,7 +2,7 @@
 #include "types.h"
 #include "sh2_types.h"
 
-char * lightGetWork();
+char * LightPointer();
 void LightSetFakePoint(s32 n, f32 *, f32 *, f32 f_start, f32 f_end);
 void LightSetPos(int n, float* pos);
 void LightSetDir(int n, float* dir);
@@ -15,7 +15,7 @@ extern f32 D_002D25B0;
 void LightSetFakePoint(s32 n, f32 *pos, f32 *color, f32 f_start, f32 f_end) {
     Light *temp_v0;
 
-    temp_v0 = (Light *)((signed char *)(lightGetWork(n)));
+    temp_v0 = (Light *)((signed char *)(LightPointer(n)));
     memset(temp_v0, 0, 0xA0);
     temp_v0->kind = 1;
     temp_v0->fakekind = 1;

@@ -13,10 +13,10 @@ s32 enReduceTimer(void *);
 f32 enMoveAngle(f32 *, f32);
 f32 enInitPath(f32, f32 *);
 s32 enSetPath(void *, f32 *, f32 *);
-s32 enMKNUpdateSight(void *);
+s32 enMKNCanSeePlayer(void *);
 void enMKNAnimeSet(void *, s32);
 s32 enMKNAutoRecovery(void *);
-f32 enMKNGetMoveSpeed(void *);
+f32 enMKNGetWalkSpeed(void *);
 float enMKNGetRotSpeed(void);
 void enMKNSoundLife(void *);
 f32 shSinCosV_Scale(f32, f32, void *);
@@ -42,7 +42,7 @@ void enMKNCtrlWander(EnLOCAL_DATA *arg0) {
     case 0:
         vuCopy((s8 *)arg0 + 0xC0, (s8 *)arg0->scp + 0x20);
         enMKNAnimeSet(arg0, 1);
-        enMKNGetMoveSpeed(arg0);
+        enMKNGetWalkSpeed(arg0);
         enInitPath(arg0->scp->rot.y, (f32 *)((s8 *)arg0 + 0x24));
         shSinCosV_Scale(arg0->path.angle, 1500.0f, sp30);
         vuAdd((s8 *)arg0 + 0xD0, (s8 *)arg0->scp + 0x20, sp30);
@@ -77,7 +77,7 @@ void enMKNCtrlWander(EnLOCAL_DATA *arg0) {
     case 2:
         temp_f20 = enCalcSpeedRate((f32 *)((s8 *)arg0->scp + 0x20), temp_f12 = arg0->path.angle, (f32 *)((s8 *)arg0 + 0xC0));
         {
-            f32 r = 4096.0f * enMKNGetMoveSpeed(arg0);
+            f32 r = 4096.0f * enMKNGetWalkSpeed(arg0);
 
             arg0->anim_s = fpToInt(r * temp_f20);
         }
@@ -97,7 +97,7 @@ void enMKNCtrlWander(EnLOCAL_DATA *arg0) {
     case 3:
         if (arg0->anim_n == -1) {
             enMKNAnimeSet(arg0, 1);
-            enMKNGetMoveSpeed(arg0);
+            enMKNGetWalkSpeed(arg0);
             arg0->slv = 1;
         }
         break;
@@ -109,7 +109,7 @@ void enMKNCtrlWander(EnLOCAL_DATA *arg0) {
     enMoveAngle((f32 *)((s8 *)arg0 + 0x24), enMKNGetRotSpeed());
     arg0->scp->rot.y = arg0->path.angle;
     enMKNAutoRecovery(arg0);
-    temp_v0 = enMKNUpdateSight(arg0);
+    temp_v0 = enMKNCanSeePlayer(arg0);
     if ((temp_v0 == 3) && (arg0->anim_loop != 0)) {
         arg0->mlv = 8;
         arg0->slv = 0;

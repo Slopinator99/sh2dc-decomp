@@ -1,8 +1,8 @@
-/* playerRequestEventAnimeHold: a name of ours, the original name is not known */
+/* PlayerEventAnimeSetDirect: the original name, found by its place between known functions and by its code */
 extern unsigned D_003FFC1C;
-void playerRequestEventAnime();
+void PlayerEventAnimeSet();
 
-void playerRequestEventAnimeHold(void) {
-    playerRequestEventAnime();
+void PlayerEventAnimeSetDirect(void) {
+    PlayerEventAnimeSet();
     D_003FFC1C |= 0x80000000;
 }

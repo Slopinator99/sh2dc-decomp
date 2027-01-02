@@ -41,9 +41,9 @@ void SetFlameSmokeValid(int no, int valid);
 void NextFrame(EffObj *o, float *frame, short *row, float *speed);
 void CountFlameCycleTimer(FlameObj *f);
 float EFCTGetPassingTimePerFrame(void);
-int flameHistoryDistance(int no);
+int GetBehindAngelaFlameIndex(int no);
 void RenewFlameSize(EffObj *o, FlameObj *f);
-void func_00218A20(int no, float *out);
+void TinyFlameZSort2(int no, float *out);
 void EFCTThreeDWork(EffObj *o);
 void ClipFlameEffectObject(EffectQuad *q);
 void EFCTTinyThreeDWorkFlame(unsigned int num, EffObj *o);
@@ -81,11 +81,11 @@ void DrawFlame(void *task) {
     if (f->kind == 3 && D_011DD080 == 6) {
         time = f->time + EFCTGetPassingTimePerFrame();
         f->time = time;
-        behind_angela_flame_life_time_buf[flameHistoryDistance(f->no)] = time;
+        behind_angela_flame_life_time_buf[GetBehindAngelaFlameIndex(f->no)] = time;
     }
     RenewFlameSize(t->obj, f);
     if (f->kind == 3) {
-        func_00218A20(f->no, t->obj->pos);
+        TinyFlameZSort2(f->no, t->obj->pos);
     }
     if ((D_011DD080 == 4 && f->kind == 0) || f->kind == 3 || f->kind == 2) {
         EFCTThreeDWork(t->obj);

@@ -1,11 +1,11 @@
-/* enemyIsLit: a name of ours, the original name is not known */
+/* enCheckSeeLight: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "enemy_work.h"
 
 s32 shBattleSeeHumanLight();
 extern s32 D_0058B338;
 
-s32 enemyIsLit(EnLOCAL_DATA *arg0) {
+s32 enCheckSeeLight(EnLOCAL_DATA *arg0) {
     s32 var_s0;
 
     var_s0 = 1;

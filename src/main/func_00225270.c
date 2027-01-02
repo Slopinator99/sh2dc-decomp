@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* mcPushJob: a name of ours, the original name is not known */
+/* mcSetJob: the original name, found by its place between known functions and by its code */
 #include "version.h"
 #include "MC/mc_types.h"
 extern MC_WORK2 *D_011F3300;
@@ -8,7 +8,7 @@ static inline int McJobFull(void) {
     return (D_011F3300->job_end + 1) % 16 == D_011F3300->job_num;
 }
 
-void mcPushJob(signed char kind, signed char id, short arg) {
+void mcSetJob(signed char kind, signed char id, short arg) {
     if (McJobFull()) {
         return;
     }

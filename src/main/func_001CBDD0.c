@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
-/* titleMainMenuStep: a name of ours, the original name is not known */
+/* titleMainSelect: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "Event/title_types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern TitleMenuRow D_00366B24[]; extern s32 D_00366D34, D_0117FCF8, D_0117FCF0, D_0117FB48, D_0117FD08, D_0117FD10, D_0117FD18[], D_01101B88, D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern f32 D_0117FD0C, D_0117FD14; extern u8 D_01236254, D_01236255, D_0123626C;
-void titleChangeMainMenu(void); void titleDrawTitle(void); void titleDrawMainMenu(s32); s32 titleMenuInput(void); void shSdCall(s32, s32, s32, s32); void SeCall(s32, s32, f32); f32 shGetDT(void); f32 shCosF(f32);
-void titleMainMenuStep(void) {
+void titleChangeMainMenu(void); void titleDrawTitle(void); void titleDrawMainMenu(s32); s32 titleCheckPad(void); void shSdCall(s32, s32, s32, s32); void SeCall(s32, s32, f32); f32 shGetDT(void); f32 shCosF(f32);
+void titleMainSelect(void) {
     s32 a;
     s32 b;
     s32 c;
@@ -14,7 +14,7 @@ void titleMainMenuStep(void) {
     titleChangeMainMenu();
     titleDrawTitle();
     titleDrawMainMenu(0);
-    switch (titleMenuInput()) {
+    switch (titleCheckPad()) {
     case 0:
         break;
     case 1:
@@ -63,7 +63,7 @@ void titleMainMenuStep(void) {
                 D_0117FD18[7] = -1;
                 D_0117FD18[8] = -1;
                 D_0117FD18[9] = -1;
-                D_0117FD08 = V2001(D_0123626C + 1, titleLevelToSprite(D_01236254));
+                D_0117FD08 = V2001(D_0123626C + 1, titleGetCursorFromBattleLevel(D_01236254));
                 D_0117FD14 = 0.0f;
                 D_0117FD0C = 60.0f;
                 shSdCall(0x2712, 0, 0, 0);

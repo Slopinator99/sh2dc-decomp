@@ -6,7 +6,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern f32 D_002D3560[][4]; extern EnLOCAL_DATA D_00588F10[];
-void enIKESetAnime(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void enemyClearDownFlags(EnLOCAL_DATA *); s32 enIKECountActive(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); f32 *enemyGetTargetPos(EnLOCAL_DATA *); void enemySetDownFlags(EnLOCAL_DATA *);
+void enIKEAnimeSet(EnLOCAL_DATA *); void enSetTimer(EnLOCAL_DATA *, s32); void enemyClearDownFlags(EnLOCAL_DATA *); s32 enIKECountActive(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); f32 *enGetPlayerPos(EnLOCAL_DATA *); void enemySetDownFlags(EnLOCAL_DATA *);
 static inline f32 dxz(register f32 *a, register f32 *b) {
     register f32 r;
     asm {
@@ -53,7 +53,7 @@ void enIKECtrlWait(EnLOCAL_DATA *dp) {
 
     switch (dp->slv) {
     case 0:
-        enIKESetAnime(dp);
+        enIKEAnimeSet(dp);
         enSetTimer(dp, 0x2A30);
         dp->flag |= 8;
         enemyClearDownFlags(dp);
@@ -64,7 +64,7 @@ void enIKECtrlWait(EnLOCAL_DATA *dp) {
         if (n && enReduceTimer(dp) > 0) {
             break;
         }
-        ppos = enemyGetTargetPos(dp);
+        ppos = enGetPlayerPos(dp);
         dm = 0.0f;
         for (i = 0; i < 7U; i++) {
             tp = D_00588F10;

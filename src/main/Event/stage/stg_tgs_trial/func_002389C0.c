@@ -4,7 +4,7 @@
 #include "vector_types.h"
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_01137720, ev_s_step, D_01137710, D_01137708, D_003FF780, D_011444C0; extern u32 D_011377C8; extern s8 D_003D2730[], D_003D2738[], D_01137C38[]; extern ShortXy D_0037E650[][4]; extern ShortRect D_0037E530[][4];
-void playerSetEventFlag4000(s32, s32); s32 evMessageStep(s32); s32 EvSubFileLoadAndFadeOut(s32, s8 *, s8 *); void EvSubPictureStart(void); void EvSubPictureDisplayOnly(void); void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PicDraw_Data *); void EvSubPictureFilter(void); void evDrawCursorFade(void); s32 shPadGetTrigger(s32, s64); s32 ScreenEffectFadeCheck(void);
+void SCNowPlayableEventSwitch(s32, s32); s32 evMessageStep(s32); s32 EvSubFileLoadAndFadeOut(s32, s8 *, s8 *); void EvSubPictureStart(void); void EvSubPictureDisplayOnly(void); void PictureLoadImage(s32, s32, s32, s32); void shQzero(void *, s32); void PictureDraw(PicDraw_Data *); void EvSubPictureFilter(void); void evDrawCursorFade(void); s32 shPadGetTrigger(s32, s64); s32 ScreenEffectFadeCheck(void);
 static inline void set(s32 n) {
     D_01137720 = n;
     ev_s_step = 0;
@@ -16,7 +16,7 @@ s32 EvProgGuruguruNumber(void) {
 
     switch (D_01137720) {
     case 0:
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         if (D_011377C8 & 1) {
             set(2);
         } else {
@@ -90,7 +90,7 @@ s32 EvProgGuruguruNumber(void) {
         }
         break;
     case 13:
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         return 1;
     }
     return 0;

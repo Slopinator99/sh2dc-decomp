@@ -26,7 +26,7 @@ void DataLoadMessage();
 void fsSync();
 s32 charaDataGetJamesAnime();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void shCharacterPlayerModelToDrama();
 void subtitleInit();
 void vcSetEventCamParamRefView(s32 *, s32, s32 *, s32, f32, s32);
@@ -45,7 +45,7 @@ void EvSubMovieReady();
 s32 EvSubMovieStart();
 void EvSubMovieEnd();
 void evSetEndingFlags();
-void shSdBgmRequest();
+void SeBgmCall();
 
 /* The later 0.0f arguments go through asm mtc1 so CSE does not keep the first one in f20. */
 s32 func_01F25F90(void) {
@@ -65,7 +65,7 @@ s32 func_01F25F90(void) {
         fsSync(0, -1);
         D_01F28130 = charaDataGetJamesAnime(PL, D_01F28130);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         shCharacterPlayerModelToDrama();
         subtitleInit(&D_11C1E80);
         vcSetEventCamParamRefView(&D_01F27F70, 0, &D_01F27F80, 0, D_01F27F90, 1);
@@ -122,7 +122,7 @@ s32 func_01F25F90(void) {
         { f32 z; asm { mtc1 zero, z } ScreenEffectFadeStart(3, z); }
         D_01F28130 = charaDataGetJamesAnime(PL, D_01F28130);
         evSetEndingFlags(1);
-        shSdBgmRequest(0x2B);
+        SeBgmCall(0x2B);
         D_1101B88 = 0xB;
         D_1101B8C = 0;
         D_1101B90 = 0;

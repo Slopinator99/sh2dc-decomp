@@ -1,12 +1,12 @@
 /* CFLAGS: -O2,p */
-/* videoDecLoop: a name of ours, the original name is not known */
+/* decBs0: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
 typedef int u128 __attribute__((mode(TI)));
 typedef struct { s32 w, h, cnt, pC; s64 p10[2]; u64 fl; } Mp; typedef struct { s8 p[4]; s32 a; s8 p8[0x38]; } Tg; typedef struct { s32 data; Tg *tag; } Vo;
 extern Mp csct; extern Vo D_01223360; extern s32 D_01223340;
-s32 videoDecGetState(void *); void switchThread(void); void *voBufGetData(Vo *); s32 viBufAddDMA(void *); void pssLock(void); s32 sceMpegGetPictureRAW8(Mp *, s32, s32); void SignalSemaPss(void); void pssStub281A90(char *); void cscVu1SetTag(s32, s32, s32, s32, s32); void voBufIncCount(Vo *); s32 sceMpegIsEnd(Mp *); void sceMpegReset(Mp *);
-s32 videoDecLoop(void *vd) {
+s32 videoDecGetState(void *); void switchThread(void); void *voBufGetData(Vo *); s32 viBufAddDMA(void *); void pssLock(void); s32 sceMpegGetPictureRAW8(Mp *, s32, s32); void SignalSemaPss(void); void ErrMessage(char *); void cscVu1SetTag(s32, s32, s32, s32, s32); void voBufIncCount(Vo *); s32 sceMpegIsEnd(Mp *); void sceMpegReset(Mp *);
+s32 decBs0(void *vd) {
     s32 r;
     s32 i;
     s32 img;
@@ -40,7 +40,7 @@ s32 videoDecLoop(void *vd) {
             D_01223340 = (mp->fl & 0x180) ? 2 : 0;
         }
         if (r < 0) {
-            pssStub281A90("sceMpegGetPicture() decode error");
+            ErrMessage("sceMpegGetPicture() decode error");
         }
         if (mp->cnt == 0) {
             for (i = 0; i < 5; i++) {

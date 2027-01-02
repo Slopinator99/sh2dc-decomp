@@ -33,7 +33,7 @@ extern u8 D_0123626C;
 void HH_ClassWrapper_AmbientColor_Get(f32 *);
 void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(f32 *, f32 *, f32 *, f32 *);
 void efCartridgeDischargeDrawPolyF4(Poly *);
-s32 effectIsFlashlightOn(void);
+s32 HH_ClassWrapper_SpotLight_Enable_Check(void);
 void sceVu0CopyMatrix(void *, void *);
 s32 sh2gfw_Get_NightOrDay(void);
 void shMulMatrix(void *, void *, void *);
@@ -80,7 +80,7 @@ void efCartridgeDrawCart(Cartridge *o) {
     f32 length;
 
     HH_ClassWrapper_AmbientColor_Get(D_011C1CC0);
-    D_011C1CB0 = effectIsFlashlightOn();
+    D_011C1CB0 = HH_ClassWrapper_SpotLight_Enable_Check();
     if (sh2gfw_Get_NightOrDay() != 0 && D_011C1CB0 != 0) {
         HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(D_011C1CD0, D_011C1CE0, D_011C1CF0, D_011C1D00);
 #ifndef VERSION_2001

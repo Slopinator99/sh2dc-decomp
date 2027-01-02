@@ -13,13 +13,13 @@ extern volatile u32 D_11377C4;
 extern f32 D_1137700;
 extern f32 D_11376E8, D_11376F0;
 extern s32 D_3D2780, D_3D2790;
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 EvSubFileLoadAndFadeOut();
 void ScreenEffectFadeStart(s32, f32);
 void EvSubPictureStart();
 void EvSubPictureDisplayOnly();
-void evMoveCursor();
+void EvSubPictureCursor();
 void evDrawCursorFade();
 void func_01F25A60(void);
 s32 func_01F25D00(void);
@@ -37,8 +37,8 @@ s32 func_01F25500(void) {
     st = D_1137720;
     switch (st) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         D_11376E8 = 0.0f;
         D_11376F0 = 0.0f;
         D_1137700 = 0.0f;
@@ -52,7 +52,7 @@ s32 func_01F25500(void) {
     case 8:
         EvSubPictureStart();
         EvSubPictureDisplayOnly();
-        evMoveCursor(0);
+        EvSubPictureCursor(0);
         evDrawCursorFade();
         func_01F25A60();
         f1 = D_11377B0;
@@ -109,7 +109,7 @@ s32 func_01F25500(void) {
         } else {
             D_1137700 = 3.0f;
         }
-        playerRequestEventAnime(0x65);
+        PlayerEventAnimeSet(0x65);
         ST(0x10);
         break;
     case 0x10:
@@ -124,7 +124,7 @@ s32 func_01F25500(void) {
         if (ScreenEffectFadeCheck() == 0) {
             break;
         }
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         f4 = D_11377B0;
         if (((f4 >> 23) & 1) || ((f4 >> 22) & 1) || ((f4 >> 21) & 1)) {
             D_11377B0 &= ~0x80000;

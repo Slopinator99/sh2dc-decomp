@@ -9,7 +9,7 @@ typedef int u128 __attribute__((mode(TI)));
 extern u8 D_003FFCAC, D_003FFCB2, D_003FFCB3, D_003FFCB4, D_003FFCB5, D_003FFCB7, D_003FFCB8, D_003FF7E5, D_003FF7F0, D_003FF7F1, D_003FF7F9, D_003FFAB2, D_003FFC19, D_003FFC1B, D_003FFC54, D_01236254, D_01236268; extern s8 D_003FFCB6; extern volatile u8 D_003FFCBA; extern u16 D_003FFCC0;
 extern s32 D_003FF800, D_003FF804, D_003FF808, D_003FF80C, dt, D_003FFC94, D_003FFC98; extern f32 D_011C18B0, D_003FFC14, D_003FFC74, D_003FFC80, D_003FFC84; extern SubCharacter *D_003FF780;
 void player_flg_on(s32 *, s32); void player_flg_off(s32 *, s32); _AnimeInfo *shCharacterAnimeGetInfo_(SubCharacter *, s32); s32 shCharacterAnimeFrameGet_(SubCharacter *, s32); f32 shAngleRegulate(f32); f32 shAtan2(f32, f32);
-typedef struct { f32 v[5][4]; } P5 __attribute__((aligned(16))); extern P5 D_00373FC0; s32 l_anime_flg_on(s32); void playerSetGrabbedPos(f32 *, s32, f32); _AnimeInfo *shCharacterAnimeGetInfo(SubCharacter *); void playerShakeOffInput(void); void playerStateClear(void);
+typedef struct { f32 v[5][4]; } P5 __attribute__((aligned(16))); extern P5 D_00373FC0; s32 l_anime_flg_on(s32); void playerSetGrabbedPos(f32 *, s32, f32); _AnimeInfo *shCharacterAnimeGetInfo(SubCharacter *); void playerShakeOffInput(void); void PlayerStatusClear(void);
 void lower_damage(SubCharacter *p) {
     _AnimeInfo *a_info;
     f32 damage_angle;
@@ -145,7 +145,7 @@ void lower_damage(SubCharacter *p) {
             break;
         }
     } else if (dt & 1) {
-        playerStateClear();
+        PlayerStatusClear();
         if (D_003FFCB7) {
             D_003FFCB7 = 2;
         }

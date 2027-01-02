@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* modelSendFogParams: a name of ours, the original name is not known */
+/* InitEnv1: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -13,7 +13,7 @@ s32 sh2gfw_Get_NightOrDay(void);
 s32 *drawEnvGetCurrent(void);
 s32 filterIsActive(void);
 s32 sh2gfw_Check_JmsSpotOnOff(void);
-void modelSendFogParams(void *pk) {
+void InitEnv1(void *pk) {
     s16 r;
 
     sceVif1PkCnt(pk, 0);

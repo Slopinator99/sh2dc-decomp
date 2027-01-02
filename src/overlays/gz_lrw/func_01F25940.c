@@ -27,7 +27,7 @@ extern FloatArray4 D_01F296C0, D_01F296D0;
 extern f32 D_01F296E0, D_01F296E8;
 extern f32 D_01F29A30, D_01F29A38, D_01F29A40, D_01F29A48, D_01F29A50, D_01F29A58;
 SubCharacter *shCharacterGetSubCharacter(s32, s32);
-void playerSetEventFlag4000(SubCharacter *, s32);
+void SCNowPlayableEventSwitch(SubCharacter *, s32);
 void shCharacterStayObjectNthPartsGet1st(SubCharacter *, s32, f32 *, f32 *);
 void shCharacterStayObjectNthPartsSet(SubCharacter *, s32, f32 *, f32 *);
 f32 shAngleRegulate(f32);
@@ -41,7 +41,7 @@ s32 shPadGetTrigger(s32, long long);
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck(void);
 f32 shGetDT(void);
-void playerRequestEventAnime(s32);
+void PlayerEventAnimeSet(s32);
 #define SET_STATE(n) D_1137720 = (n); ev_s_step = 0
 
 s32 func_01F25940(void) {
@@ -62,8 +62,8 @@ s32 func_01F25940(void) {
     column = ((D_11377D4 >> 31) & 1 ? 1 : 0) + (D_11377D8 & 1 ? 2 : 0);
     switch (D_1137720) {
     case 0:
-        playerSetEventFlag4000(D_3FF780, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(D_3FF780, 1);
+        PlayerEventAnimeSet(0x65);
         D_01F29A50 = side->rot.y;
         D_01F29A48 = cube->rot.y;
         D_01F29A58 = row;
@@ -203,7 +203,7 @@ s32 func_01F25940(void) {
         }
         break;
     case 0xD:
-        playerSetEventFlag4000(D_3FF780, 0);
+        SCNowPlayableEventSwitch(D_3FF780, 0);
         vcReturnPreAutoCamWork(1);
         return 1;
     }

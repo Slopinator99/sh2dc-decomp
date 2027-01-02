@@ -3,15 +3,15 @@
 #include "enemy_work.h"
 void enReduceHP(EnLOCAL_DATA *e);             /* enReduceHP */
 int enARMGetDamageMotion(EnLOCAL_DATA *e);              /* enARMGetDamageMotion */
-void enARMSetAnimeForce(EnLOCAL_DATA *e, int m);
+void enARMAnimeReset(EnLOCAL_DATA *e, int m);
 int enCheckDamage(EnLOCAL_DATA *e);              /* enCheckDamage */
 int enCheckDeath(EnLOCAL_DATA *e);              /* enCheckDeath */
-void enARMSetAnime(EnLOCAL_DATA *e, int m);
+void enARMAnimeSet(EnLOCAL_DATA *e, int m);
 void fogEraseObj(long long id);       /* fogEraseObj */
 void enFlagSetNoDamage(EnLOCAL_DATA *e);             /* enFlagSetNoDamage */
 void enFlagResetMoved(EnLOCAL_DATA *e);             /* enFlagResetMoved */
 void enFlagSetDead(EnLOCAL_DATA *e);             /* enFlagSetDead */
-void enemyCountKill(EnLOCAL_DATA *e);
+void enKillCountUp(EnLOCAL_DATA *e);
 void enSetTimer(EnLOCAL_DATA *e, int t);      /* enSetTimer */
 void enemyClearDownFlags(EnLOCAL_DATA *e);
 void enARMCheckNearPlayer(EnLOCAL_DATA *e);
@@ -22,7 +22,7 @@ void enARMCtrlDamage(EnLOCAL_DATA *e) {
     case 0:
         enReduceHP(e);
         e->flag &= ~0x8000;
-        enARMSetAnimeForce(e, enARMGetDamageMotion(e));
+        enARMAnimeReset(e, enARMGetDamageMotion(e));
         e->slv++;
         break;
     case 1:
@@ -32,15 +32,15 @@ void enARMCtrlDamage(EnLOCAL_DATA *e) {
         if (e->anim_n == -1) {
             if (enCheckDeath(e) != 0) {
                 if (e->anim == 6 || e->anim == 8 || e->anim == 9) {
-                    enARMSetAnime(e, 12);
+                    enARMAnimeSet(e, 12);
                 } else {
-                    enARMSetAnime(e, 13);
+                    enARMAnimeSet(e, 13);
                 }
                 fogEraseObj((e - D_00588F10) + 10);
                 enFlagSetNoDamage(e);
                 enFlagResetMoved(e);
                 enFlagSetDead(e);
-                enemyCountKill(e);
+                enKillCountUp(e);
                 e->slv++;
             } else {
                 e->mlv = 0;

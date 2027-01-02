@@ -1,4 +1,4 @@
-/* evCanUseFlashlight: a name of ours, the original name is not known */
+/* LightSpotOnOffCheck: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 
@@ -7,7 +7,7 @@ extern u32 D_011377FC;
 extern u32 D_01137C60;
 extern u8 D_01137C86;
 
-s32 evCanUseFlashlight(void) {
+s32 LightSpotOnOffCheck(void) {
     if (!((D_01137C60 >> V2001(0x12, 0xF)) & 1)) {
         return 0;
     }

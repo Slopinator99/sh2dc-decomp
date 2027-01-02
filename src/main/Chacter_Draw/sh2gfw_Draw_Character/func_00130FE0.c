@@ -10,7 +10,7 @@ static inline s32 r1(s32 k) { if (k >= 0x104 && k <= 0x1FF) return 1; return 0; 
 static inline s32 r2(s32 k) { if (k >= 0x200 && k <= 0x2FF) return 1; return 0; }
 static inline s32 r3(s32 k) { if (k >= 0x400 && k <= 0x5FF) return 1; V2001(if ((u32)(k - 0x809) <= 1 || (u32)(k - 0x829) <= 1) return 1;, ) return 0; }
 static inline s32 r5(s32 k) { if (k >= 0x800 && k <= 0x808) return 1; if (k >= 0x820 && k <= 0x828) return 1; return 0; }
-V2001(, s32 shadowLightFindForChara(); void sh2shd_Draw_ShadowChar();)
+V2001(, s32 sh2gfw_Get_ShadowLight(); void sh2shd_Draw_ShadowChar();)
 void sh2gfw_Exec_Character_Draw_ShadowOnly(void) {
     s32 i;
     SubCharacter *s;
@@ -27,7 +27,7 @@ void sh2gfw_Exec_Character_Draw_ShadowOnly(void) {
                         if (D_0064FE30[i].u1C) {
 #ifdef VERSION_2001
                             f32 a[4], b[4], c[4];
-                            s32 n = shadowLightFindForChara(1, a, b, c, s);
+                            s32 n = sh2gfw_Get_ShadowLight(1, a, b, c, s);
                             if (n >= 0) {
                                 sh2shd_Draw_ShadowChar(s, D_0064FE30[i].u1C, (u16)s->kind, *(u16 *)(s8 *)&s->id, (s16)n, a, b, c);
                             }

@@ -7,7 +7,7 @@
 #include "Enemy/en_tyu_local.h"
 
 f32 clCheckHitEyesOnlyWall(void *, void *, void *);
-f32 * enemyGetTargetPos(void *);
+f32 * enGetPlayerPos(void *);
 f32 shAngleRegulate(f32);
 f32 shSinCosV_Scale(f32, f32, void *);
 
@@ -50,7 +50,7 @@ void enTYUCheckUnderWall(EnLOCAL_DATA *arg0) {
     arg0->u.tyu.near_count = temp_v1;
     if (temp_v1 > 5) {
         temp_s0 = (s8 *)&arg0->scp->pos.x;
-        vuSub(sp50, (s8 *)(enemyGetTargetPos(arg0)), temp_s0);
+        vuSub(sp50, (s8 *)(enGetPlayerPos(arg0)), temp_s0);
         sp50[3] = 0.0f;
         sp50[1] = 0.0f;
         vuNormalize(sp50, sp50);

@@ -3,10 +3,10 @@
 #include "enemy_work.h"
 
 s32 enCheckDamage(s8 *);
-void enSCUSetAnimeForce(s8 *, s32);
+void enSCUAnimeReset(s8 *, s32);
 void enInitPath(s8 *, f32);
-s32 enSCUCheckAmbushBox(s8 *);
-s32 enSCUUpdateSight(s8 *);
+s32 enSCUCheckAmbush(s8 *);
+s32 enSCUCanSeePlayer(s8 *);
 s32 enCommunicateTribe(s32, f32 *);
 f32 enSCUGetRotSpeed(void);
 void enMoveAngleToPlayer(s8 *, f32);
@@ -21,16 +21,16 @@ void enSCUCtrlPrecaution(s8 *dp) {
         return;
     }
     if (dp[3] == 0) {
-        enSCUSetAnimeForce(dp, 2);
+        enSCUAnimeReset(dp, 2);
         enInitPath(dp + 0x24, ((EnLOCAL_DATA *)dp)->scp->rot.y);
         dp[3]++;
     }
-    if (enSCUCheckAmbushBox(dp)) {
+    if (enSCUCheckAmbush(dp)) {
         dp[2] = 4;
         dp[3] = 0;
         return;
     }
-    r = enSCUUpdateSight(dp);
+    r = enSCUCanSeePlayer(dp);
     if (((EnLOCAL_DATA *)dp)->anim_n == -1) {
         switch (r) {
         case 1:
@@ -52,7 +52,7 @@ void enSCUCtrlPrecaution(s8 *dp) {
             }
             break;
         }
-        enSCUSetAnimeForce(dp, 2);
+        enSCUAnimeReset(dp, 2);
     }
     enMoveAngleToPlayer(dp, enSCUGetRotSpeed());
     enSCUAutoRecovery(dp);

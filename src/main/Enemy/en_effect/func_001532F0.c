@@ -3,8 +3,8 @@
 #include "sh2_types.h"
 
 #define NULL ((void *)0)
-s32 insectDrawSprite();
-s32 insectGetTexture();
+s32 enEfctDrawPoisonFog();
+s32 enEfctSetPoisonTex();
 s32 enEfctSetInsectTex();
 s32 enEfctDrawSpray();
 s32 enEfctSetSprayTex();
@@ -40,7 +40,7 @@ void enEfctDraw(void) {
         for (n = (s32)((_shTskTASK *)D_010F6C04)->exe.next, p = (_shTskTASK *)shTSKSearchTaskWithAtr(k, n, 5); p != NULL; n = (s32)p->exe.next, p = (_shTskTASK *)shTSKSearchTaskWithAtr(k, n, 5)) {
             switch (k) {
             case 30:
-                insectDrawSprite(p);
+                enEfctDrawPoisonFog(p);
                 break;
             case 31:
                 enEfctDrawSpray(p);
@@ -53,7 +53,7 @@ void enEfctDraw(void) {
     }
     i = 0;
     if (D_0058B4D0 != 0) {
-        insectGetTexture();
+        enEfctSetPoisonTex();
         i = 1;
     }
     if (D_0058B4D1 != 0) {

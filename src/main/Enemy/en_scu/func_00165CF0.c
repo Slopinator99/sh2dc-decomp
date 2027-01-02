@@ -12,11 +12,11 @@ f32 enMoveAngle(f32 *, f32);
 f32 enInitPath(f32, f32 *);
 s32 enSetPath(void *, f32 *, f32 *);
 s32 enCommunicateTribe(s32, f32 *);
-s32 enSCUUpdateSight(void *);
-s32 enSCUCheckAmbushBox(void *);
-f32 enSCUSetAnime(void *, s32);
+s32 enSCUCanSeePlayer(void *);
+s32 enSCUCheckAmbush(void *);
+f32 enSCUAnimeSet(void *, s32);
 void enSCUAutoRecovery(void *);
-f32 enSCUGetMoveSpeed(void *);
+f32 enSCUGetWalkSpeed(void *);
 float enSCUGetRotSpeed(void);
 void enSCUSoundLife(void *);
 f32 shSinCosV_Scale(f32, f32, void *);
@@ -38,7 +38,7 @@ void enSCUCtrlWander(Arg0 *arg0) {
         } while (0);
         return;
     }
-    if (enSCUCheckAmbushBox(arg0) != 0) {
+    if (enSCUCheckAmbush(arg0) != 0) {
         do {
             arg0->x2 = 4;
             arg0->x3 = 0;
@@ -52,13 +52,13 @@ void enSCUCtrlWander(Arg0 *arg0) {
         } while (0);
         return;
     }
-    temp_s0 = enSCUUpdateSight(arg0);
+    temp_s0 = enSCUCanSeePlayer(arg0);
     temp_v1 = arg0->x3;
     switch (temp_v1) {
     case 0:
         vuCopy((s8 *)arg0->xC0, (s8 *)arg0->x20 + 0x20);
-        enSCUSetAnime(arg0, 1);
-        enSCUGetMoveSpeed(arg0);
+        enSCUAnimeSet(arg0, 1);
+        enSCUGetWalkSpeed(arg0);
         enInitPath(arg0->x20->x34, (f32 *)&arg0->x24);
         shSinCosV_Scale(arg0->x20->x34, 1000.0f, sp30);
         vuAdd((s8 *)arg0 + 0xD0, (s8 *)arg0->x20 + 0x20, sp30);
@@ -84,7 +84,7 @@ void enSCUCtrlWander(Arg0 *arg0) {
                 vuAdd((s8 *)arg0 + 0xD0, (s8 *)arg0->x20 + 0x20, sp30);
             }
         } else if (shRandF() < 0.0001f) {
-            enSCUSetAnime(arg0, 2);
+            enSCUAnimeSet(arg0, 2);
             arg0->x3 = 3;
         }
         break;
@@ -99,8 +99,8 @@ void enSCUCtrlWander(Arg0 *arg0) {
         break;
     case 3:
         if (arg0->x14 == -1) {
-            enSCUSetAnime(arg0, 1);
-            enSCUGetMoveSpeed(arg0);
+            enSCUAnimeSet(arg0, 1);
+            enSCUGetWalkSpeed(arg0);
             arg0->x3 = 1;
         }
         break;

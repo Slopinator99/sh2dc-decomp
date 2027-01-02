@@ -2,8 +2,8 @@
 #include "types.h"
 #include "vector_types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -35,7 +35,7 @@ extern s32 D_01F27DF4;
 extern QuadWord D_01F27E20, D_01F27E30;
 extern s32 D_3D2B48, D_01F27D50, D_01F27DF0;
 extern QuadWord D_01F27CF0;
-void shSdBgmRequest();
+void SeBgmCall();
 s32 shSdBgmIsStopped();
 void shCharacterSetPosAfterDemo(f32, s32, QuadWord *);
 #define PLN (*(s32 *)0x3FF780)
@@ -44,7 +44,7 @@ s32 EvSubMovieStart();
 s32 movieGetLastExitStatus();
 void EvSubMovieEnd();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 void MemShareWaitRealloc();
 void func_01F272C0();
@@ -70,10 +70,10 @@ s32 func_01F257C0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         ScreenEffectFadeStart(7, 1.5f);
-        shSdBgmRequest(2);
+        SeBgmCall(2);
         ST(0x10);
     case 0x10:
         if (ScreenEffectFadeCheck() == 0) {
@@ -108,7 +108,7 @@ s32 func_01F257C0(void) {
         EvSubMovieEnd();
         D_01F27DF4 = D_01F28100;
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, f);
+        SCNowDemoEventSwitch(PL, f);
         ScreenEffectFadeStart(5, 0.0f);
         ST(0x16);
     case 0x16:
@@ -126,8 +126,8 @@ s32 func_01F257C0(void) {
     case 0xD:
         ScreenEffectFadeStart(5, 0.0f);
         shCharacter_Manage_Delete(0, 0x103, 0);
-        playerSetEventFlag2000(PL, 0);
-        playerSetEventFlag4000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
@@ -140,7 +140,7 @@ s32 func_01F257C0(void) {
         o = shCharacterGetSubCharacter(0x107, 0);
         shCharacterHumanAGLAnimeSetP(o, 0xF3E);
         shCharacterSetPosAfterDemo(3.1415927f, o, &D_01F27CF0);
-        shSdBgmRequest(3);
+        SeBgmCall(3);
         return 1;
     }
     if (f) {

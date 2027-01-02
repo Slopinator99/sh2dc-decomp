@@ -3,8 +3,8 @@
 #include "version.h"
 #include "vector_types.h"
 
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void ScreenEffectFadeStart(s32, f32);
 s32 EvSubFileLoadAndFadeOut();
@@ -34,10 +34,10 @@ extern s32 D_01F2A580, D_01F2A588;
 extern s32 D_01F2A4C0, D_01F2A4C4, D_01F2A4F0, D_01F2A4F4;
 extern s32 D_3D2D78;
 extern QuadWord D_01F2A520;
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void shCharacterPlayerModelToPlayable();
 void shCharacterSetPosAfterDemo(s32, QuadWord *, f32);
-void shSdBgmRequest();
+void SeBgmCall();
 void vcReturnPreAutoCamWork();
 void evForceFlashlightOn();
 void ItemGet();
@@ -47,7 +47,7 @@ f32 SubtitlesManager(void);
 void demoMainLoop();
 void CharaAdminPlayableDisplay();
 void CharaDataDeleteOne();
-void playerRequestEventAnimeHold();
+void PlayerEventAnimeSetDirect();
 s32 shSdStat();
 
 s32 func_01F28660(void) {
@@ -62,14 +62,14 @@ s32 func_01F28660(void) {
     switch (temp_v1) {
     case 0:
         D_11377FC |= 0x10000000;
-        playerSetEventFlag4000(PL, 1);
-        shSdBgmRequest(0x21);
+        SCNowPlayableEventSwitch(PL, 1);
+        SeBgmCall(0x21);
         SubtitlesExec(0, -1, V2001(0xEABD, 0xEAB5), 0.0f);
         ST(0x10);
     case 0x10:
         SubtitlesManager();
         if ((shSdStat() & 0xF0) == 0x10) {
-            playerRequestEventAnimeHold(0x4E23);
+            PlayerEventAnimeSetDirect(0x4E23);
             ST(0x1B);
         }
         break;
@@ -78,7 +78,7 @@ s32 func_01F28660(void) {
             break;
         }
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         D_01F2A4C4 = D_01F2A580;
         D_01F2A4F4 = D_01F2A588;
         evForceFlashlightOn();
@@ -158,13 +158,13 @@ s32 func_01F28660(void) {
         CharaDataDeleteOne(0x408);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag2000(PL, 0);
-        playerSetEventFlag4000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         s = &D_01F2A520;
         *(p = &q) = *s;
         shCharacterSetPosAfterDemo(PLN, p, 0.0f);
         shCharacterPlayerModelToPlayable();
-        shSdBgmRequest(0x23);
+        SeBgmCall(0x23);
         return 1;
     }
     return 0;

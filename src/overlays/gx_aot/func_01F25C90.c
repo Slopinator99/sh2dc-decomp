@@ -7,7 +7,7 @@ void FcRead();
 void fsSync();
 void CharaDataLoadDemo();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 DramaDemoMain();
 void ScreenEffectFadeStart(s32, f32);
 void CharaDataDeleteOne();
@@ -31,7 +31,7 @@ s32 func_01F25C90(void) {
         fsSync(0, -1);
         CharaDataLoadDemo(&D_01F26420, 0);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ST(0x18);
     case 0x18:
         r = DramaDemoMain(&D_01F263F0);
@@ -47,7 +47,7 @@ s32 func_01F25C90(void) {
         CharaDataDeleteOne(0x103);
         CharaAdminPlayableDisplay(0xF);
         vcReturnPreAutoCamWork(1);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         return 1;
     }

@@ -38,7 +38,7 @@ s16 DdsReadShort(void);
 void DramaDemoAnimationStart(void *);
 void DramaDemoFade(void);
 s32 DramaDemoNumber(void);
-void drawSetLightPos(s32, f32 *, f32 *, f32, f32);
+void sh2gfw_Set_DemoPointLight(s32, f32 *, f32 *, f32, f32);
 void func_002984B8(void *, void *, s32);
 void sh2gfw_Set_PallarelLight(f32 *, f32 *, s32);
 void sh2gfw_Set_SpotLight(f32 *, f32 *, f32 *, s32, f32, f32, f32);
@@ -121,7 +121,7 @@ void demoMainLoop(Demo *demo) {
             }
             inner = D_01144C70[i].x40;
             outer = D_01144C70[i].x44;
-            drawSetLightPos(n, pos, color, inner, outer);
+            sh2gfw_Set_DemoPointLight(n, pos, color, inner, outer);
         }
     }
     for (n = 0; n < D_01144530; i++, n++) {

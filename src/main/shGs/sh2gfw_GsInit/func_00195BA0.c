@@ -6,7 +6,7 @@ typedef union { u32 w[4]; u64 d[2]; u128 q; struct { u64 nloop : 15; u64 eop : 1
 typedef struct { GsRegPair d[8]; } D8; typedef struct { u64 p[2]; u64 fbp : 9; u64 rest : 55; u64 q[2]; } Dv;
 typedef struct { R tag, r[8], s[5]; u8 clr[0x60]; R tag2, r2[8], s2[5], o[8]; } Ev;
 typedef struct { u8 p0[0x10]; s32 x10[3]; s32 x1C[3]; u8 p28[0x98]; Dv dv[3]; u8 p138[8]; Ev ev[3]; } All;
-void dispSetDefEnv(Dv *, s16, s16, s16, s16, s16); void shGsSetDefTBuffDrawEnv(R *, s16, s16, s16, s16, s16); void sceGsSetDefClear(u8 *, s16, s16, s16, s16, s16, s32, s32, s32, s32, s32);
+void shGsSetDefTBuffDispEnv(Dv *, s16, s16, s16, s16, s16); void shGsSetDefTBuffDrawEnv(R *, s16, s16, s16, s16, s16); void sceGsSetDefClear(u8 *, s16, s16, s16, s16, s16, s32, s32, s32, s32, s32);
 static inline void zq(void *p) {
     *(u128 *)p = 0;
 }
@@ -14,7 +14,7 @@ void shGs_InitDefTBuff(All *a, s16 psm, s16 dpsm, s16 w, s16 h, s16 zt, s16 zp) 
     u32 i;
 
     for (i = 0; i < 3; i++) {
-        dispSetDefEnv(&a->dv[i], dpsm, w, h, 0, 0);
+        shGsSetDefTBuffDispEnv(&a->dv[i], dpsm, w, h, 0, 0);
     }
     for (i = 0; i < 3; i++) {
         shGsSetDefTBuffDrawEnv(a->ev[i].r, psm, w, h, zt, zp);

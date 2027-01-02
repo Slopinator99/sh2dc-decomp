@@ -6,7 +6,7 @@
 #pragma global_optimizer off
 
 typedef int u128 __attribute__((mode(TI)));
-extern s32 D_0058B2DC, D_011377B4; f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); void enSCUSetAnimeForce(EnLOCAL_DATA *, s32); s32 enGetDamageMotion(EnLOCAL_DATA *); s32 enGetLieDirection(s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enemyCountKill(EnLOCAL_DATA *); void enSCUSetAnime(EnLOCAL_DATA *, s32);
+extern s32 D_0058B2DC, D_011377B4; f32 enReduceHP(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); s32 enemyGetOneHitMode(void); f32 shRandF(void); s32 enGetDownMotion(EnLOCAL_DATA *); void enSCUAnimeReset(EnLOCAL_DATA *, s32); s32 enGetDamageMotion(EnLOCAL_DATA *); s32 enGetLieDirection(s32); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckDamage(EnLOCAL_DATA *); void enKillCountUp(EnLOCAL_DATA *); void enSCUAnimeSet(EnLOCAL_DATA *, s32);
 void enSCUCtrlDamage(EnLOCAL_DATA *dp) {
     f32 d;
     switch (dp->slv) {
@@ -33,9 +33,9 @@ void enSCUCtrlDamage(EnLOCAL_DATA *dp) {
             }
         }
         if (d <= 0.0f || (d < 100.0f && shRandF() > 0.8f + 0.002f * d)) {
-            enSCUSetAnimeForce(dp, enGetDownMotion(dp));
+            enSCUAnimeReset(dp, enGetDownMotion(dp));
         } else {
-            enSCUSetAnimeForce(dp, enGetDamageMotion(dp));
+            enSCUAnimeReset(dp, enGetDamageMotion(dp));
         }
         if (dp->anim >= 14 && dp->anim < 22) {
             dp->lie = enGetLieDirection(dp->anim);
@@ -71,9 +71,9 @@ void enSCUCtrlDamage(EnLOCAL_DATA *dp) {
                 dp->scp->battle.hp = 0.0f;
                 dp->scp->battle.hp_rate = 0.0f;
                 dp->endurance = 0.0f;
-                enemyCountKill(dp);
+                enKillCountUp(dp);
                 D_011377B4 |= 0x200;
-                enSCUSetAnime(dp, 0x20);
+                enSCUAnimeSet(dp, 0x20);
                 dp->mlv = 11;
                 dp->slv = 0;
             } else {

@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* evPictureMessageStep: a name of ours, the original name is not known */
+/* EvSubMapGet: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "sh2_types.h"
 
@@ -20,16 +20,16 @@ int FcRead();
 extern int D_003FF780;
 extern int ev_s_step;
 extern char D_011C1E80[];
-s32 playerSetEventFlag4000();
+s32 SCNowPlayableEventSwitch();
 s32 evDrawCursorFade();
 
-s32 evPictureMessageStep(fsFileIndex *file, s32 msg) {
+s32 EvSubMapGet(fsFileIndex *file, s32 msg) {
     switch (ev_s_step) {
     case 0:
         FcRead(file, gameGetReadBuffer());
         ScreenEffectFadeStart(1, 0.0f);
         EvSubPictureInit();
-        playerSetEventFlag4000(D_003FF780, 1);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
         ev_s_step = 4;
         break;
     case 4:
@@ -76,7 +76,7 @@ s32 evPictureMessageStep(fsFileIndex *file, s32 msg) {
         }
         break;
     case 11:
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         ScreenEffectFadeStart(4, 0.0f);
         return 1;
     }

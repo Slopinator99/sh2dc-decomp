@@ -21,7 +21,7 @@ void func_00291520();
 void func_00291A50();
 void func_00292320();
 void func_002923D0();
-void func_00292440();
+void Piece_DropMain();
 void func_002930C0();
 void func_00293150();
 void func_002931C0();
@@ -39,7 +39,7 @@ Mix_39CC3C D_0039CC3C = {
         HH_Class_Flame_01, HH_Class_Suffix_Flame_01, 0, HH_Class_Prefix_Flame_02, HH_Class_Flame_02,
         HH_Class_Suffix_Flame_02, 0, HH_Class_Prefix_Flame_03, HH_Class_Flame_03, HH_Class_Suffix_Flame_03, 0,
         0, func_00291520, 0, 0, HH_Class_Prefix_Smoke_00, HH_Class_Smoke_00, HH_Class_Suffix_Smoke_00, 0,
-        func_00292320, func_00292440, func_002923D0, 0, 0, func_00291A50, 0, 0, 0, func_00293520, 0, 0,
+        func_00292320, Piece_DropMain, func_002923D0, 0, 0, func_00291A50, 0, 0, 0, func_00293520, 0, 0,
         func_002930C0, func_002931C0, func_00293150, 0 }
 };
 #endif

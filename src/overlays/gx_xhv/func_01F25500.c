@@ -4,7 +4,7 @@
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 gameGetReadBuffer();
 void FcRead();
 void fsSync();
@@ -49,7 +49,7 @@ s32 func_01F25500(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         FcRead(&D_3D3EE0, gameGetReadBuffer());
         fsSync(0, -1);
         ST(0x11);
@@ -87,7 +87,7 @@ s32 func_01F25500(void) {
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
         shCharacterPlayerModelToDrama();
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ScreenEffectFadeStart(4, 0.0f);
         ST(0x16);
     case 0x16:
@@ -108,7 +108,7 @@ s32 func_01F25500(void) {
         CharaDataDeleteOne(0x126);
         CharaDataDeleteOne(0x440);
         CharaDataDeleteOne(0x460);
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         shCharacterPlayerModelToPlayable();
         src = &D_01F25D70;
         pq = &c;

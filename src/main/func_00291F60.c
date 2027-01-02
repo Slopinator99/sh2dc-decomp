@@ -47,7 +47,7 @@ void sceVu0CopyVector(Vec4XyzwA *, Vec4XyzwA *);
 void effectGetCameraDir(Vec4XyzwA *);
 void HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(Vec4XyzwA *, Vec4XyzwA *, Vec4XyzwA *, Vec4XyzwA *);
 s32 effectIsNight(void);
-s32 effectIsFlashlightOn(void);
+s32 HH_ClassWrapper_SpotLight_Enable_Check(void);
 f32 HH_ClassWrapper_SpotLight_ColorRatio_Calculator(Vec4XyzwA *, Vec4XyzwA *, Vec4XyzwA *, f32, f32);
 f32 HH_ClassWrapper_Float_Clamp(f32, f32, f32);
 void sceVu0ClampVector(Vec4XyzwA *, Vec4XyzwA *, f32, f32);
@@ -96,7 +96,7 @@ s32 Piece_Draw(A *a, B *b, Vec4XyzwA *v)
   HH_ClassWrapper_SpotLight_EnvironmentParameter_Get(&l0, &l1, &l2, &l3);
   if (effectIsNight())
   {
-    if (effectIsFlashlightOn())
+    if (HH_ClassWrapper_SpotLight_Enable_Check())
     {
       f = HH_ClassWrapper_SpotLight_ColorRatio_Calculator(&l0, &l1, &m.r[3], l3.x, l3.z);
       f = HH_ClassWrapper_Float_Clamp(f, 0.0f, 1.0f);

@@ -4,7 +4,7 @@
 
 typedef struct { void (*f[6])(s8 *); } Tbl;
 extern Tbl D_002D2D30;
-void enemySetTargetHuman(EnLOCAL_DATA *, s32);
+void enSetBattleTarget(EnLOCAL_DATA *, s32);
 f32 enGetPlayerDistance(EnLOCAL_DATA *);
 void enBOSAnimeExec(EnLOCAL_DATA *);
 void enBOSMoveExec(EnLOCAL_DATA *);
@@ -15,7 +15,7 @@ void fogResetStayPoint(void);
 void enBOSCtrlAutomatic(s8 *dp) {
     Tbl t = D_002D2D30;
 
-    enemySetTargetHuman((EnLOCAL_DATA *)dp, 1);
+    enSetBattleTarget((EnLOCAL_DATA *)dp, 1);
     ((EnLOCAL_DATA *)dp)->p_dist = enGetPlayerDistance((EnLOCAL_DATA *)dp);
     t.f[dp[2]](dp);
     enBOSAnimeExec((EnLOCAL_DATA *)dp);

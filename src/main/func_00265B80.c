@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* loadPoolInitC: a name of ours, the original name is not known */
+/* _loadBgMem_InitCache: the original name, found by its place between known functions and by its code */
 #include "sh2_types.h"
 typedef struct {
     int size;           /* 0x00 */
@@ -12,7 +12,7 @@ typedef struct {
 void UtilMemSet(void *p, int c, int n);
 int _loadBgMem_AddUnitC(_loadBgMem_UnitC *n, _loadBgMem_UnitC *prev);
 
-int loadPoolInitC(Pool *p, int size, int n, _loadBgMem_UnitC *nodes, char *buf) {
+int _loadBgMem_InitCache(Pool *p, int size, int n, _loadBgMem_UnitC *nodes, char *buf) {
     int i;
     _loadBgMem_UnitC *nd;
     _loadBgMem_UnitC *first;

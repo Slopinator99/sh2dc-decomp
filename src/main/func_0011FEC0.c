@@ -1,9 +1,9 @@
-/* playerSetEventFlag2000: a name of ours, the original name is not known */
+/* SCNowDemoEventSwitch: the original name, found by its place between known functions and by its code */
 #include "sub_character.h"
 void playerStopActions();
 void PlayerEventMoveCancel();
 
-void playerSetEventFlag2000(SubCharacter *a0, int a1) {
+void SCNowDemoEventSwitch(SubCharacter *a0, int a1) {
     if (a1 != 0) {
         playerStopActions();
         a0->status |= 0x2000;

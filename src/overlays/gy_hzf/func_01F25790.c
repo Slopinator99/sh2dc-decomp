@@ -10,7 +10,7 @@ extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
 int SeCallPos(int sd_no, float volume, float *pos, int status);
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 evMessageStep();
 extern volatile u32 D_11377C4;
 extern s32 D_01F29C00;
@@ -23,7 +23,7 @@ extern s32 D_01F29670;
 extern s32 D_01F296A0;
 extern QuadWord D_01F296D0;
 extern QuadWord D_01F29530;
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 s32 charaDataGetJamesAnime(s32, s32);
 void CharaAdminPlayableDisplay();
 void shCharacterPlayerModelToDrama(void);
@@ -47,7 +47,7 @@ s32 func_01F25790(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         D_01F29674 = D_01F29C00;
         D_01F296A4 = D_01F29C08;
         D_01F29C10 = charaDataGetJamesAnime(PL, D_01F29C18);
@@ -61,7 +61,7 @@ s32 func_01F25790(void) {
         break;
     case 0xD:
         fontClear();
-        playerSetEventFlag2000(PL, 0);
+        SCNowDemoEventSwitch(PL, 0);
         src = &D_01F296D0;
         pq = &q;
         *pq = *src;

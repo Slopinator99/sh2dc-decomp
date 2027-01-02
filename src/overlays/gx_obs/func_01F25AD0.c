@@ -8,8 +8,8 @@ extern volatile s32 ev_s_step;
 extern volatile s32 D_3FF780;
 #define PL D_3FF780
 #define ST(n) D_1137720 = (n); ev_s_step = 0
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void PlayerEventMove();
 s32 PlayerEventMoveIsEnd();
@@ -22,8 +22,8 @@ s32 func_01F25AD0(void) {
     temp_v1 = D_1137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         ST(0xA);
     case 0xA:
         if (evMessageStep(2) != 0) {
@@ -44,7 +44,7 @@ s32 func_01F25AD0(void) {
         }
         break;
     case 0xD:
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

@@ -5,14 +5,14 @@
 s32 sd_stat();
 s32 shSdWaitExcl();
 s32 shSdSignalExcl();
-s32 sdIsEnabled();
+s32 shSdCallCheck();
 extern s32 D_012361D0;
 
 s32 shSdStat(void) {
     s32 temp_v0;
     s32 var_s0;
 
-    if (sdIsEnabled(0) == 0) {
+    if (shSdCallCheck(0) == 0) {
         return 0;
     }
     shSdWaitExcl();

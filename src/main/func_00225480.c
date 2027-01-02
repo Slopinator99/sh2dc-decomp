@@ -1,11 +1,11 @@
 /* CFLAGS: -O2,p */
-/* mcCancelCheckJobs: a name of ours, the original name is not known */
+/* mcSetGetInfo: the original name, found by its place between known functions and by its code */
 #include "version.h"
 #include "MC/mc_types.h"
 extern MC_WORK2 *D_011F3300;
-void mcPushJob(int a, signed char id, int b);
+void mcSetJob(int a, signed char id, int b);
 
-void mcCancelCheckJobs(signed char id) {
+void mcSetGetInfo(signed char id) {
     int i;
 
     D_011F3300->info_count = 0;
@@ -18,5 +18,5 @@ void mcCancelCheckJobs(signed char id) {
             }
         }
     }
-    mcPushJob(2, id, 0);
+    mcSetJob(2, id, 0);
 }

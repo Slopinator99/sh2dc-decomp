@@ -1,4 +1,4 @@
-/* lensFlareCalcScreen: a name of ours, the original name is not known */
+/* shLensFlareMakeScreenInfo: the original name, found by its place between known functions and by its code */
 #include "types.h"
 
 typedef float sceVu0FMATRIX[4][4] __attribute__((aligned(16)));
@@ -10,7 +10,7 @@ s32 fptosi(f32);
 extern f32 D_010F6C10;
 void sceVu0ApplyMatrix(void *, sceVu0FMATRIX, void *);
 
-void lensFlareCalcScreen(s8 *arg0, s8 *arg1) {
+void shLensFlareMakeScreenInfo(s8 *arg0, s8 *arg1) {
     sceVu0FVECTOR v0;
     sceVu0FVECTOR v1;
     sceVu0FMATRIX m;

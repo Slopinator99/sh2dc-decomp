@@ -5,7 +5,7 @@
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void playerSetEventFlag4000();
+void SCNowPlayableEventSwitch();
 s32 EvSubItemUse0(s32, s32, s32, s32, QuadWord *, s32);
 void ScreenEffectFadeStart(s32, f32);
 s32 ScreenEffectFadeCheck();
@@ -22,7 +22,7 @@ s32 func_01F25500(void) {
     switch (temp_v1) {
     case 0:
         *(volatile u32 *)0x011377F4 |= 0x40;
-        playerSetEventFlag4000(PL, 1);
+        SCNowPlayableEventSwitch(PL, 1);
         ST(0xA);
     case 0xA:
         src = &D_01F27500;
@@ -41,7 +41,7 @@ s32 func_01F25500(void) {
     case 0xD:
         ScreenEffectFadeStart(4, 0.0f);
         SeCall(0x4980, 0, 1.0f);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

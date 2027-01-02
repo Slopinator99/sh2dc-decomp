@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* insectDrawSprite: a name of ours, the original name is not known */
+/* enEfctDrawPoisonFog: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "saigo_as_e01.h"
 #include "version.h"
@@ -52,7 +52,7 @@ static inline void addPacket(u64 data_) {
     *p = data;
 }
 
-void insectDrawSprite(Spray *o) {
+void enEfctDrawPoisonFog(Spray *o) {
     VuVec c;
     VuVec p;
     f32 rx;

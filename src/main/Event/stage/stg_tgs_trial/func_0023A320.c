@@ -1,7 +1,7 @@
 /* CFLAGS: -O2,p */
 /* EvProgInShowerDrain (src/Event/stage/stg_tgs_trial.c, beta debug symbols) */
-int playerSetEventFlag4000();
-int playerRequestEventAnime();
+int SCNowPlayableEventSwitch();
+int PlayerEventAnimeSet();
 int PlayerEventAnimeSuccessFrame();
 int shCharacterAnimePause();
 int EvSubFileLoadAndFadeOut();
@@ -46,8 +46,8 @@ int EvProgInShowerDrain(void) {
 
     switch (D_01137720) {
     case 0:
-        playerSetEventFlag4000(D_003FF780, 1);
-        playerRequestEventAnime(0x4E21);
+        SCNowPlayableEventSwitch(D_003FF780, 1);
+        PlayerEventAnimeSet(0x4E21);
         D_01137720 = 0x10;
         ev_s_step = 0;
         break;
@@ -106,7 +106,7 @@ int EvProgInShowerDrain(void) {
         }
         break;
     case 13:
-        playerSetEventFlag4000(D_003FF780, 0);
+        SCNowPlayableEventSwitch(D_003FF780, 0);
         return 1;
     }
     return 0;

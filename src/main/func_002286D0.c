@@ -1,11 +1,11 @@
-/* mcRequestLoad: a name of ours, the original name is not known */
+/* mcSearchDir: the original name, found by its place between known functions and by its code */
 #include "version.h"
 #include "MC/mc_types.h"
 extern MC_WORK2 *D_011F3300;
-void mcPushJob();
+void mcSetJob();
 
-void mcRequestLoad(int a0) {
+void mcSearchDir(int a0) {
     D_011F3300->dirnum = 0;
     D_011F3300->port = a0;
-    mcPushJob(4, a0, 0);
+    mcSetJob(4, a0, 0);
 }

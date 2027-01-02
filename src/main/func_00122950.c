@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* battleSetGunEffect: a name of ours, the original name is not known */
+/* shBattleAttackByHumanGunshotTypeA: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -8,7 +8,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern AttackData D_003C1360[]; extern s32 D_003FF8B4; extern u8 D_003FFCAC, D_003FFCBC, D_003FFC19; u16 shCharacterAnimeFrameGet_(SubCharacter *, s32); void shGetJamesWeaponEndPos(f32 *, f32 *); void clBattleAddQue(_CL_BATTLE_QUE *); void battleSetGunFireEffect(SubCharacter *, f32 *, f32 *); void battleCalcShellEjectPos(); void SeCallPos(s32, f32, f32 *, s32); s32 PlayerNowItemName(u8); void ItemWeaponShoot(s32, s32);
-void battleSetGunEffect(SubCharacter *o, u16 kind) {
+void shBattleAttackByHumanGunshotTypeA(SubCharacter *o, u16 kind) {
     f32 p[4];
     f32 d[4];
     _CL_BATTLE_QUE hi;

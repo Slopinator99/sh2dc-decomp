@@ -12,7 +12,7 @@ extern f32 D_0058B300[4];
 void enCheckForbiddenArea(f32 *, f32 *, f32);
 void enSetHitColumn(EnLOCAL_DATA *);
 void enSetRotFloor(EnLOCAL_DATA *);
-f32 enemySightLineDistance(EnLOCAL_DATA *, f32 *, f32 *);
+f32 enCheckPath2(EnLOCAL_DATA *, f32 *, f32 *);
 f32 shAngleRegulate(f32);
 f32 shGetDT(void);
 void shRotVectorY(f32 *, f32 *, f32);
@@ -168,12 +168,12 @@ void enMoveExec(EnLOCAL_DATA *o) {
                 vuSub(from, &o->scp->pos.x, d);
                 to[1] -= 50.0f;
                 from[1] -= 50.0f;
-                k = enemySightLineDistance(o, to, from);
+                k = enCheckPath2(o, to, from);
                 if (k > 0.0f && k <= len + 3.0f * radius) {
                     vuCopy(from, &o->scp->pos.x);
                     from[1] -= 50.0f;
                     vuCopy(hit, D_0058B300);
-                    if (enemySightLineDistance(o, from, to) < 0.0f) {
+                    if (enCheckPath2(o, from, to) < 0.0f) {
                         k = 0.5f * (radius / (len + radius));
                         vuScale(d, d, k);
                         vuSub(d, hit, d);
@@ -193,7 +193,7 @@ void enMoveExec(EnLOCAL_DATA *o) {
 #endif
                 vuAdd(to, &o->scp->pos.x, d);
                 vuSub(from, &o->scp->pos.x, d);
-                k = enemySightLineDistance(o, to, from);
+                k = enCheckPath2(o, to, from);
 #ifdef VERSION_PAL
                 if (k > 0.0f && k <= len + 3.0f * radius) {
 #else

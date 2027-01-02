@@ -9,9 +9,9 @@ s32 enBOSCheckPlayerLastBullet(void *);
 s32 enBOSCanAttackPlayer(void *);
 s32 enBOSCheckDamage(void *);
 s32 enBOSCheckFloor(void *);
-void enBOSCheckGrab(void *);
-void enBOSSetAnime(void *, s32);
-f32 * enemyGetTargetPos(void *);
+void enBOSCheckNearPlayer(void *);
+void enBOSAnimeSet(void *, s32);
+f32 * enGetPlayerPos(void *);
 float enGetPlayerAngle(void *);
 f32 enCalcDirection(f32 *, f32 *);
 int enemyIsOnScreen(void *);
@@ -31,15 +31,15 @@ void enBOSCtrlApproach(Arg0 *arg0) {
         case 0:
             temp_v1 = arg0->x9;
             if ((temp_v1 != 8) && (temp_v1 != 1)) {
-                enBOSSetAnime(arg0, 1);
+                enBOSAnimeSet(arg0, 1);
             }
             arg0->x3 += 1;
             break;
         }
         shSinCosV_Scale(sp30, enGetPlayerAngle(arg0), 550.0f);
-        vuAdd(sp20, (s8 *)(enemyGetTargetPos(arg0)), sp30);
+        vuAdd(sp20, (s8 *)(enGetPlayerPos(arg0)), sp30);
         if (!(enCheckPlayerHitEyes(arg0, sp20) < 0.0f)) {
-            vuSub(sp20, (s8 *)(enemyGetTargetPos(arg0)), sp30);
+            vuSub(sp20, (s8 *)(enGetPlayerPos(arg0)), sp30);
         }
         arg0->xE4 = 0.05f * shAngleRegulate(enCalcDirection(sp20, (f32 *)(arg0->x20 + 0x20)) - arg0->x24);
         temp_v0 = enBOSCanAttackPlayer(arg0);
@@ -71,6 +71,6 @@ void enBOSCtrlApproach(Arg0 *arg0) {
             }
             break;
         }
-        enBOSCheckGrab(arg0);
+        enBOSCheckNearPlayer(arg0);
     }
 }

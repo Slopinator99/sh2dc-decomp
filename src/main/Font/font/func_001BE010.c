@@ -10,7 +10,7 @@ extern int D_01169064;
 extern int D_01169048;
 extern int oddeven;
 int fontSetStreamMax();
-int fontSetColorTable();
+int fontSetColor();
 
 void fontClear(void) {
     int c1;
@@ -18,7 +18,7 @@ void fontClear(void) {
     int c2;
     D_011699EE = 0;
     D_011699EC = 0;
-    c1 = fontSetColorTable(0);
+    c1 = fontSetColor(0);
     D_01169054 = 0;
     D_01169080 = 0;
     D_011699F4 = 1;

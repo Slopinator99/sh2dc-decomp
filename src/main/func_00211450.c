@@ -11,7 +11,7 @@ s32 enCheckSpray(void *);
 s32 enCheckNoDamageHuman(void *);
 void enAttackStart(void *);
 void enAttackCheck(void *, u8);
-f32 * enemyGetTargetPos(void *);
+f32 * enGetPlayerPos(void *);
 f32 enGetPlayerDirection(void *);
 void enFlagSetCritical(void *);
 void enFlagResetCritical(void *);
@@ -23,10 +23,10 @@ f32 enInitPath(f32, f32 *);
 f32 shAngleRegulate(f32);
 f32 shSinCosV_Scale(void *, f32, f32);
 int shGetDF(void);
-int enONICheckDamageResult(void *);
+int enONISetDamage(void *);
 s32 enONIIsPlayerInArea(void *);
-s32 enONISetAnime(void *, s32);
-s32 enONISetAnimeForce(void *, s32);
+s32 enONIAnimeSet(void *, s32);
+s32 enONIAnimeReset(void *, s32);
 void enONIGetWalkSpeed(void *);
 void enONIGetAttackSpeed(void *);
 float enONIGetRotSpeed(void);
@@ -52,7 +52,7 @@ void enONICtrlNear211450(Arg0 *arg0) {
     s8 temp_a0;
 
     if (enCheckDamage(arg0) != 0) {
-        if (enONICheckDamageResult(arg0) == 0) {
+        if (enONISetDamage(arg0) == 0) {
             if (enCheckSpray(arg0) != 0) {
                 arg0->x2 = 9;
                 arg0->x3 = 0;
@@ -82,7 +82,7 @@ block_4:
         }
 block_13:
         if ((arg0->x9C < 1250.0f) && (enGetMode() >= 2) && (enCheckNoDamageHuman(arg0) == 0)) {
-            enONISetAnimeForce(arg0, 3);
+            enONIAnimeReset(arg0, 3);
             enInitPath(arg0->x20->x34, (f32 *)&arg0->x24);
             enFlagSetCritical(arg0);
             enAttackStart(arg0);
@@ -98,13 +98,13 @@ block_13:
         switch (temp_a0) {
         case 0:
             enInitPath(arg0->x20->x34, (f32 *)&arg0->x24);
-            enONISetAnime(arg0, 1);
+            enONIAnimeSet(arg0, 1);
             enONIGetWalkSpeed(arg0);
             arg0->xC4 = 0;
             arg0->x3 += 1;
             
         case 1:
-            temp_v0 = (void *)(enemyGetTargetPos(arg0));
+            temp_v0 = (void *)(enGetPlayerPos(arg0));
             vuZero(sp50);
             var_s0 = 0;
             if (temp_v0->x8 < 22000.0f) {
@@ -146,7 +146,7 @@ block_13:
         case 2:
             enMoveAngleToPlayer(arg0, enONIGetRotSpeed());
             if (arg0->x9C < 500.0f) {
-                enONISetAnime(arg0, 2);
+                enONIAnimeSet(arg0, 2);
                 arg0->x3 = 3;
                 return;
             }
@@ -154,7 +154,7 @@ block_13:
         case 3:
             enMoveAngleToPlayer(arg0, enONIGetRotSpeed());
             if (!(arg0->x9C <= 500.0f) && (arg0->xA > 1)) {
-                enONISetAnime(arg0, 1);
+                enONIAnimeSet(arg0, 1);
                 arg0->x3 = 2;
             }
             break;

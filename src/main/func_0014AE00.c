@@ -1,11 +1,11 @@
-/* enemyAddNoEntryColumn: a name of ours, the original name is not known */
+/* enSetForbiddenArea: the original name, found by its place between known functions and by its code */
 extern int D_0058B2D4;
 extern float D_0058B210[];
 extern float D_0058B214[];
 extern float D_0058B218[];
 extern float D_0058B21C[];
 
-void enemyAddNoEntryColumn(float a, float b, float c, float d) {
+void enSetForbiddenArea(float a, float b, float c, float d) {
     int n = D_0058B2D4;
 
     D_0058B210[n * 4] = a;

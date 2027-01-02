@@ -6,7 +6,7 @@
 typedef int u128 __attribute__((mode(TI)));
 extern volatile s32 D_01101B8C, D_01101B90, D_01101B94, D_01101B98, D_01101B9C; extern s32 db_watch_point, D_01101B84, D_01101B88, D_01101BA8;
 extern u32 D_011377B0[]; extern s32 D_0116A56C; extern u8 MemShare_gp_data_buf, D_0123626C; extern u16 D_012361EA; extern f32 D_01236250, D_012361F4; extern MC_WORK2 *D_011F3300;
-void clear_screen(void); void fontClear(void); void GameSavePreviousTotalRank(void); void rankSetLevel(void); void ScreenEffectInit(void); void sh2gfw_Reset_FilterCommand(void); void DataLoadMessage(s32); s32 fsSync(s32, s32); void shSdBgmRequest(s32); void shSdRoomBankCall(s32); void ScreenEffectFadeStart(s32, f32); void resultScreenDraw(void); s32 ScreenEffectFadeCheck(void); void shSdCall(s32, s32, s32, s32); void fontSetColorTable(s32); void result_font_print(s32, s32, s32, s32); f32 shGetDT(void); s32 shPadGetPress(s32, u32); void SeCall(s32, s32, f32); void SetSavePointName(s32); s32 spkDmaKick(void); void d1cSend(s32);
+void clear_screen(void); void fontClear(void); void GameSavePreviousTotalRank(void); void rankSetLevel(void); void ScreenEffectInit(void); void sh2gfw_Reset_FilterCommand(void); void DataLoadMessage(s32); s32 fsSync(s32, s32); void SeBgmCall(s32); void SeSoundEffectLoad(s32); void ScreenEffectFadeStart(s32, f32); void resultScreenDraw(void); s32 ScreenEffectFadeCheck(void); void shSdCall(s32, s32, s32, s32); void fontSetColor(s32); void result_font_print(s32, s32, s32, s32); f32 shGetDT(void); s32 shPadGetPress(s32, u32); void SeCall(s32, s32, f32); void SetSavePointName(s32); s32 spkDmaKick(void); void d1cSend(s32);
 void resultScreenMain(void) {
     MC_WORK2 *w;
     f32 dt;
@@ -41,10 +41,10 @@ void resultScreenMain(void) {
         break;
     case 1:
         if (fsSync(1, -1) >= 0) {
-            shSdBgmRequest(0x2B);
+            SeBgmCall(0x2B);
 #ifndef VERSION_2001
             if (MemShare_gp_data_buf != 0xFF) {
-                shSdRoomBankCall(0x138F);
+                SeSoundEffectLoad(0x138F);
             }
 #endif
             ScreenEffectFadeStart(3, 0.0f);
@@ -100,7 +100,7 @@ void resultScreenMain(void) {
         }
         break;
     case 4:
-        fontSetColorTable(4);
+        fontSetColor(4);
         result_font_print(0x1A, 0x100, 0xF0, 1);
         
         if ((D_011F3300->menu_count -= shGetDT()) <= 0.0f || shPadGetPress(0, 0xFF0EF00)) {

@@ -15,7 +15,7 @@ void enNSECtrlPrecaution();
 void enNSECtrlSleep();
 void enNSECtrlWander();
 void enWaitRegenerate();
-void func_00148230();
+void enDyingExec();
 
 typedef struct { unsigned short h; short pad; } E;
 E D_002D3890[28] = {
@@ -35,7 +35,7 @@ typedef struct { void * f[7]; } TB;
 TB D_002D3970 = { { (void *)enDummyCtrl, (void *)enNSECtrlAutomatic, (void *)enNSECtrlSleep, (void *)enNSECtrlGoPlayable, (void *)enNSECtrlEvent, (void *)enNSECtrlHand, (void *)enWaitRegenerate } };
 
 typedef struct { void * f[8]; } TB_002D3990;
-TB_002D3990 D_002D3990 = { { (void *)enNSECtrlWander, (void *)enNSECtrlPrecaution, (void *)enNSECtrlChase, (void *)enNSECtrlAttack, (void *)enNSECtrlDamage, (void *)enNSECtrlConfuse, (void *)enNSECtrlDown, (void *)func_00148230 } };
+TB_002D3990 D_002D3990 = { { (void *)enNSECtrlWander, (void *)enNSECtrlPrecaution, (void *)enNSECtrlChase, (void *)enNSECtrlAttack, (void *)enNSECtrlDamage, (void *)enNSECtrlConfuse, (void *)enNSECtrlDown, (void *)enDyingExec } };
 
 typedef struct { s16 v[5]; } S16x5;
 S16x5 D_002D39B0 = { { 0, 10, 30, 60, 100 } };

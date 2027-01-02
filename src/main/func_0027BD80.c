@@ -1,4 +1,4 @@
-/* playerSoundMain: a name of ours, the original name is not known */
+/* PlayerCheckSound: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "sub_character.h"
@@ -9,7 +9,7 @@ s32 playerAttackSeLight();
 s32 playerAttackSeHeavy();
 extern SubCharacter *D_003FF780;
 
-void playerSoundMain(void) {
+void PlayerCheckSound(void) {
 #ifndef VERSION_2001
     if (D_003FF780->kind == 0x10E) {
         playerAttackSeLight();

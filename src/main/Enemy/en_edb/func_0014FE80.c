@@ -8,13 +8,13 @@
 typedef int u128 __attribute__((mode(TI)));
 
 
-s32 enCheckDamage(EnLOCAL_DATA *); s32 enEDBCheckDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(EnLOCAL_DATA *); s32 enCheckPlayerCondition(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagSetCritical(EnLOCAL_DATA *); void enFlagResetCritical(EnLOCAL_DATA *); s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
-void enEDBSetAnime(EnLOCAL_DATA *, s32); void enEDBSetAnimeForce(EnLOCAL_DATA *, s32); s32 enEDBGetNearMeat(EnLOCAL_DATA *); s32 enEDBCheckArriveCorner(EnLOCAL_DATA *); s32 enEDBCheckMark(EnLOCAL_DATA *, s32); void enEDBSetMark(EnLOCAL_DATA *, s32); s32 enEDBCheckAttackStart(EnLOCAL_DATA *, f32); void enEDBGetSpeed(EnLOCAL_DATA *); void enEDBGetHoldSpeed(EnLOCAL_DATA *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(EnLOCAL_DATA *); void enEDBAddAfford(EnLOCAL_DATA *); f32 enCheckPath(EnLOCAL_DATA *, f32 *, f32 *); void enEDBAutoRecovery(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(EnLOCAL_DATA *);
+s32 enCheckDamage(EnLOCAL_DATA *); s32 enEDBSetDamage(EnLOCAL_DATA *); s32 enGetMode(void); void enSetTimer(EnLOCAL_DATA *, s32); s32 enReduceTimer(EnLOCAL_DATA *); void enAttackStart(EnLOCAL_DATA *); void enInitPath(f32 *, f32); f32 *enGetPlayerPos(EnLOCAL_DATA *); f32 enGetPlayerDirection(EnLOCAL_DATA *); s32 enGetPlayerWeapon(); f32 enGetPlayerAngle(EnLOCAL_DATA *); s32 enCheckPlayerCondition(EnLOCAL_DATA *); f32 shAngleRegulate(f32); f32 enCalcDirection(f32 *, f32 *); f32 enCalcAngleDifference(f32, f32); void enMoveAngle(f32 *, f32); void shSinCosV_Scale(f32 *, f32, f32); void enMoveAngleToPlayer(EnLOCAL_DATA *, f32); void enAttackCheck(EnLOCAL_DATA *, u8); void enSetNewSize(EnLOCAL_DATA *, f32, f32, f32, f32); void enFlagSetCritical(EnLOCAL_DATA *); void enFlagResetCritical(EnLOCAL_DATA *); s32 enSetPath(EnLOCAL_DATA *, f32 *, f32 *);
+void enEDBAnimeSet(EnLOCAL_DATA *, s32); void enEDBAnimeReset(EnLOCAL_DATA *, s32); s32 enEDBGetNearMeat(EnLOCAL_DATA *); s32 enEDBCheckArriveCorner(EnLOCAL_DATA *); s32 enEDBCheckMark(EnLOCAL_DATA *, s32); void enEDBSetMark(EnLOCAL_DATA *, s32); s32 enEDBCanSeePlayer(EnLOCAL_DATA *, f32); void enEDBGetSpeed(EnLOCAL_DATA *); void enEDBGetHoldSpeed(EnLOCAL_DATA *); f32 enEDBGetAimingSpeed(); f32 enEDBGetRunSpeed(EnLOCAL_DATA *); void enEDBAddAfford(EnLOCAL_DATA *); f32 enCheckPath(EnLOCAL_DATA *, f32 *, f32 *); void enEDBAutoRecovery(EnLOCAL_DATA *); s32 enEDBGetDefAfford(void); s32 enEDBGetPunchLimit(void); s32 enEDBIsOnScreen(EnLOCAL_DATA *);
 #define SPOS ((f32 *)&dp->scp->pos)
 #define ST(a, s) dp->mlv = a; dp->slv = s;
 #define SPD(v) { f32 a = v; f32 b = 850.0f; f32 c = 750.0f; f32 d = c; enSetNewSize(dp, a, b, c, d); }
 #define TURN shAngleRegulate(enGetPlayerDirection(dp) - dp->scp->rot.y)
-void enFlagSetRotFloor(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); void enFlagSetLieDown(EnLOCAL_DATA *); s32 enCheckDeath(EnLOCAL_DATA *); void enSetBlur(); void enFlagResetMoved(EnLOCAL_DATA *); s32 enCheckAimedByHuman(EnLOCAL_DATA *); s32 enCheckInstantDeath(EnLOCAL_DATA *); void enemyCountKill(EnLOCAL_DATA *); void enAnimePause(EnLOCAL_DATA *); void enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckFinishedByHuman(EnLOCAL_DATA *); void enFlagResetRotFloor(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagSetNoDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *); void enAddHP(EnLOCAL_DATA *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
+void enFlagSetRotFloor(EnLOCAL_DATA *); void enResetDamage(EnLOCAL_DATA *); s32 enCheckSpray(EnLOCAL_DATA *); void enFlagSetLieDown(EnLOCAL_DATA *); s32 enCheckDeath(EnLOCAL_DATA *); void enSetBlur(); void enFlagResetMoved(EnLOCAL_DATA *); s32 enCheckAimedByHuman(EnLOCAL_DATA *); s32 enCheckInstantDeath(EnLOCAL_DATA *); void enKillCountUp(EnLOCAL_DATA *); void enAnimePause(EnLOCAL_DATA *); void enReduceHP(EnLOCAL_DATA *); void enSetHitBack(EnLOCAL_DATA *); s32 enCheckFinishedByHuman(EnLOCAL_DATA *); void enFlagResetRotFloor(EnLOCAL_DATA *); void enFlagResetLieDown(EnLOCAL_DATA *); void enFlagSetNoDamage(EnLOCAL_DATA *); void enFlagResetNoDamage(EnLOCAL_DATA *); void enAddHP(EnLOCAL_DATA *, f32); f32 shRandF(void); s32 enCalcTimer(s32);
 #define XF(o) (*(f32 *)((s32)dp->scp + o))
 static inline void vadd(register f32 *a, register f32 *b, register f32 *d) {
     asm {
@@ -37,7 +37,7 @@ void enEDBCtrlPunch(EnLOCAL_DATA *dp) {
     s32 t;
 
     if (enCheckDamage(dp)) {
-        if (enEDBCheckDamage(dp)) {
+        if (enEDBSetDamage(dp)) {
 #if (defined(VERSION_2001)) || defined(VERSION_SAIGO)
             { f32 a = 200.0f; f32 b = 850.0f; f32 c = 750.0f; enSetNewSize(dp, a, b, c, 750.0f); }
 #else
@@ -58,8 +58,8 @@ void enEDBCtrlPunch(EnLOCAL_DATA *dp) {
             ST(5, 0)
             return;
         }
-        if (enEDBCheckAttackStart(dp, dp->scp->rot.y) == 3) {
-            enEDBSetAnime(dp, 8);
+        if (enEDBCanSeePlayer(dp, dp->scp->rot.y) == 3) {
+            enEDBAnimeSet(dp, 8);
             enAttackStart(dp);
             dp->slv = 3;
             break;
@@ -67,27 +67,27 @@ void enEDBCtrlPunch(EnLOCAL_DATA *dp) {
         enInitPath(&dp->path.angle, dp->scp->rot.y);
         enSetTimer(dp, 300);
         if (enGetPlayerWeapon() != 8) {
-            enEDBSetAnime(dp, 3);
+            enEDBAnimeSet(dp, 3);
             dp->slv++;
             break;
         }
-        enEDBSetAnime(dp, 2);
+        enEDBAnimeSet(dp, 2);
         dp->slv = 2;
         break;
     case 1:
     case 2:
-        if (enEDBCheckAttackStart(dp, dp->scp->rot.y) == 3) {
+        if (enEDBCanSeePlayer(dp, dp->scp->rot.y) == 3) {
             if (enGetPlayerWeapon() == 8 && shRandF() > 0.2f * enGetMode()) {
                 ST(1, 0)
                 break;
             }
-            enEDBSetAnime(dp, 8);
+            enEDBAnimeSet(dp, 8);
             SPD(250.0f)
             enAttackStart(dp);
             enFlagSetCritical(dp);
             dp->slv = 3;
         } else {
-            enSetPath(dp, enemyGetTargetPos(dp), SPOS);
+            enSetPath(dp, enGetPlayerPos(dp), SPOS);
             enMoveAngle(&dp->path.angle, 0.05235987901687622f);
             if (dp->slv == 1) {
                 MOVE(enEDBGetRunSpeed)
@@ -119,7 +119,7 @@ void enEDBCtrlPunch(EnLOCAL_DATA *dp) {
         enEDBAddAfford(dp);
         enFlagResetCritical(dp);
         if (dp->u.edb.bullet == 0) {
-            enEDBSetAnime(dp, 9);
+            enEDBAnimeSet(dp, 9);
             enFlagSetCritical(dp);
             dp->slv = 4;
             break;
@@ -149,7 +149,7 @@ void enEDBCtrlPunch(EnLOCAL_DATA *dp) {
             break;
         }
         dp->slv = 5;
-        if (enEDBCheckAttackStart(dp, dp->scp->rot.y) >= 2) {
+        if (enEDBCanSeePlayer(dp, dp->scp->rot.y) >= 2) {
             ST(5, 0)
         }
         break;
@@ -162,16 +162,16 @@ void enEDBCtrlPunch(EnLOCAL_DATA *dp) {
         d2 = enCheckPath(dp, vec, SPOS);
         if (d1 < 0.0f && d2 < 0.0f) {
             if (TURN < 0.0f) {
-                enEDBSetAnime(dp, 4);
+                enEDBAnimeSet(dp, 4);
             } else {
-                enEDBSetAnime(dp, 5);
+                enEDBAnimeSet(dp, 5);
             }
         } else if (d1 < 0.0f) {
-            enEDBSetAnime(dp, 4);
+            enEDBAnimeSet(dp, 4);
         } else if (d2 < 0.0f || d2 > d1) {
-            enEDBSetAnime(dp, 5);
+            enEDBAnimeSet(dp, 5);
         } else {
-            enEDBSetAnime(dp, 4);
+            enEDBAnimeSet(dp, 4);
         }
         enFlagSetCritical(dp);
         dp->slv++;
@@ -183,7 +183,7 @@ void enEDBCtrlPunch(EnLOCAL_DATA *dp) {
         }
         enFlagResetCritical(dp);
         enInitPath(&dp->path.angle, dp->scp->rot.y);
-        enEDBSetAnime(dp, 3);
+        enEDBAnimeSet(dp, 3);
         enSetTimer(dp, 300);
         dp->slv++;
         break;

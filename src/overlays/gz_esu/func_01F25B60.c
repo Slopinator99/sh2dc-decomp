@@ -25,7 +25,7 @@ void CharaDataLoadDemo();
 void DataLoadMessage();
 void fsSync();
 void CharaAdminPlayableDisplay();
-void playerSetEventFlag2000();
+void SCNowDemoEventSwitch();
 void ScreenEffectFadeStart(s32, f32);
 s32 DramaDemoMain();
 s32 shPadGetTrigger(s32, u64);
@@ -47,7 +47,7 @@ void subtitleDraw(f64);
 s32 ScreenEffectFadeCheck();
 void CharaDataDeleteOne();
 void evSetEndingFlags();
-void shSdBgmRequest();
+void SeBgmCall();
 
 #define FTOI(i, fv) { f32 _f = fv; asm { cvt.w.s _f, _f; mfc1 i, _f } }
 
@@ -64,7 +64,7 @@ s32 func_01F25B60(void) {
         DataLoadMessage(8);
         fsSync(0, -1);
         CharaAdminPlayableDisplay(0);
-        playerSetEventFlag2000(PL, 1);
+        SCNowDemoEventSwitch(PL, 1);
         ScreenEffectFadeStart(3, 0.0f);
         ScreenEffectFadeStart(4, 3.5f);
         ST(0x16);
@@ -203,7 +203,7 @@ cvt.w.s f, f; mfc1 t, f }
         CharaDataDeleteOne(0x433);
         CharaAdminPlayableDisplay(0xF);
         evSetEndingFlags(4);
-        shSdBgmRequest(0x2B);
+        SeBgmCall(0x2B);
         D_1101B88 = 0xB;
         D_1101B8C = 0;
         D_1101B90 = 0;

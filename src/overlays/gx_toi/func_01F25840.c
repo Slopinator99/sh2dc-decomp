@@ -4,8 +4,8 @@
 
 #define PL (*(volatile s32 *)0x3FF780)
 #define ST(n) *(volatile s32 *)0x01137720 = (n); *(volatile s32 *)0x01137718 = 0
-void playerSetEventFlag4000();
-void playerRequestEventAnime();
+void SCNowPlayableEventSwitch();
+void PlayerEventAnimeSet();
 s32 evMessageStep();
 void mapEventStart();
 s32 mapEventStep();
@@ -16,8 +16,8 @@ s32 func_01F25840(void) {
     temp_v1 = *(volatile s32 *)0x01137720;
     switch (temp_v1) {
     case 0:
-        playerSetEventFlag4000(PL, 1);
-        playerRequestEventAnime(0x65);
+        SCNowPlayableEventSwitch(PL, 1);
+        PlayerEventAnimeSet(0x65);
         ST(0xA);
     case 0xA:
         if (evMessageStep(5) == 0) {
@@ -37,7 +37,7 @@ s32 func_01F25840(void) {
         break;
     case 0xD:
         V2001(*(volatile u32 *)0x01137868 |= 0x8000000, *(volatile u32 *)0x0113785C |= 0x40);
-        playerSetEventFlag4000(PL, 0);
+        SCNowPlayableEventSwitch(PL, 0);
         return 1;
     }
     return 0;

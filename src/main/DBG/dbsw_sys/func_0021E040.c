@@ -16,7 +16,7 @@ void dbScrPrintThreAll();
 void printR_date();
 void printR_fileserv();
 void printR_loadinit();
-void dbSwitchStub21E290();
+void printR_test();
 void printR_padport();
 void printR_lang();
 void printR_pad00();
@@ -93,7 +93,7 @@ void dbSwitchSysPrint(void) {
             break;
         case 19:
             if (dbSwitchAlwaysZero(i)) {
-                dbSwitchStub21E290();
+                printR_test();
             }
             break;
         case 9:

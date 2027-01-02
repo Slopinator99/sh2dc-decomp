@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* enPAPCheckPlayer: a name of ours, the original name is not known */
+/* enPAPCanSeePlayer: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 #include "enemy_work.h"
@@ -8,7 +8,7 @@
 
 typedef int u128 __attribute__((mode(TI)));
 extern s32 D_0058B2DC;
-f32 *enemyGetTargetPos(EnLOCAL_DATA *); f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, FloatVec4 *); f32 enCalcDirection(f32 *, FloatVec4 *); f32 enCalcAngleDifference(f32, f32); s32 enCheckNoDamageHuman(EnLOCAL_DATA *); f32 enGetPlayerSize(void);
+f32 *enGetPlayerPos(EnLOCAL_DATA *); f32 enemyCheckSightLine(EnLOCAL_DATA *, f32 *, FloatVec4 *); f32 enCalcDirection(f32 *, FloatVec4 *); f32 enCalcAngleDifference(f32, f32); s32 enCheckNoDamageHuman(EnLOCAL_DATA *); f32 enGetPlayerSize(void);
 static inline f32 dxz(register f32 *a, register FloatVec4 *b) {
     register f32 r;
     asm {
@@ -26,12 +26,12 @@ static inline f32 dxz(register f32 *a, register FloatVec4 *b) {
     }
     return r;
 }
-s32 enPAPCheckPlayer(EnLOCAL_DATA *dp) {
+s32 enPAPCanSeePlayer(EnLOCAL_DATA *dp) {
     f32 *tp;
     f32 d;
     f32 ang;
     f32 k;
-    tp = enemyGetTargetPos(dp);
+    tp = enGetPlayerPos(dp);
     d = enemyCheckSightLine(dp, tp, (FloatVec4 *)&dp->scp->pos.x);
     dp->p_dist = dxz(tp, (FloatVec4 *)&dp->scp->pos.x);
     if (d >= 0.0f) {

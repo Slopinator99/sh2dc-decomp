@@ -6,7 +6,7 @@
 #include "enemy_work.h"
 
 #define NULL ((void *)0)
-s32 enemyIsPlayerOutOfBullets();
+s32 enCheckPlayerBulletEmpty();
 s32 shGetDF();
 extern s32 D_011377EC;
 f32 shGetDT(void);
@@ -21,7 +21,7 @@ s32 enBOSCheckPlayerLastBullet(EnLOCAL_DATA *arg0) {
     s32 temp_v0;
     BulletState *temp_v1;
 
-    if (enemyIsPlayerOutOfBullets() == 0) {
+    if (enCheckPlayerBulletEmpty() == 0) {
         return 0;
     }
 #if defined(VERSION_2001) && !defined(VERSION_PAL)

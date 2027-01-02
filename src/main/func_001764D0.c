@@ -1,10 +1,10 @@
 /* CFLAGS: -O1,p */
-/* packetLinkTag: a name of ours, the original name is not known */
+/* spkSetEnvPacket: the original name, found by its place between known functions and by its code */
 #include "types.h"
 #include "version.h"
 /* */
 typedef struct { u16 x0, x2; u32 x4; u32 x8; u16 xC; u8 xE, xF; } T16; extern T16 *D_0064D808;
-void packetLinkTag(u32 a, u16 i) { 
+void spkSetEnvPacket(u32 a, u16 i) { 
 #ifndef VERSION_2001
 T16 *p = &D_0064D808[i]; u16 n = ((u16 *)((a & 0x0FFFFFFF) | 0x20000000))[1];
 #else
