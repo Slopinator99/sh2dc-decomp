@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p --tu-callee */
-/* Near-match, not used in any build: 8 words: registers only (v1 for t0, a1 for a0). src/main has the original as an asm block. */
+/* Near-match, not used in any build: 5 words: registers only (v0 for t0, a1 for v0). src/main has the original as an asm block. */
 #include "saigo_as_e01.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -119,14 +119,15 @@ void func_001551B0(Obj *o) {
     VuVec lightDir;
     VuVec color;
     VuVec param;
+    u64 *w;
+    u64 *z;
+    register u64 A;
     f32 *pos;
     s32 i;
     s32 r;
     s32 g;
     s32 b;
     f32 maxW;
-    u64 A;
-    u64 B;
 
     pos = o->x20;
     vuUnitMatrix(m);
@@ -166,9 +167,13 @@ void func_001551B0(Obj *o) {
     spkOpenDGiftag(0xD400000000008000, 0x000512512D12D120, vuFtoi4(maxW), 8);
     addPacket(0x54);
     for (i = 0; i < 4; i++) {
-        addPacket(vuPack2((i & 1 ? 1.0f : 0.0f) * q[i], (i & 2 ? 1.0f : 0.0f) * q[i]));
-        A = func_00155680(r, g, b, 0x80, q[i]);
-        addPacket(A);
+        A = vuPack2((i & 1 ? 1.0f : 0.0f) * q[i], (i & 2 ? 1.0f : 0.0f) * q[i]);
+        w = D_0064D810;
+        z = w + 1;
+        D_0064D810 = z;
+        *w = A;
+        A = r;
+        addPacket(func_00155680(A, g, b, 0x80, q[i]));
         addPacket(func_00153F50(pts[i]));
     }
     spkCloseGiftag();

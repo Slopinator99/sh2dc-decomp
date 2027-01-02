@@ -1,5 +1,5 @@
 /* CFLAGS: -O2,p */
-/* Near-match, not used in any build: 5 words: f21 where the original uses f20. src/main has the original as an asm block. */
+/* Near-match, not used in any build: one instruction short (the original copies the radius to f2 before squaring it), every register is right. src/main has the original as an asm block. */
 #include "version.h"
 #include "sh_vu_inline.h"
 typedef signed char s8; typedef int s32; typedef float f32;
@@ -41,25 +41,26 @@ static inline float vuDistXZ2(void *a_, void *b_) {
 void vcMakeFarWatchTgtPos(Arg0 *arg0, Arg1 *arg1, s32 arg2) {
     VuVec sp40;
     VuVec sp50;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_5;
-    f32 temp_f0_6;
-    f32 temp_f1;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f22;
-    f32 var_f0;
-    f32 var_f20;
-    f32 var_f21;
+    f32 radius;
+    f32 height;
+    f32 angleRet;
     f32 var_f2;
+    f32 pitch2;
+    f32 radiusSq;
+    register f32 angleFar;
+    f32 dist2;
+    f32 heightSq;
     f32 var_f3;
+    f32 pitch;
+    f32 temp_f0;
+    f32 angle;
+    f32 var_f0;
+    f32 dist;
     s32 temp_v1;
     S2 *var_v1;
 
     if ((*(s32 *)((s8 *)stage + 0x24) == 1) && !(*(f32 *)((s8 *)D_003FF780 + 0x20) < -20000.0f)) {
-        var_f20 = 1.75f * D_003C3610[arg2 & 0xFF];
+        radius = 1.75f * D_003C3610[arg2 & 0xFF];
     } else {
         temp_v1 = *(s32 *)((s8 *)stage + 0x24);
         if ((temp_v1 == 9) || (temp_v1 == 0xC) || (temp_v1 == 0xD)
@@ -67,11 +68,11 @@ void vcMakeFarWatchTgtPos(Arg0 *arg0, Arg1 *arg1, s32 arg2) {
             || (temp_v1 == 0x10)
 #endif
         ) {
-            var_f20 = vcRetCirRadiusReduction(arg1);
+            radius = vcRetCirRadiusReduction(arg1);
         } else if (*(s32 *)((s8 *)D_003FF780 + 4) & 0x20000) {
-            var_f20 = 10200.0f;
+            radius = 10200.0f;
         } else {
-            var_f20 = D_003C3610[arg2 & 0xFF];
+            radius = D_003C3610[arg2 & 0xFF];
         }
     }
     if ((arg1->xAB80 != NULL) || (arg1->xAB8C != NULL)) {
@@ -90,54 +91,53 @@ void vcMakeFarWatchTgtPos(Arg0 *arg0, Arg1 *arg1, s32 arg2) {
             var_f0 = -350.0f;
         }
         var_f3 += var_f0;
-        if (!(var_f20 <= var_f3)) {
-            var_f20 = var_f3;
+        if (!(radius <= var_f3)) {
+            radius = var_f3;
         }
-        if (var_f20 < 200.0f) {
-            var_f20 = 200.0f;
+        if (radius < 200.0f) {
+            radius = 200.0f;
         }
-        var_f21 = var_v1->xA4;
+        height = var_v1->xA4;
         temp_f0 = -250.0f + arg1->x1A4 + (var_f2 / 2.0f);
-        if (!(var_f21 <= temp_f0)) {
-            var_f21 = temp_f0;
+        if (!(height <= temp_f0)) {
+            height = temp_f0;
         }
     } else {
-        var_f21 = -450.0f + arg1->x1A4;
+        height = -450.0f + arg1->x1A4;
     }
-    arg0->x0 = arg1->x1A0 + (var_f20 * shSinF(arg1->x1DC));
-    arg0->x4 = var_f21;
-    arg0->x8 = arg1->x1A8 + (var_f20 * shCosF(arg1->x1DC));
+    arg0->x0 = arg1->x1A0 + (radius * shSinF(arg1->x1DC));
+    arg0->x4 = height;
+    arg0->x8 = arg1->x1A8 + (radius * shCosF(arg1->x1DC));
     arg0->xC = 0x3F800000;
-    temp_f0_2 = shAngleRegulate(arg1->x1DC + D_0120D9B4);
+    angleFar = shAngleRegulate(arg1->x1DC + D_0120D9B4);
     vuDistXZ2(&arg1->x1A0, (s8 *)arg1 + 0x70);
-    arg0->x0 = arg1->x1A0 + (var_f20 * shSinF(temp_f0_2));
-    arg0->x8 = arg1->x1A8 + (var_f20 * shCosF(temp_f0_2));
+    arg0->x0 = arg1->x1A0 + (radius * shSinF(angleFar));
+    arg0->x8 = arg1->x1A8 + (radius * shCosF(angleFar));
     vuSub(sp50, (s8 *)arg1 + 0x70, arg0);
-    temp_f0_2 = shAtanV(sp50);
-    temp_f0_3 = temp_f0_2;
-    temp_f0_5 = var_f20;
-    temp_f0_5 *= var_f20;
-    temp_f1 = var_f21 - D_0120D9B8;
-    temp_f1 *= temp_f1;
-    temp_f22 = temp_f0_5 + temp_f1;
-    temp_f22 = fpSqrt(temp_f22);
-    arg0->x0 = arg1->x1A0 + (var_f20 * shSinF(3.1415927f + temp_f0_2));
-    arg0->x8 = arg1->x1A8 + (var_f20 * shCosF(3.1415927f + temp_f0_3));
-    arg0->x4 = var_f21;
+    angleRet = shAtanV(sp50);
+    angle = angleRet;
+    radiusSq = radius;
+    radiusSq *= radius;
+    heightSq = height - D_0120D9B8;
+    heightSq *= heightSq;
+    dist = radiusSq + heightSq;
+    dist = fpSqrt(dist);
+    arg0->x0 = arg1->x1A0 + (radius * shSinF(angleRet + 3.1415927f));
+    arg0->x8 = arg1->x1A8 + (radius * shCosF(angle + 3.1415927f));
+    arg0->x4 = height;
     arg0->xC = 0x3F800000;
     sp50[0] = arg1->x74 - arg0->x4;
     sp50[2] = vuDistXZ((s8 *)arg1 + 0x70, arg0);
-    temp_f20 = shAtanV(sp50);
-    sp50[1] = -temp_f22 * shSinF(D_0120D9B0);
+    pitch = shAtanV(sp50);
+    sp50[1] = -dist * shSinF(D_0120D9B0);
     arg0->x4 += sp50[1];
     sp50[0] = arg1->x74 - arg0->x4;
     sp50[2] = vuDistXZ((s8 *)arg1 + 0x70, arg0);
-    temp_f0_5 = shAtanV(sp50);
-    temp_f0_5 -= temp_f20;
-    arg0->x4 = var_f21;
-    temp_f20_2 = vuDist((s8 *)arg1 + 0x70, arg0);
-    temp_f0_6 = -temp_f20_2 * shSinF(temp_f0_5);
-    sp40[1] = temp_f0_6;
-    arg0->x4 = var_f21 + temp_f0_6;
+    pitch2 = shAtanV(sp50);
+    pitch2 -= pitch;
+    arg0->x4 = height;
+    dist2 = vuDist((s8 *)arg1 + 0x70, arg0);
+    sp40[1] = -dist2 * shSinF(pitch2);
+    arg0->x4 = height + sp40[1];
     arg0->xC = 0x3F800000;
 }

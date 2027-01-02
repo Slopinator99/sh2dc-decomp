@@ -11,19 +11,19 @@ as a patched game file.
 | Goal | State |
 |---|---|
 | Code matches the original, all seven versions | done |
-| Code written in C | 5,759 of 6,166 functions (93.4%); 97.8% of the code bytes (USA v2.01) |
+| Code written in C | 5,760 of 6,166 functions (93.4%); 97.8% of the code bytes (USA v2.01) |
 | Assembly in the original too, reason recorded | 403 functions (343 main, 60 overlay padding) |
-| Still open | 4 functions, near-matches |
+| Still open | 3 functions, near-matches |
 | Data | every byte from source (35%) or extracted from the user's files (65%), all seven versions |
 | Functions with a name (main) | all: 4,141 original or library names, 1,229 of ours, the rest `func_<address>` in the code where the compiler needs it |
 | Files that still use raw offsets (`M2C_FIELD`) | 0 |
 
 The README and `progress-report.md` have the exact, current numbers.
 
-## Stage 1: finish the C code (done, except four near-matches)
+## Stage 1: finish the C code (done, except three near-matches)
 
 Every function that is still an `asm` block now has a recorded reason in `config/original_asm.txt`, and the trackers show
-C, original assembly and open functions separately. Main executable, 347 `asm` functions:
+C, original assembly and open functions separately. Main executable, 346 `asm` functions:
 
 | Group | Count |
 |---|---:|
@@ -40,8 +40,8 @@ C, original assembly and open functions separately. Main executable, 347 `asm` f
 
 The reasons are evidence, not proof, except for newlib. The 60 `asm` functions of the overlays are a single `nop` each.
 
-**Open near-matches,** parked after a fixed number of tries; only register numbers differ: 00101440 (3 words),
-001A06D0 (5), 001551B0 (8), 00153FC0 (8). The original bytes are linked for these, so every build still matches.
+**Open near-matches,** parked after a fixed number of tries; 001A06D0 is one register copy short, 001551B0
+differs in 5 register numbers, 00153FC0 is identical in USA v2.01, the Director's Cut and Korea but not in the other four. The original bytes are linked for these, so every build still matches.
 
 The share of C stays below 100%, because part of the original was never C.
 
@@ -112,7 +112,7 @@ Nothing of this is needed for a build; every version is byte-identical. Most use
 2. **Names:** 1,230 main functions have a name of ours that only says what the code seems to do. All were read against the
    code once; replace them where an original turns up.
 3. **Data without a type:** 417 objects, 26 KB, 21 KB of it zeros; and the sizes of 436 open arrays.
-4. **Four near-matches:** 00101440, 001A06D0, 001551B0 and 00153FC0 (`src/nonmatching/`), only register numbers differ.
+4. **Three near-matches:** 001A06D0, 001551B0 and 00153FC0 (`src/nonmatching/`).
 
 Done since: the file formats (`docs/formats.md`, checked with `tools/check_formats.py`).
 
@@ -131,7 +131,7 @@ Done since: the file formats (`docs/formats.md`, checked with `tools/check_forma
 
 Notes from November 2026, for after the matching work. The rule that governs everything: the matching build is the reference and never
 gets modified for the port. The port is a second build of the same C, with differences isolated behind `#ifdef` or a platform layer.
-Phases 0 and 1 (tooling, matching) are done; the page's history in git has their old plans. The 347 `asm` functions of the main executable
+Phases 0 and 1 (tooling, matching) are done; the page's history in git has their old plans. The 346 `asm` functions of the main executable
 have to be rewritten for a port.
 
 ## Phase 2: make the code portable (while still matching)

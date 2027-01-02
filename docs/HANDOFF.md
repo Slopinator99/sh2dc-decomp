@@ -19,8 +19,8 @@ An unofficial fan project to rebuild the C source of **Silent Hill 2 for the PS2
 | `ntsc-j-2001` | Japan 2001 | `SLPM_650.51` | `make ntsc-j-2001` |
 
 - **Matching:** the original compiler turns the source into the exact bytes of the original. All code of all seven versions matches.
-- **Matching is not the same as finished C.** 347 main functions are `asm` blocks. `config/original_asm.txt` gives the reason for each: most
-  were very likely assembly in the original too. Four are open near-matches.
+- **Matching is not the same as finished C.** 346 main functions are `asm` blocks. `config/original_asm.txt` gives the reason for each: most
+  were very likely assembly in the original too. Three are open near-matches.
 - **Data:** every data byte comes from the source or from a listed extraction (`config/extracted_data.txt`) in every version. Part of the
   source data has no real type yet (`src/data/untyped`).
 - **Standalone:** the upstream SH2/SH3 decomp (memory-of-alessa) has a no-LLM policy. Nothing from this project is submitted there.

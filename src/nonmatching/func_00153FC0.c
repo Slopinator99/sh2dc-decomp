@@ -1,5 +1,7 @@
 /* CFLAGS: -O2,p --tu-callee */
-/* Near-match, not used in any build: 8 words: registers only (a1 for a2). src/main has the original as an asm block. */
+/* Near-match, not used in any build: identical in USA v2.01, the Director's Cut and Korea; in the 2001 releases and Saigo no Uta
+   33 words differ, registers only. src/main has the original as an asm block. */
+/* enEfctDrawInsect (src/Enemy/en_effect.c, beta debug symbols, align) */
 #include "saigo_as_2001.h"
 #include "version.h"
 #include "sh_vu_inline.h"
@@ -101,6 +103,8 @@ void enEfctDrawInsect(Insect *o_) {
     f32 m[4][4] __attribute__((aligned(16)));
     u16 u;
     u16 v;
+    u64 *w;
+    u64 A;
     f32 rx;
     f32 ry;
 
@@ -134,7 +138,11 @@ void enEfctDrawInsect(Insect *o_) {
     vuAddXYZ(c, c, p);
     rx = D_010F6C10 * (o->x7C * vuProject(c, D_010F6D50, c));
     ry = (32.0f * (PAL(1.3333334f, 1.5238096f) * rx)) / 32.0f;
-    addPacket(((u64)u << 4) | ((u64)v << 20));
+    /* written out, not addPacket(): the registers of the original only come out this way */
+    A = ((u64)u << 4) | ((u64)v << 20);
+    w = D_0064D810;
+    D_0064D810 = w + 1;
+    *w = A;
     vuCopy(p, c);
     p[0] -= rx;
     p[1] -= ry;

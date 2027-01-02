@@ -3878,3 +3878,14 @@ Read from the two owned disc images (NTSC-U v2.01 and PAL Director's Cut):
   of 14 kinds can be followed to their last byte. It needs the `.MGF` files of the user's own disc and writes nothing.
 - An animation does not say which skeleton it is for. With the number of bones and the bones without a parent from a model, all 323 end exactly.
 
+
+## Near-matches: one solved, three closer (2027-01-02)
+
+- **`animeNormalizeGetLength` (00101440) is C.** The cross product is an asm block in the function itself, with pointer variables that are used
+  again afterwards. A variable that is reused takes the register of its later use; with an inline function for the cross product the registers never fit.
+- The same idea helped the others, but not all the way:
+  - `vcMakeFarWatchTgtPos` (001A06D0): every register is right once radius and height are declared first and the angle has two variables. The
+    original also copies the radius to f2 before squaring it, `mov.s f2,f20; mul.s f2,f2,f20`; the compiler drops the copy in every correct form tried.
+  - 001551B0: 5 registers (address of `q[i]` in v0 instead of t0, the new packet pointer in a1 instead of v0).
+  - `enEfctDrawInsect` (00153FC0): identical in USA v2.01, the Director's Cut and Korea. The 2001 releases and Saigo have `func_00153F50` inlined, and
+    there 33 words have other registers in every form tried. The `asm` block stays, because one source has to fit all seven.
